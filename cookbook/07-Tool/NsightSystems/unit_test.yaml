@@ -13,7 +13,7 @@ run:
   - chmod +x main.sh
   - ./main.sh
   # Read the report from code instead of from `nsys-ui`: export to SQLite and query it.
-  - python3 main.py > log-main.py.log 2>&1
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
   - nsys --help > Help.txt 2>&1
   - nsys analyze --help > Help-analyze.txt 2>&1
   - nsys cancel --help > Help-cancel.txt 2>&1

@@ -18,7 +18,10 @@
 
 set -euo pipefail
 
-rm -rf ./*.log ./*.plan ./*.cache ./*.lock
+log_dir=${TRT_COOKBOOK_TEST_LOG_DIR:-.}
+mkdir -p -- "$log_dir"
+rm -f -- "$log_dir"/result-*.log
+rm -rf ./*.plan ./*.cache ./*.lock
 
 export MODEL_TRAINED=${TRT_COOKBOOK_PATH}/00-Data/model/model-trained.onnx
 
@@ -32,25 +35,25 @@ fi
 echo "=== 01 module selection ==="
 for value in 0 1; do
     POLYGRAPHY_USE_TENSORRT_RTX=${value} polygraphy run "${MODEL_TRAINED}" --trt -vv \
-        > "result-01-rtx${value}.log" 2>&1
+        > "$log_dir/result-01-rtx${value}.log" 2>&1
     printf "  POLYGRAPHY_USE_TENSORRT_RTX=%s -> %s\n" "${value}" \
-        "$(grep -m1 'Loaded Module: tensorrt' "result-01-rtx${value}.log" | sed 's/^\s*//')"
+        "$(grep -m1 'Loaded Module: tensorrt' "$log_dir/result-01-rtx${value}.log" | sed 's/^\s*//')"
 done
 
 # 02-The variable is read at import time. Setting it later is a no-op, and the precision flags
 #    behave differently through the API than they do through the CLI. See rtx_api.py.
 echo
 echo "=== 02 Python API, without and with the variable ==="
-python3 rtx_api.py                              2>&1 | tee    result-02.log
-POLYGRAPHY_USE_TENSORRT_RTX=1 python3 rtx_api.py 2>&1 | tee -a result-02.log
+python3 rtx_api.py                              2>&1 | tee    "$log_dir/result-02.log"
+POLYGRAPHY_USE_TENSORRT_RTX=1 python3 rtx_api.py 2>&1 | tee -a "$log_dir/result-02.log"
 
 # 03-The CLI does not refuse the same flags, it drops them.
 echo
 echo "=== 03 --fp16 through the CLI, under TensorRT-RTX ==="
 POLYGRAPHY_USE_TENSORRT_RTX=1 polygraphy run "${MODEL_TRAINED}" --trt --fp16 -vv \
-    > result-03.log 2>&1
-printf "  requested --fp16, engine built with: %s\n" "$(grep -m1 'Flags  ' result-03.log | sed 's/.*| //')"
-printf "  and the command still %s\n" "$(grep -oE 'PASSED|FAILED' result-03.log | tail -1)"
+    > "$log_dir/result-03.log" 2>&1
+printf "  requested --fp16, engine built with: %s\n" "$(grep -m1 'Flags  ' "$log_dir/result-03.log" | sed 's/.*| //')"
+printf "  and the command still %s\n" "$(grep -oE 'PASSED|FAILED' "$log_dir/result-03.log" | tail -1)"
 
 # 04-Cross-backend accuracy. Same ONNX, same harness, only the backend changes.
 echo
@@ -59,13 +62,13 @@ set +e
 for value in 0 1; do
     for tolerance in 1e-5 1e-4; do
         POLYGRAPHY_USE_TENSORRT_RTX=${value} polygraphy run "${MODEL_TRAINED}" --trt --onnxrt \
-            --atol "${tolerance}" --rtol "${tolerance}" > "result-04-rtx${value}-${tolerance}.log" 2>&1
+            --atol "${tolerance}" --rtol "${tolerance}" > "$log_dir/result-04-rtx${value}-${tolerance}.log" 2>&1
         printf "  %-13s tol %s -> %s\n" \
             "$([ "${value}" = 1 ] && echo tensorrt_rtx || echo tensorrt)" "${tolerance}" \
-            "$(grep -oE 'Pass Rate: [0-9.]+%' "result-04-rtx${value}-${tolerance}.log" | tail -1)"
+            "$(grep -oE 'Pass Rate: [0-9.]+%' "$log_dir/result-04-rtx${value}-${tolerance}.log" | tail -1)"
     done
     printf "  %-13s %s\n" "" \
-        "$(grep -oE 'max_absdiff=[^ ]+ .n=1., max_reldiff=[^ ]+' "result-04-rtx${value}-1e-5.log" | head -1)"
+        "$(grep -oE 'max_absdiff=[^ ]+ .n=1., max_reldiff=[^ ]+' "$log_dir/result-04-rtx${value}-1e-5.log" | head -1)"
 done
 set -e
 
@@ -74,18 +77,18 @@ echo
 echo "=== 05 --compute-capabilities (polygraphy convert only) ==="
 set +e
 POLYGRAPHY_USE_TENSORRT_RTX=1 polygraphy run "${MODEL_TRAINED}" --trt --compute-capabilities 8.9 \
-    > result-05-run.log 2>&1
-printf "  run     --compute-capabilities 8.9  -> %s\n" "$(grep -m1 '\[E\]' result-05-run.log)"
+    > "$log_dir/result-05-run.log" 2>&1
+printf "  run     --compute-capabilities 8.9  -> %s\n" "$(grep -m1 '\[E\]' "$log_dir/result-05-run.log")"
 for capability in 10.0 8.9 12.0; do
     POLYGRAPHY_USE_TENSORRT_RTX=1 polygraphy convert "${MODEL_TRAINED}" --convert-to trt \
         --compute-capabilities "${capability}" -o "sm-${capability}.plan" \
-        > "result-05-${capability}.log" 2>&1
+        > "$log_dir/result-05-${capability}.log" 2>&1
     if [ -f "sm-${capability}.plan" ]; then
         printf "  convert --compute-capabilities %-4s -> %s bytes\n" "${capability}" \
             "$(stat -c%s "sm-${capability}.plan")"
     else
         printf "  convert --compute-capabilities %-4s -> %s\n" "${capability}" \
-            "$(grep -m1 '\[!\]' "result-05-${capability}.log" | sed 's/^\s*//')"
+            "$(grep -m1 '\[!\]' "$log_dir/result-05-${capability}.log" | sed 's/^\s*//')"
     fi
 done
 set -e
@@ -98,10 +101,10 @@ echo "=== 06 concurrent builds, one shared timing cache ==="
 for i in 1 2 3 4; do
     POLYGRAPHY_USE_TENSORRT_RTX=1 polygraphy convert "${MODEL_TRAINED}" --convert-to trt \
         --save-timing-cache shared.cache -o "concurrent-${i}.plan" \
-        > "result-06-${i}.log" 2>&1 &
+        > "$log_dir/result-06-${i}.log" 2>&1 &
 done
 wait
-printf "  4 builds finished, failures: %s\n" "$(grep -lE '\[E\]|Traceback' result-06-*.log | wc -l)"
+printf "  4 builds finished, failures: %s\n" "$(grep -lE '\[E\]|Traceback' "$log_dir"/result-06-*.log | wc -l)"
 printf "  shared.cache %s bytes, lock file present: %s\n" \
     "$(stat -c%s shared.cache)" "$(test -f shared.cache.lock && echo yes || echo no)"
 

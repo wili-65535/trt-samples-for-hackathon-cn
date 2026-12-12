@@ -24,7 +24,6 @@ model_path = cookbook_path("00-Data", "model")
 weight_file = model_path / "model-trained.npz"
 data_path = cookbook_path("00-Data", "data")
 data = {"x": np.load(data_path / "InferenceData.npy")}
-calibration_data_file = data_path / "CalibrationData.npy"
 shape = list(data["x"].shape)
 trt_file = Path("model.trt")
 
@@ -32,19 +31,16 @@ trt_file = Path("model.trt")
 def case_normal():
     tw = TRTWrapperV1()
 
-    output_tensor_list = build_mnist_network_trt(tw)
-
+    output_tensor_list = build_mnist_network_trt(tw, is_load_weight=True)
     tw.build(output_tensor_list)
-    tw.serialize_engine(trt_file)
+    # tw.serialize_engine(trt_file)  # Optional, export engien as .trt file
 
     tw.setup(data)
     tw.infer()
     return
 
 if __name__ == "__main__":
-    for pattern in ("*.trt*", ):
-        for target_path in Path(".").glob(pattern):
-            target_path.unlink(missing_ok=True)
+    trt_file.unlink(missing_ok=True)
 
     case_normal()
 

@@ -113,7 +113,7 @@ precision to choose and the flag is meaningless.
 
 Worth contrasting with Torch-TensorRT, where the equivalent
 `enabled_precisions={torch.float16}` is accepted, ignored and never warned about
-(see `06-DLFrameworkTRT/Torch-TensorRT/MixedPrecisionAutocast/`). Same underlying
+(see `20-PyTorch/Torch-TensorRT/MixedPrecisionAutocast/`). Same underlying
 TensorRT 11 change, opposite ergonomics — **loud refusal beats silent no-op**.
 
 ## Related

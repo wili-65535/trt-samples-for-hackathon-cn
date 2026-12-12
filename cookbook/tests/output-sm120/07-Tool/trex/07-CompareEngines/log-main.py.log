@@ -1,0 +1,29 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_summary_table,(),{}]
+attribute                 int8            fp16
+----------------------------------------------
+Layers                      19              13
+Average time          0.066 ms        0.064 ms
+Weights                 0.0 MB          0.0 MB
+Activations             1.5 MB          2.7 MB
+
+Total runtime: int8 = 0.0664 ms, fp16 = 0.0642 ms
+Speedup (int8 vs fp16) = 0.967x
+============================== End   [case_summary_table]
+============================== Start [case_latency_by_type,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/07-CompareEngines/compare_latency_by_type.png
+============================== End   [case_latency_by_type]
+============================== Start [case_latency_by_type_grouped,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/07-CompareEngines/compare_latency_by_type_grouped.png
+
+Per-type speedup (int8 vs fp16):
+    Convolution     : int8=0.0107  fp16=0.0190  speedup=1.77x
+    custom_layer    : int8=0.0008  fp16=0.0012  speedup=1.50x
+    gemm            : int8=0.0112  fp16=0.0177  speedup=1.58x
+    kgen            : int8=0.0371  fp16=0.0185  speedup=0.50x
+    maxpool         : int8=0.0066  fp16=0.0078  speedup=1.19x
+============================== End   [case_latency_by_type_grouped]
+============================== Start [case_latency_by_precision,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/07-CompareEngines/compare_latency_by_precision.png
+============================== End   [case_latency_by_precision]
+Finish

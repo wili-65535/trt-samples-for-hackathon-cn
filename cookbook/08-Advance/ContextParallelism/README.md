@@ -25,6 +25,12 @@ NCCL unique id through a file, so it stays a plain `python3 main.py` and the uni
 needs no special case. `mpi4py` is never imported. On a machine with fewer than 2 GPUs it prints a
 skip line and exits 0.
 
+In the single-GPU RTX PRO 5000 sweep, `main.py` skipped as described above. The runner then invoked
+`sweep.py`, which failed when it tried to read the absent `data-result.json`. The context-parallel
+benchmark requires two visible GPUs. See the [B200 sweep log](../../tests/output-sm100/08-Advance/ContextParallelism/log-sweep.py.log),
+[single-GPU skip](../../tests/output-sm120/08-Advance/ContextParallelism/log-main.py.log) and
+[single-GPU sweep error](../../tests/output-sm120/08-Advance/ContextParallelism/log-sweep.py.log).
+
 ## The pipeline
 
 | Step                    | What happens                                                                       |

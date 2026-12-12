@@ -1,0 +1,65 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+Exported graph in 632.5 ms
+Exported input constraints {s77: VR[2, 16]}
+ExportedProgram rejected out-of-range batch 17: Guard failed: x.size()[0] <= 16
+AOTI package 14592.6 KiB, compile and package 11.34 s
+Python package load 657.975 ms
+Python batch=2 inference=162.757 ms, parity=PASS
+Python batch=7 inference=0.349 ms, parity=PASS
+Python batch=16 inference=0.270 ms, parity=PASS
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found CUDA: /usr/local/cuda (found version "13.4")
+-- The CUDA compiler identification is NVIDIA 13.4.59 with host compiler GNU 13.3.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/include (found version "13.4.59")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- PyTorch: CUDA detected: 13.4
+-- PyTorch: CUDA nvcc is: /usr/local/cuda/bin/nvcc
+-- PyTorch: CUDA toolkit directory: /usr/local/cuda
+-- PyTorch: Header version is: 13.4
+-- /usr/local/cuda/lib64/libnvrtc.so shorthash is 4eef3c95
+-- USE_CUDNN is set to 0. Compiling without cuDNN support
+-- USE_CUSPARSELT is set to 0. Compiling without cuSPARSELt support
+-- USE_CUDSS is set to 0. Compiling without cuDSS support
+-- USE_CUFILE is set to 0. Compiling without cuFile support
+CMake Warning at /usr/local/lib/python3.12/dist-packages/torch/share/cmake/Caffe2/public/cuda.cmake:322 (message):
+  pytorch is not compatible with `CMAKE_CUDA_ARCHITECTURES` and will ignore
+  its value.  Please configure `TORCH_CUDA_ARCH_LIST` instead.
+Call Stack (most recent call first):
+  /usr/local/lib/python3.12/dist-packages/torch/share/cmake/Caffe2/Caffe2Config.cmake:84 (include)
+  /usr/local/lib/python3.12/dist-packages/cmake/data/share/cmake-3.31/Modules/CMakeFindDependencyMacro.cmake:76 (find_package)
+  /usr/local/lib/python3.12/dist-packages/torch/share/cmake/Torch/TorchConfig.cmake:62 (find_dependency)
+  CMakeLists.txt:7 (find_package)
+
+
+-- Added CUDA NVCC flags for: -gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_100,code=sm_100;-gencode;arch=compute_120,code=sm_120;-gencode;arch=compute_120,code=compute_120
+CMake Warning at /usr/local/lib/python3.12/dist-packages/torch/share/cmake/Torch/TorchConfig.cmake:22 (message):
+  library kineto not found.
+Call Stack (most recent call first):
+  /usr/local/lib/python3.12/dist-packages/torch/share/cmake/Torch/TorchConfig.cmake:119 (append_torchlib_if_found)
+  CMakeLists.txt:7 (find_package)
+
+
+-- Found Torch: /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch.so
+-- Configuring done (4.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/cookbook-pytorch-mnist.yX8lSxMx/20-PyTorch/AOTInductor/build/mnist/cpp
+[ 50%] Building CXX object CMakeFiles/aoti_inference.dir/inference.cpp.o
+[100%] Linking CXX executable aoti_inference
+[100%] Built target aoti_inference
+C++ package load 7.757 ms
+C++ batch=2 inference=135.656 ms, parity=PASS
+C++ batch=7 inference=0.353 ms, parity=PASS
+C++ batch=16 inference=0.244 ms, parity=PASS
+Finish

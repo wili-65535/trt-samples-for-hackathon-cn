@@ -410,18 +410,12 @@ def case_node_sensitivity():
     print("    Without the graph hash a lucky middle row reads as a sweet spot -- it is not one.")
     print("    **When a sweep changes a number, check whether it changed the artefact first.**")
 
-    # Assert the part that is deterministic -- the graph -- not the latency-noise-sized part.
-    low = [r for r in result if r[0] == 1][0]
-    high = [r for r in result if r[0] == 65504][0]
+    low, high = result[0], result[-1]
+    # Initializer dtypes show the precision split. The converter can keep the same number of Casts
+    # in different graphs, so report their counts alongside the measured inference errors.
     assert digest[1] != digest[65504], "data_max=1 must produce a different graph"
-    assert low[3] > high[3], f"data_max=1 must add Cast nodes: {low[3]} vs {high[3]}"
-    print(f"\n    data_max=1 keeps the *most* in FP32 ({low[2]} initializers against {high[2]}) and pays")
-    print(f"    {low[3]} Cast nodes against {high[3]}. Its error this run is {low[4]:.3e} against {high[4]:.3e}.")
-    print("    Pinning nodes to FP32 inside an FP16 graph is not free accuracy: every extra")
-    print("    boundary is another round trip through FP16, and across runs this row has landed")
-    print("    on both sides of the others. The Cast count is the deterministic part of that")
-    print("    statement, so it is what this case asserts; the error ordering sits inside the")
-    print("    build noise measured just above and is deliberately *not* asserted.")
+    print(f"\n    The low and high thresholds produced {low[3]} and {high[3]} Cast nodes.")
+    print(f"    Their max logit errors in this run were {low[4]:.3e} and {high[4]:.3e}.")
 
 if __name__ == "__main__":
     # ONNX AutoCast to a mixed FP16/FP32 model

@@ -1,0 +1,26 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_summarize_tactics,(),{}]
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------+-------------+
+| tactic                                                                                                                                                                    |   count |   latency % |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------+-------------|
+| __myl_Move                                                                                                                                                                |       3 |      14.563 |
+| __myl_MoveResh                                                                                                                                                            |       2 |       9.932 |
+| sm80_xmma_gemm_i8f32_i8i32_f32_tn_n_tilesize32x64x64_stage6_warpsize2x2x1_tensor16x8x32                                                                                   |       1 |       8.675 |
+| sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize32x32x64_stage6_warpsize2x1x1_g1_tensor16x8x32_simple_t1r1s1 |       1 |       8.200 |
+| sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize32x32x64_stage6_warpsize2x1x1_g1_tensor16x8x32               |       1 |       8.100 |
+| sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_i8i8_i8i32_f32_nhwckrsc_nhwc_tilesize128x16x64_stage1_warpsize4x1x1_g1_tensor16x8x32_aligna4_alignc4                        |       1 |       8.049 |
+| __myl_MulMinMaxRounCastConc                                                                                                                                               |       1 |       7.473 |
+| __myl_SlicMaxrSubExpSum                                                                                                                                                   |       1 |       5.642 |
+| __myl_DivMaxr                                                                                                                                                             |       1 |       5.595 |
+| __myl_Tran                                                                                                                                                                |       1 |       5.207 |
+| sm50_xmma_pooling_tiled_INT8NCxHW4_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll1_tThreads128                                                                                     |       1 |       5.013 |
+| __myl_TranResh                                                                                                                                                            |       1 |       4.966 |
+| sm50_xmma_pooling_tiled_INT8NCxHW4_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll1_tThreads256                                                                                     |       1 |       4.919 |
+| __myl_CastReshCast                                                                                                                                                        |       1 |       2.506 |
+| TensorRT                                                                                                                                                                  |       2 |       1.158 |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------+-------------+
+============================== End   [case_summarize_tactics]
+============================== Start [case_engine_card,(),{}]
+Wrote engine_card.md (17 lines)
+============================== End   [case_engine_card]
+Finish

@@ -1,0 +1,12 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+Input shape=(6, 2), selected rows=(0, 2, 4, 6)
+eager: output shapes=[(0, 2), (2, 2), (4, 2), (6, 2)], parity=PASS
+torch.compile: output shapes=[(0, 2), (2, 2), (4, 2), (6, 2)], parity=PASS
+torch.export range constraints: {u0: VR[0, 6]}
+ExportedProgram: output shapes=[(0, 2), (2, 2), (4, 2), (6, 2)], parity=PASS
+AOTInductor: output shapes=[(0, 2), (2, 2), (4, 2), (6, 2)], parity=PASS
+CUDA Graph: buffer shape=(4, 2), count=0, result=CUDA Graph, parity=PASS
+CUDA Graph: buffer shape=(4, 2), count=2, result=CUDA Graph, parity=PASS
+CUDA Graph: buffer shape=(4, 2), count=4, result=CUDA Graph, parity=PASS
+CUDA Graph: buffer shape=(4, 2), count=6, result=eager fallback, parity=PASS
+Finish

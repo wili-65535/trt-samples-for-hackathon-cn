@@ -1,0 +1,70 @@
+[TensorRT-Cookbook] Version: 2.0.0
+[12/10/2026-07:56:11] [TRT] [I] [MemUsageChange] Init CUDA: CPU +23, GPU +0, now: CPU 163, GPU 356 (MiB)
+[12/10/2026-07:56:11] [TRT] [I] In input (inputT0), minShape is not the same as maxShape.
+[12/10/2026-07:56:11] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +295, GPU +4, now: CPU 661, GPU 362 (MiB)
+[12/10/2026-07:56:11] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/10/2026-07:56:11] [TRT] [I] Compiler backend is used during engine build.
+[12/10/2026-07:56:11] [TRT] [I] Detected 1 inputs and 1 output network tensors.
+[12/10/2026-07:56:11] [TRT] [I] Total Host Persistent Memory: 80 bytes
+[12/10/2026-07:56:12] [TRT] [I] Total Device Persistent Memory: 0 bytes
+[12/10/2026-07:56:12] [TRT] [I] Max Scratch Memory: 512 bytes
+[12/10/2026-07:56:12] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
+[12/10/2026-07:56:12] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 0.01215ms to assign 1 blocks to 1 nodes requiring 512 bytes.
+[12/10/2026-07:56:12] [TRT] [I] Total Activation Memory: 512 bytes
+[12/10/2026-07:56:12] [TRT] [I] Total Weights Memory: 0 bytes
+[12/10/2026-07:56:12] [TRT] [I] Compiler backend is used during engine execution.
+[12/10/2026-07:56:12] [TRT] [I] Engine generation completed in 0.242164 seconds.
+[12/10/2026-07:56:12] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 4 MiB
+[12/10/2026-07:56:12] [TRT] [I] Loaded engine size: 0 MiB
+[12/10/2026-07:56:12] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 0 (MiB)
+[12/10/2026-07:56:12] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[ResourceWriter] write shared resource: seed=31193, nElement=24, writeCount=1
+[ResourceReader] read shared resource: seed=31193, writeCount=1
+============================== Start [case_resource_share_between_plugins,(),{}]
+Input ->DataType.FLOAT, (-1, -1, -1), (2, 3, 4), inputT0
+Output->DataType.FLOAT, (-1, -1, -1), (2, 3, 4), outputT0
+inputT0
+[[[ 0.  1.  2.  3.]
+  [ 4.  5.  6.  7.]
+  [ 8.  9. 10. 11.]]
+
+ [[12. 13. 14. 15.]
+  [16. 17. 18. 19.]
+  [20. 21. 22. 23.]]]
+outputT0
+[[[ 0.  1.  2.  3.]
+  [ 4.  5.  6.  7.]
+  [ 8.  9. 10. 11.]]
+
+ [[12. 13. 14. 15.]
+  [16. 17. 18. 19.]
+  [20. 21. 22. 23.]]]
+[check]:True,maxAbsDiff=0.000e+00,meanAbsDiff=0.000e+00,maxRelDiff=0.000e+00,meanRelDiff=0.000e+00
+[12/10/2026-07:56:12] [TRT] [I] Loaded engine size: 0 MiB
+[12/10/2026-07:56:12] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 0 (MiB)
+[12/10/2026-07:56:12] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[ResourceWriter] write shared resource: seed=31193, nElement=24, writeCount=1
+[ResourceReader] read shared resource: seed=31193, writeCount=1
+============================== End   [case_resource_share_between_plugins]
+============================== Start [case_resource_share_between_plugins,(),{}]
+Input ->DataType.FLOAT, (-1, -1, -1), (2, 3, 4), inputT0
+Output->DataType.FLOAT, (-1, -1, -1), (2, 3, 4), outputT0
+inputT0
+[[[ 0.  1.  2.  3.]
+  [ 4.  5.  6.  7.]
+  [ 8.  9. 10. 11.]]
+
+ [[12. 13. 14. 15.]
+  [16. 17. 18. 19.]
+  [20. 21. 22. 23.]]]
+outputT0
+[[[ 0.  1.  2.  3.]
+  [ 4.  5.  6.  7.]
+  [ 8.  9. 10. 11.]]
+
+ [[12. 13. 14. 15.]
+  [16. 17. 18. 19.]
+  [20. 21. 22. 23.]]]
+[check]:True,maxAbsDiff=0.000e+00,meanAbsDiff=0.000e+00,maxRelDiff=0.000e+00,meanRelDiff=0.000e+00
+============================== End   [case_resource_share_between_plugins]
+Finish

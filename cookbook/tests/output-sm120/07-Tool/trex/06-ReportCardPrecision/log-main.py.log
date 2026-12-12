@@ -1,0 +1,45 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_precision_stats,(),{}]
+
+=== Precision Statistics ===
+
+Input Activations:
+-----------------
+Precision  Size         Percentage
+--------------------------------
+INT8       555.25 KB    56.18%
+UINT8      416.50 KB    42.14%
+FP32       12.61 KB     1.28%
+UINT64     4.02 KB      0.41%
+INT32      16 B         0.00%
+--------------------------------
+Total      988.39 KB    100.00%
+
+Output Activations:
+------------------
+Precision  Size         Percentage
+--------------------------------
+INT8       555.25 KB    99.90%
+FP32       544 B        0.10%
+INT64      32 B         0.01%
+INT32      16 B         0.00%
+--------------------------------
+Total      555.83 KB    100.00%
+
+Weights:
+-------
+None
+============================== End   [case_precision_stats]
+============================== Start [case_precision_per_layer,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/06-ReportCardPrecision/precision_per_layer.png
+============================== End   [case_precision_per_layer]
+============================== Start [case_precision_stats_bar,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/06-ReportCardPrecision/precision_stats.png
+============================== End   [case_precision_stats_bar]
+============================== Start [case_precision_per_type,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/06-ReportCardPrecision/precision_per_type.png
+============================== End   [case_precision_per_type]
+============================== Start [case_reformat_overview,(),{}]
+The engine plan does not contain Reformat layers.
+============================== End   [case_reformat_overview]
+Finish

@@ -293,10 +293,6 @@ def case_other_api():
     for layer in missing_layer_list:
         print(f"[{layer}")
 
-    #tw.refitter.set_dynamic_range("?")
-    #tw.refitter.get_dynamic_range("?")
-    #tw.refitter.get_tensors_with_dynamic_range()
-
     w = np.load(weight_file_trained)
     for key in w.keys():
         tw.refitter.set_named_weights(key, trt.Weights(w[key]))  # key name is the same between network and weight file

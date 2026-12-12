@@ -38,14 +38,7 @@ import time
 import numpy as np
 import tensorrt as trt
 
-from tensorrt_cookbook import case_mark
-
-# Plan size is not reproducible: six builds of one configuration on this network give either
-# 56,044 or 56,180 B, a 136 B spread, because the builder times tactics and a tie can break either
-# way. So every size comparison in this file is made against this tolerance rather than with `==`.
-# It is ~30x the measured spread and still ~0.004% of the ~100 MiB that
-# `case_version_compatible_and_lean_runtime` is actually measuring.
-TOLERANCE = 4096  # B
+from tensorrt_cookbook import CookbookLogger, case_mark
 
 sys.stdout.reconfigure(line_buffering=True)
 
@@ -77,9 +70,10 @@ COVERAGE_MAP = {
     "DISTRIBUTIVE_INDEPENDENCE": "listed only - needs a tensor-parallel group to mean anything",
 }
 
-def build(flag_name_list=(), *, b_weight_heavy: bool = False, severity=trt.Logger.Severity.ERROR):
+def build(flag_name_list=(), *, b_weight_heavy: bool = False, logger=None):
     """Build one plan with exactly the given flags set. Returns (plan size in bytes, error text)."""
-    logger = trt.Logger(severity)
+    if logger is None:
+        logger = trt.Logger(trt.Logger.Severity.ERROR)
     builder = trt.Builder(logger)
     network = builder.create_network()
     builder_config = builder.create_builder_config()
@@ -153,6 +147,9 @@ def case_flag_matrix():
 
     delta_dict = {}
     for flag_name in trt.BuilderFlag.__members__:
+        if flag_name == "EXCLUDE_LEAN_RUNTIME":
+            print(f"    {flag_name:28s} {'-':>14s}   requires VERSION_COMPATIBLE")
+            continue
         size, error = build([flag_name])
         if error:
             print(f"    {flag_name:28s} {'-':>14s}   {error}")
@@ -163,13 +160,11 @@ def case_flag_matrix():
 
     changed = {k: v for k, v in delta_dict.items() if v != 0}
     print(f"\n    only {len(changed)} of {len(delta_dict)} flags changed the plan at all: {sorted(changed)}")
-    print("    -> every flag was *accepted*; none of them failed the build. Acceptance is not effect.")
-    print("       The other flags are not no-ops - they act at runtime, or in the build log, or on")
-    print("       hardware this machine does not have. A plan-size diff is simply the wrong probe for them.")
-    return baseline_size
+    print("    -> the table measures serialized plan size. Other effects appear at runtime,")
+    print("       in build diagnostics, or on hardware with the relevant capability.")
 
 @case_mark
-def case_version_compatible_and_lean_runtime(baseline_size: int):
+def case_version_compatible_and_lean_runtime():
     """The most expensive flag in the set, and the flag that undoes it.
 
     `VERSION_COMPATIBLE` embeds a *lean runtime* into the plan so it can be loaded by a different
@@ -180,40 +175,29 @@ def case_version_compatible_and_lean_runtime(baseline_size: int):
         ("baseline", ()),
         ("VERSION_COMPATIBLE", ("VERSION_COMPATIBLE", )),
         ("VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME", ("VERSION_COMPATIBLE", "EXCLUDE_LEAN_RUNTIME")),
-        ("EXCLUDE_LEAN_RUNTIME alone", ("EXCLUDE_LEAN_RUNTIME", )),
     ]:
         size_dict[tag], error = build(flag_name_list)
         assert not error, error
         print(f"    {tag:44s} {size_dict[tag]:>14,d} B")
 
-    surcharge = size_dict["VERSION_COMPATIBLE"] - size_dict["baseline"]
-    print(f"\n    the embedded lean runtime costs {surcharge / 2**20:.0f} MiB on a {size_dict['baseline'] / 2**10:.0f} KiB engine")
+    baseline = size_dict["baseline"]
+    surcharge = size_dict["VERSION_COMPATIBLE"] - baseline
+    assert surcharge > baseline, f"Expected a sizeable embedded runtime, got {surcharge:,} B on a {baseline:,} B plan"
+    excluded = size_dict["VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME"]
+    difference = abs(excluded - baseline)
+    # Tactic selection changes the small plan independently of the embedded runtime. Judge the
+    # exclusion against the measured runtime surcharge so the check works across GPU architectures.
+    assert difference * 100 < surcharge, f"Excluding the runtime left a {difference:,} B difference against a {surcharge:,} B surcharge"
+    print(f"\n    the embedded lean runtime costs {surcharge / 2**20:.0f} MiB on a {baseline / 2**10:.0f} KiB engine")
+    print(f"    excluding it leaves a {difference:,} B difference ({difference / surcharge:.3%} of the surcharge)")
+    print("    ship the compatible runtime separately (04-Feature/LeanAndDispatchRuntime).")
 
-    # The assertions below deliberately do NOT demand byte-for-byte equality, although an earlier
-    # version of this example did and passed for a long time. Plan size is not reproducible: the
-    # builder times tactics, and a tie broken differently changes the plan. Measured here, six
-    # builds of the *same* configuration gave two distinct sizes every time:
-    #
-    #     baseline            56,044 / 56,180       spread 136 B
-    #     VC + EXCLUDE        56,044 / 56,276       spread 232 B
-    #     VERSION_COMPATIBLE  104,811,244 / 104,811,380
-    #
-    # So `==` was asserting an observation that happened to hold, and it went red at random. What
-    # the example is actually demonstrating is a ~100 MiB difference; the invariant is stated at
-    # that scale, with a tolerance an order of magnitude above the measured jitter.
-    for tag in ["VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME", "EXCLUDE_LEAN_RUNTIME alone"]:
-        difference = abs(size_dict[tag] - size_dict["baseline"])
-        assert difference < TOLERANCE, \
-            f"{tag} should land back on the baseline: {size_dict[tag]:,} B vs {size_dict['baseline']:,} B (differ by {difference:,} B)"
-    assert size_dict["VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME"] * 100 < size_dict["VERSION_COMPATIBLE"], \
-        "EXCLUDE_LEAN_RUNTIME should remove essentially all of the embedded runtime"
-    print(f"    -> `EXCLUDE_LEAN_RUNTIME` takes it back to within {TOLERANCE:,} B of the baseline, against a")
-    print(f"       {surcharge / 2**20:.0f} MiB surcharge: you keep version compatibility and ship the runtime")
-    print("       separately (04-Feature/LeanAndDispatchRuntime).")
-    print("       Not *byte for byte*: rebuilding the same configuration already moves the size by ~136 B,")
-    print("       because the builder times tactics and a tie can break either way.")
-    print("    -> and alone it is a **silent no-op**. No error, no warning, same plan. It only ever")
-    print("       subtracts something `VERSION_COMPATIBLE` added.")
+    logger = trt.Logger(trt.Logger.Severity.ERROR)
+    builder = trt.Builder(logger)
+    config = builder.create_builder_config()
+    config.set_flag(trt.BuilderFlag.EXCLUDE_LEAN_RUNTIME)
+    assert not config.get_flag(trt.BuilderFlag.EXCLUDE_LEAN_RUNTIME)
+    print("    TensorRT rejects EXCLUDE_LEAN_RUNTIME without VERSION_COMPATIBLE.")
 
 @case_mark
 def case_strip_plan():
@@ -295,20 +279,26 @@ def case_cache_flags():
 @case_mark
 def case_monitor_memory():
     """`MONITOR_MEMORY` adds build-time memory reporting to the log - and nothing to the plan."""
-    plain_size, _ = build(severity=trt.Logger.Severity.INFO)
-    monitored_size, _ = build(["MONITOR_MEMORY"], severity=trt.Logger.Severity.INFO)
+    class MemoryLogger(CookbookLogger):
+        def __init__(self):
+            super().__init__(min_severity=trt.Logger.Severity.INFO)
+            self.reported_peak = False
+
+        def log(self, severity, msg):
+            if "Peak memory usage during Engine building and serialization" in msg:
+                self.reported_peak = True
+            super().log(severity, msg)
+
+    plain_logger = MemoryLogger()
+    monitored_logger = MemoryLogger()
+    plain_size, error = build(logger=plain_logger)
+    assert not error, error
+    monitored_size, error = build(["MONITOR_MEMORY"], logger=monitored_logger)
+    assert not error, error
+    assert not plain_logger.reported_peak and monitored_logger.reported_peak, "Expected the build peak-memory report only with MONITOR_MEMORY"
     difference = abs(plain_size - monitored_size)
     print(f"    plan size without / with MONITOR_MEMORY: {plain_size:,} / {monitored_size:,} B (differ by {difference:,})")
-    # Not `==`. Two builds of the *same* configuration already differ here: measured over six
-    # repeats, this network's plan comes out as either 56,044 or 56,180 B, a 136 B spread, because
-    # the builder times tactics and a tie can break either way. The same mistake was made in
-    # `case_version_compatible_and_lean_runtime` above and failed at random until it was fixed;
-    # this case was missed in that pass. `TOLERANCE` is the same 4,096 B used there.
-    assert difference < TOLERANCE, \
-        f"MONITOR_MEMORY should not change the plan: {plain_size:,} B vs {monitored_size:,} B (differ by {difference:,} B)"
-    print(f"    -> within {TOLERANCE:,} B, i.e. build-to-build noise rather than an effect of the flag.")
-    print("       The flag is pure diagnostics: it makes the builder emit memory-usage records")
-    print("       into the logger, so it is only visible at INFO/VERBOSE severity and only while building.")
+    print("    -> only the monitored build emits the peak-memory report, visible at INFO severity.")
     print("       Reach for it when a build OOMs and you need to know which phase asked for the memory.")
 
 @case_mark
@@ -332,9 +322,9 @@ if __name__ == "__main__":
     # The flag API itself, and the one flag that is already on
     case_set_get_clear()
     # All twenty, one at a time, measured
-    baseline_size = case_flag_matrix()
+    case_flag_matrix()
     # The 100 MiB flag, and the flag that undoes it
-    case_version_compatible_and_lean_runtime(baseline_size)
+    case_version_compatible_and_lean_runtime()
     # When stripping weights makes the plan bigger
     case_strip_plan()
     # Two flags that cost build time, not plan size

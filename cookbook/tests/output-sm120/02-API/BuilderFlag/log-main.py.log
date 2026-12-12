@@ -1,0 +1,58 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_set_get_clear,(),{}]
+    flags on a freshly created BuilderConfig: 64 -> ['TF32']
+    after set_flag(REFIT)   : get_flag(REFIT) = True, flags = 80
+    after clear_flag(REFIT) : get_flag(REFIT) = False, flags = 64
+    after `flags = 1<<REFIT | 1<<DEBUG`: TF32 still on? False
+    -> **TF32 is on by default.** Assigning `flags` wholesale silently turns it off, which is a
+       precision change nobody asked for. Prefer `set_flag` / `clear_flag` over assigning `flags`.
+============================== End   [case_set_get_clear]
+============================== Start [case_flag_matrix,(),{}]
+    baseline, no flags set: 56,100 B
+
+    flag                              plan size            delta
+    DEBUG                                66,812          +10,712
+    GPU_FALLBACK                         56,100               +0
+    REFIT                               104,916          +48,816
+    DISABLE_TIMING_CACHE                 56,100               +0
+    EDITABLE_TIMING_CACHE                66,812          +10,712
+    TF32                                 66,812          +10,712
+    SPARSE_WEIGHTS                       56,100               +0
+    SAFETY_SCOPE                         66,812          +10,712
+    DIRECT_IO                            56,100               +0
+    VERSION_COMPATIBLE              104,822,012     +104,765,912
+[12/10/2026-07:16:32] [TRT] [E] IBuilderConfig::setFlag: Error Code 3: API Usage Error (Parameter check failed, condition: builderFlag != BuilderFlag::kEXCLUDE_LEAN_RUNTIME || flags[BuilderFlag::kVERSION_COMPATIBLE]. kEXCLUDE_LEAN_RUNTIME can only be set if kVERSION_COMPATIBLE is set. In apiCheckAndSetFlag at /_src/optimizer/api/builderConfig.cpp:185)
+    EXCLUDE_LEAN_RUNTIME                 56,100               +0
+    ERROR_ON_TIMING_CACHE_MISS           66,812          +10,712
+    DISABLE_COMPILATION_CACHE            56,100               +0
+    STRIP_PLAN                           79,876          +23,776
+    REFIT_IDENTICAL                      83,188          +27,088
+    WEIGHT_STREAMING                     66,812          +10,712
+    REFIT_INDIVIDUAL                     67,084          +10,984
+    STRICT_NANS                          56,100               +0
+    MONITOR_MEMORY                       56,100               +0
+    DISTRIBUTIVE_INDEPENDENCE            66,812          +10,712
+
+    only 12 of 20 flags changed the plan at all: ['DEBUG', 'DISTRIBUTIVE_INDEPENDENCE', 'EDITABLE_TIMING_CACHE', 'ERROR_ON_TIMING_CACHE_MISS', 'REFIT', 'REFIT_IDENTICAL', 'REFIT_INDIVIDUAL', 'SAFETY_SCOPE', 'STRIP_PLAN', 'TF32', 'VERSION_COMPATIBLE', 'WEIGHT_STREAMING']
+    -> every flag was *accepted*; none of them failed the build. Acceptance is not effect.
+       The other flags are not no-ops - they act at runtime, or in the build log, or on
+       hardware this machine does not have. A plan-size diff is simply the wrong probe for them.
+============================== End   [case_flag_matrix]
+============================== Start [case_version_compatible_and_lean_runtime,(56100,),{}]
+    baseline                                             56,100 B
+    VERSION_COMPATIBLE                              104,822,012 B
+    VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME            66,812 B
+[12/10/2026-07:17:01] [TRT] [E] IBuilderConfig::setFlag: Error Code 3: API Usage Error (Parameter check failed, condition: builderFlag != BuilderFlag::kEXCLUDE_LEAN_RUNTIME || flags[BuilderFlag::kVERSION_COMPATIBLE]. kEXCLUDE_LEAN_RUNTIME can only be set if kVERSION_COMPATIBLE is set. In apiCheckAndSetFlag at /_src/optimizer/api/builderConfig.cpp:185)
+    EXCLUDE_LEAN_RUNTIME alone                           56,100 B
+
+    the embedded lean runtime costs 100 MiB on a 55 KiB engine
+Traceback (most recent call last):
+  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/02-API/BuilderFlag/main.py", line 337, in <module>
+    case_version_compatible_and_lean_runtime(baseline_size)
+  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/tensorrt_cookbook/utils_cookbook.py", line 583, in f_with_mark
+    result = f(*args, **kargs)
+             ^^^^^^^^^^^^^^^^^
+  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/02-API/BuilderFlag/main.py", line 206, in case_version_compatible_and_lean_runtime
+    assert difference < TOLERANCE, \
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME should land back on the baseline: 66,812 B vs 56,100 B (differ by 10,712 B)

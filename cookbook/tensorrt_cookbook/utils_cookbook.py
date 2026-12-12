@@ -84,7 +84,6 @@ _COMMON_MEMBER_EXCLUDE_SET = {
     "algorithm_selector",
     "error_recorder",
     "gpu_allocator",
-    "int8_calibrator",
     "progress_monitor",
     "_pybind11_conduit_v1_",
 }

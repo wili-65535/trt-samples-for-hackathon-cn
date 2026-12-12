@@ -1,32 +1,10 @@
-# INT8 without a calibrator
+# Explicit INT8 quantization
 
-+ What replaced `polygraphy.backend.trt.Calibrator` on TensorRT 11.
-
-+ Steps to run.
+Compare FP32 and INT8 QAT models using the same TensorRT builder configuration. The INT8 model carries quantization scales in its ONNX graph.
 
 ```bash
 python3 main.py
 ```
-
-## The old flow is gone, and it fails late
-
-Polygraphy 0.50.3 still ships a `Calibrator` that wraps TensorRT's
-implicit-quantization flow. On TensorRT 11 the API it wraps no longer exists:
-
-```
-trt.BuilderFlag.INT8         : REMOVED
-trt.IInt8Calibrator          : REMOVED
-trt.IInt8EntropyCalibrator2  : REMOVED
-trt.IInt8MinMaxCalibrator    : REMOVED
-
-CreateConfig(int8=True)      : PolygraphyException: int8 in CreateConfig is not available on TensorRT version 11.1...
-CreateConfig(calibrator=...) : AttributeError: module 'tensorrt' has no attribute 'IInt8EntropyCalibrator2'
-```
-
-Note the second line: `from polygraphy.backend.trt import Calibrator` **succeeds**,
-and so does constructing one with a data loader. The failure only arrives inside
-TensorRT when the engine is built. Code written against the upstream
-`04_int8_calibration_in_tensorrt` example looks fine until it runs.
 
 ## Quantization lives in the graph now
 
@@ -55,14 +33,6 @@ quantized model computes something different on purpose. For a classifier the
 useful question is whether the ranking survives, which is what
 [`../02-ComparingBackends/`](../02-ComparingBackends/README.md) reaches for
 `PostprocessFunc.top_k` + `CompareFunc.indices` to answer.
-
-## Migration summary
-
-| TensorRT 10 and earlier | TensorRT 11 |
-| --- | --- |
-| `CreateConfig(int8=True, calibrator=Calibrator(...))` | quantize the ONNX offline, build normally |
-| calibration cache managed at build time | scales are initializers in the model |
-| implicit quantization, builder chooses | explicit quantization, graph decides |
 
 ## Related
 

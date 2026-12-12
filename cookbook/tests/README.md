@@ -10,14 +10,38 @@ Each example directory can optionally include a `unit_test.yaml`:
 
 If a directory does not contain `unit_test.yaml` but does contain `main.py`, the runner uses the default behavior:
 
-- `run = ["python3 main.py > log-main.py.log"]`
+- `python3 main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1`
+
+## Test logs
+
+The runner chooses a log directory using CUDA device 0 as seen by the test process. B200 (SM100)
+uses `tests/output-sm100/`, RTX PRO 5000 (SM120) uses `tests/output-sm120/`, and other architectures or
+GPU-free runs use `tests/output/`. Each output directory mirrors the cookbook example paths. Use
+`--log-root PATH` to select a separate destination for an individual run.
+
+A full run with the default log path starts a fresh directory for the selected architecture.
+If a previous directory exists, the runner renames it to a timestamped sibling such as
+`tests/.output-sm120.previous-20261211T120000Z-a1b2c3d4/` and prints the archive path.
+The runner creates each new case directory when that case starts. Filtered runs and runs with
+`--log-root` write into their chosen directory without rotating it. Listing and dry runs do not
+rotate any logs.
+
+Test commands receive `TRT_COOKBOOK_TEST_LOG_DIR` for the current example and
+`TRT_COOKBOOK_TEST_LOG_ROOT` for logs shared by multiple examples. Redirect stdout and stderr to
+the same log. Steps run from their example directory so model and build paths still work. The
+runner collects newly written case-local `.log` files after the case, including on failure, so
+steps that read their own logs can finish first. `--clean` runs the example's cleanup after log
+collection. Versioned API inventories and internal diagnostic logs keep their dedicated locations.
+
+Current architecture logs are in [SM100](output-sm100/) and [SM120](output-sm120/). Earlier reports
+and logs are retained together in their previous-run directories.
 
 Centralized directory skipping can be configured in `tests/skip_tests.yaml`:
 
 ```yaml
 version: 1
 skip:
-  - 07-Tool/NetworkSerialization/TRT-8-version
+  - 91-OldStuff/NetworkSerialization-TRT8
 ```
 
 Notes:
@@ -44,7 +68,7 @@ env:                       # Optional, inject environment variables
 pre:                       # Optional, execute before run
   - "make build"
 run:                       # Required when using unit_test.yaml
-  - "python3 main.py > log-main.py.log"
+  - python3 main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
 post:                      # Optional, execute after run
   - "python3 verify.py"
 
@@ -76,6 +100,7 @@ Basics:
 - `--list`: list runnable examples only
 - `--dry-run`: print commands only, do not execute
 - `--summary-json PATH`: output a JSON summary report
+- `--log-root PATH`: override the default log directory for this run
 
 Selection:
 
@@ -105,7 +130,7 @@ tags: [plugin, compile]
 pre:
   - "make build"
 run:
-  - "python3 main.py > log-main.py.log"
+  - python3 main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
 clean:
   - "make clean"
   - "rm -rf *.log"
@@ -119,7 +144,7 @@ tags: [tool, polygraphy]
 run:
   - "chmod +x main.sh"
   - "./main.sh"
-  - "polygraphy run --help > Help-run.txt"
+  - "polygraphy run --help > Help-run.txt 2>&1"
 clean:
   - "rm -rf *.json *.lock *.log *.onnx *.so *.TimingCache *.trt polygraphy_run.py"
 ```

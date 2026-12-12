@@ -60,7 +60,8 @@ def run():
             f.write(engine_bytes)
             print(f"Succeed saving engine ({trt_file})")
 
-    engine = trt.Runtime(logger).deserialize_cuda_engine(engine_bytes)          # Create inference engine
+    runtime = trt.Runtime(logger)
+    engine = runtime.deserialize_cuda_engine(engine_bytes)                      # Create inference engine
     if engine is None:
         print("Fail getting engine for inference")
         return

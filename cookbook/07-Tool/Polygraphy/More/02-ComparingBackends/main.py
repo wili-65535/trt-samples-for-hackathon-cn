@@ -177,7 +177,7 @@ def case_fp16_is_refused_not_ignored() -> None:
 
     Worth contrasting with Torch-TensorRT, where the equivalent
     `enabled_precisions={torch.float16}` is accepted, ignored, and never warned
-    about -- see `06-DLFrameworkTRT/Torch-TensorRT/MixedPrecisionAutocast/`.
+    about -- see `20-PyTorch/Torch-TensorRT/MixedPrecisionAutocast/`.
     Same underlying change in TensorRT 11, opposite ergonomics.
     """
     # The flag is only validated when the config is actually applied to a

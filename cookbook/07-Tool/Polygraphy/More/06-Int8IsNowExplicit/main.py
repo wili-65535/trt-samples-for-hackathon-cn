@@ -14,32 +14,14 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""INT8 without a calibrator: what replaced `polygraphy.backend.trt.Calibrator`.
+"""Compare FP32 and explicitly quantized ONNX models in TensorRT.
 
-Polygraphy still ships a `Calibrator` that wraps TensorRT's implicit-quantization
-flow -- feed it a data loader, it handles the device copies and the calibration
-cache. **On TensorRT 11 none of that works**, because the API it wraps was
-removed along with weak typing:
-
-    trt.BuilderFlag.INT8            gone
-    trt.IInt8Calibrator             gone
-    trt.IInt8EntropyCalibrator2     gone
-
-`case_the_calibrator_api_is_gone` shows the exact failures, because a dead API
-that still imports cleanly is worse than one that does not exist.
-
-The replacement is **explicit quantization**: `QuantizeLinear` / `DequantizeLinear`
-pairs are baked into the ONNX by a quantization toolkit (NVIDIA ModelOpt,
-`pytorch-quantization`, or QAT), and TensorRT honours what the graph says --
-exactly like FP16 moved from a builder flag to a network declaration in
-`../05-BuildNetworkByHand/`.
-
-`00-Data/model/model-trained-int8-qat.onnx` is such a model and is used below.
+The QAT model from 00-Data carries its scales in QuantizeLinear and
+DequantizeLinear nodes, so both models use the same builder configuration.
 """
 
 import numpy as np
 import onnx
-import tensorrt as trt
 from polygraphy.backend.trt import CreateConfig, EngineFromNetwork, NetworkFromOnnxPath, TrtRunner
 from polygraphy.logger import G_LOGGER
 
@@ -50,40 +32,6 @@ G_LOGGER.module_severity = G_LOGGER.ERROR
 float_onnx = str(cookbook_path("00-Data", "model", "model-trained.onnx"))
 qat_onnx = str(cookbook_path("00-Data", "model", "model-trained-int8-qat.onnx"))
 data = {"x": np.load(cookbook_path("00-Data", "data", "InferenceData.npy"))}
-
-def calibration_data():
-    """What a calibrator used to be fed: a few representative batches."""
-    for _ in range(4):
-        yield {"x": np.random.rand(1, 1, 28, 28).astype(np.float32)}
-
-@case_mark
-def case_the_calibrator_api_is_gone() -> None:
-    """Every entry point of the old flow, and how each one fails now.
-
-    Worth listing individually: the imports all still succeed, so the code looks
-    fine until it runs. Polygraphy's own `Calibrator` fails deepest -- it raises
-    from inside TensorRT rather than reporting a missing feature.
-    """
-    for name in ["INT8"]:
-        print(f"    trt.BuilderFlag.{name:<4}         : {'present' if hasattr(trt.BuilderFlag, name) else 'REMOVED'}")
-    for name in ["IInt8Calibrator", "IInt8EntropyCalibrator2", "IInt8MinMaxCalibrator"]:
-        print(f"    trt.{name:<24}: {'present' if hasattr(trt, name) else 'REMOVED'}")
-
-    try:
-        EngineFromNetwork(NetworkFromOnnxPath(float_onnx), config=CreateConfig(int8=True))()
-        print("    CreateConfig(int8=True)      : unexpectedly accepted")
-    except Exception as e:
-        print(f"    CreateConfig(int8=True)      : {type(e).__name__}: {str(e).splitlines()[0][:62]}")
-
-    try:
-        from polygraphy.backend.trt import Calibrator
-        calibrator = Calibrator(data_loader=calibration_data())
-        EngineFromNetwork(NetworkFromOnnxPath(float_onnx), config=CreateConfig(calibrator=calibrator))()
-        print("    CreateConfig(calibrator=...) : unexpectedly accepted")
-    except Exception as e:
-        print(f"    CreateConfig(calibrator=...) : {type(e).__name__}: {str(e).splitlines()[0][:62]}")
-    print("    the import of `Calibrator` succeeds; only using it fails")
-    return
 
 @case_mark
 def case_quantization_lives_in_the_graph_now() -> None:
@@ -122,7 +70,6 @@ def case_build_and_compare() -> None:
     return
 
 if __name__ == "__main__":
-    case_the_calibrator_api_is_gone()
     case_quantization_lives_in_the_graph_now()
     case_build_and_compare()
 

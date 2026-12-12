@@ -12,6 +12,11 @@ python3 main.py
 
 + Note: `IMoELayer` is currently supported only on SM 10.x (Blackwell) / SM 11.x (Thor); on other hardware `add_moe` may return `None` or the build may fail, which the example guards against.
 
++ On the RTX PRO 5000 Blackwell (SM120), TensorRT 11.3.0.99 rejected both engine builds with
+  `SM 12.x not yet supported`. The script printed the MoE API information and returned success, so
+  the runner counted the case as passed. See the [B200 reference log](../../../tests/output-sm100/02-API/Layer/MoE/log-main.py.log)
+  and the [SM120 run log](../../../tests/output-sm120/02-API/Layer/MoE/log-main.py.log).
+
 + Input / output data type and shape:
   + `hidden_states` of type `T` with shape `[batchSize, seqLen, hiddenSize]`; `selected_experts_for_tokens` of type `M` with shape `[batchSize, seqLen, topK]`; `scores_for_selected_experts` of type `T` with shape `[batchSize, seqLen, topK]`.
   + Optional expert weights (set via `set_gated_weights` / biases): `fc_gate_weights`, `fc_up_weights` of shape `[numExperts, hiddenSize, moeInterSize]`, `fc_down_weights` of shape `[numExperts, moeInterSize, hiddenSize]`.

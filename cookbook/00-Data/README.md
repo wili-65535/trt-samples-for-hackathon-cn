@@ -45,7 +45,6 @@ python3 get-data.py
 + By default, 6000 train images and 500 test images are generated and used for cookbook's data.
 + `data/test/*.jpg`: data for test
 + `data/train/*.jpg`: data for training
-+ `data/CalibrationData.npy`: example calibration input data (deprecated)
 + `data/InferenceData.npy`: example inference input data
 + `data/TestData.npz`: example test data for training
 + `data/TrainData.npz`: example train data for training
@@ -92,7 +91,7 @@ the last consumer, delete the model.
 
 | File                                        | Content                                                         | Used by                                                                                                   |
 | :------------------------------------------ | :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
-| `model/model-trained.pth`                   | the trained network as a pyTorch checkpoint                     | `06-DLFrameworkTRT/Torch-TensorRT`                                                                        |
+| `model/model-trained.pth`                   | the trained network as a pyTorch checkpoint                     | `20-PyTorch/Torch-TensorRT`                                                                        |
 | `model/model-trained.onnx`                  | the trained network exported to ONNX — the cookbook's workhorse | ~56 examples                                                                                              |
 | `model/model-trained.npz`                   | external weight file, as a numpy archive                        | `03-Workflow/pyTorch-TensorRT` (python and C++), `04-Feature/Refit`, `tensorrt_cookbook/utils_network.py` |
 | `model/model-untrained.onnx`                | the same graph with random weights                              | `04-Feature/Refit` (the engine that gets refitted)                                                        |

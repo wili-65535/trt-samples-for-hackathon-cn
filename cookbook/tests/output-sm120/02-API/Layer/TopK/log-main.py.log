@@ -1,0 +1,179 @@
+[TensorRT-Cookbook] Version: 2.0.0
+[12/10/2026-07:23:54] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/10/2026-07:23:54] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/10/2026-07:23:55] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/10/2026-07:23:55] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+============================== Start [case_simple,(),{}]
+
+================ Public members of <tensorrt.tensorrt.ITopKLayer object at 0x710a43eea3b0> (instance)
+ 0 Callback members: []
+ 0 Callable methods: []
+ 4 Non-callable attributions: ['axes', 'indices_type', 'k', 'op']
+Input ->DataType.FLOAT, (3, 4, 5), (3, 4, 5), tensor
+Output->DataType.FLOAT, (3, 2, 5), (3, 2, 5), (Unnamed Layer* 0) [TopK]_output
+Output->DataType.INT64, (3, 2, 5), (3, 2, 5), (Unnamed Layer* 0) [TopK]_output (1)
+tensor
+[[[40. 28. 44. 33. 41.]
+  [46.  6.  1. 13. 42.]
+  [ 5.  4. 54.  7. 37.]
+  [18.  0. 12. 47. 59.]]
+
+ [[ 8. 43. 39. 15. 35.]
+  [ 9. 22. 52. 14. 48.]
+  [25. 31. 53. 24. 32.]
+  [ 2. 36.  3. 58. 20.]]
+
+ [[16. 26. 38. 51. 55.]
+  [49. 10. 34. 23. 57.]
+  [11. 27. 21. 45. 50.]
+  [29. 56. 17. 19. 30.]]]
+(Unnamed Layer* 0) [TopK]_output
+[[[46. 28. 54. 47. 59.]
+  [40.  6. 44. 33. 42.]]
+
+ [[25. 43. 53. 58. 48.]
+  [ 9. 36. 52. 24. 35.]]
+
+ [[49. 56. 38. 51. 57.]
+  [29. 27. 34. 45. 55.]]]
+(Unnamed Layer* 0) [TopK]_output (1)
+[[[1 0 2 3 3]
+  [0 1 0 0 1]]
+
+ [[2 0 2 3 1]
+  [1 3 1 2 0]]
+
+ [[1 3 0 0 1]
+  [3 2 1 2 0]]]
+============================== End   [case_simple]
+============================== Start [case_deprecated,(),{}]
+Input ->DataType.FLOAT, (3, 4, 5), (3, 4, 5), tensor
+Output->DataType.FLOAT, (3, 2, 5), (3, 2, 5), (Unnamed Layer* 0) [TopK]_output
+Output->DataType.INT64, (3, 2, 5), (3, 2, 5), (Unnamed Layer* 0) [TopK]_output (1)
+tensor
+[[[54.  0. 38. 31. 29.]
+  [39. 14. 58. 45. 25.]
+  [37. 47. 15. 49.  3.]
+  [ 8. 41. 10. 13. 27.]]
+
+ [[ 5.  7. 34. 50.  4.]
+  [ 6. 11. 22. 48. 56.]
+  [36. 52. 57. 35. 20.]
+  [ 2. 28. 18. 16. 51.]]
+
+ [[46.  9. 17. 26. 53.]
+  [21. 32.  1. 30. 42.]
+  [55. 59. 24. 33. 40.]
+  [19. 43. 23. 44. 12.]]]
+(Unnamed Layer* 0) [TopK]_output
+[[[54. 47. 58. 49. 29.]
+  [39. 41. 38. 45. 27.]]
+
+ [[36. 52. 57. 50. 56.]
+  [ 6. 28. 34. 48. 51.]]
+
+ [[55. 59. 24. 44. 53.]
+  [46. 43. 23. 33. 42.]]]
+(Unnamed Layer* 0) [TopK]_output (1)
+[[[0 2 1 2 0]
+  [1 3 0 1 3]]
+
+ [[2 2 2 0 1]
+  [1 3 0 1 3]]
+
+ [[2 2 2 3 0]
+  [0 3 3 2 1]]]
+============================== End   [case_deprecated]
+============================== Start [case_shape_input,(),{}]
+Input ->DataType.FLOAT, (3, 4, 5), (3, 4, 5), tensor
+Input ->DataType.INT32, (), (), tensor1
+Output->DataType.FLOAT, (3, -1, 5), (3, 2, 5), (Unnamed Layer* 0) [TopK]_output
+Output->DataType.INT32, (3, -1, 5), (3, 2, 5), (Unnamed Layer* 0) [TopK]_output (1)
+tensor
+[[[55. 53. 37. 21. 39.]
+  [59. 40.  7.  1. 11.]
+  [30. 13.  9.  8.  3.]
+  [12. 47. 44. 54. 35.]]
+
+ [[31. 48. 56. 18. 27.]
+  [42. 10. 17. 50. 51.]
+  [ 5. 41.  6. 34. 25.]
+  [15. 52. 49. 24.  2.]]
+
+ [[22.  4. 23. 19. 16.]
+  [46. 38. 14. 29. 57.]
+  [32. 28. 20. 36. 43.]
+  [58.  0. 33. 26. 45.]]]
+tensor1
+[2]
+(Unnamed Layer* 0) [TopK]_output
+[[[59. 53. 44. 54. 39.]
+  [55. 47. 37. 21. 35.]]
+
+ [[42. 52. 56. 50. 51.]
+  [31. 48. 49. 34. 27.]]
+
+ [[58. 38. 33. 36. 57.]
+  [46. 28. 23. 29. 45.]]]
+(Unnamed Layer* 0) [TopK]_output (1)
+[[[1 0 3 3 0]
+  [0 3 0 0 3]]
+
+ [[1 3 0 1 1]
+  [0 0 3 2 0]]
+
+ [[3 1 3 2 1]
+  [1 2 0 1 3]]]
+============================== End   [case_shape_input]
+============================== Start [case_dds,(),{}]
+Input ->DataType.FLOAT, (3, 4, 5), (3, 4, 5), tensor
+Input ->DataType.INT32, (-1,), (2,), tensor1
+Output->DataType.FLOAT, (3, -1, 5), (3, -1, 5), (Unnamed Layer* 1) [TopK]_output
+Output->DataType.INT32, (3, -1, 5), (3, -1, 5), (Unnamed Layer* 1) [TopK]_output (1)
+tensor
+[[[51. 35. 46. 25.  6.]
+  [16. 58. 40. 56. 37.]
+  [43. 21. 36. 10. 22.]
+  [33. 19.  1.  4.  0.]]
+
+ [[30.  3. 54. 42. 48.]
+  [ 2.  8. 20. 29. 27.]
+  [24. 53. 49. 14. 59.]
+  [55. 13. 34. 39. 12.]]
+
+ [[28. 18. 11. 52. 17.]
+  [31.  7. 57. 44. 50.]
+  [ 9. 38. 45. 41. 15.]
+  [47. 26.  5. 23. 32.]]]
+tensor1
+[ 3 -1]
+(Unnamed Layer* 1) [TopK]_output
+[[[51. 58. 46. 56. 37.]
+  [43. 35. 40. 25. 22.]]
+
+ [[55. 53. 54. 42. 59.]
+  [30. 13. 49. 39. 48.]]
+
+ [[47. 38. 57. 52. 50.]
+  [31. 26. 45. 44. 32.]]]
+(Unnamed Layer* 1) [TopK]_output (1)
+[[[0 1 0 1 1]
+  [2 0 1 0 2]]
+
+ [[3 2 0 0 2]
+  [0 3 2 3 0]]
+
+ [[3 2 1 0 1]
+  [1 3 2 1 3]]]
+============================== End   [case_dds]
+Members of tensorrt.tensorrt.TopKOperation:
+ 0 -> MAX
+ 1 -> MIN
+Members of tensorrt.tensorrt.ReduceOperation:
+ 0 -> SUM
+ 1 -> PROD
+ 2 -> MAX
+ 3 -> MIN
+ 4 -> AVG
+ 5 -> NONE
+Finish

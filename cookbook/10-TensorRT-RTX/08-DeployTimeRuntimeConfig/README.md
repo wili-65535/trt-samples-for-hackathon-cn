@@ -113,6 +113,11 @@ rather than raising, and the build then silently produces a plan for the *curren
 the one you asked for. Check the return value — a cross-compiled plan that quietly targets the build
 machine is indistinguishable from a correct one until it reaches the deploy machine.
 
+In the RTX PRO 5000 run with TensorRT-RTX 1.7.1.116, the default and `CURRENT` (SM120) builds
+succeeded. The `SM75` cross-target rejected the FP32 matrix multiply, and the example failed when
+it tried to hash the missing plan. See the [B200 reference log](../../tests/output-sm100/10-TensorRT-RTX/08-DeployTimeRuntimeConfig/log-main.py.log)
+and the [SM120 run log](../../tests/output-sm120/10-TensorRT-RTX/08-DeployTimeRuntimeConfig/log-main.py.log).
+
 ## What does not work on this machine
 
 Measured by `case_unavailable_here`, not assumed:

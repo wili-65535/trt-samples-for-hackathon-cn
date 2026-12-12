@@ -89,8 +89,8 @@ def case_setting_a_layer_precision() -> None:
     that gave them their meaning. Polygraphy checks for the attribute and raises a
     message naming the version, which is the most useful thing it could do here.
 
-    Compare `Calibrator` in `../06-Int8IsNowExplicit/` and `TacticRecorder` in
-    `../12-TacticsAndReproducibility/`, which construct happily and fail later.
+    `TacticRecorder` in `../12-TacticsAndReproducibility/` hits a missing
+    TensorRT interface later in the workflow.
     """
     print(f"    trt.ILayer.precision exists: {hasattr(trt.ILayer, 'precision')}")
     print(f"    BuilderFlag.*PRECISION_CONSTRAINTS: {[f for f in dir(trt.BuilderFlag) if 'PRECISION' in f] or 'none left'}")

@@ -47,9 +47,8 @@ BuilderFlag.*PRECISION_CONSTRAINTS: none left
 SetLayerPrecisions: PolygraphyException: layer precision in SetLayerPrecisions is not available on TensorRT version 11.1.0.106.
 ```
 
-Compare `Calibrator` in [`../06-Int8IsNowExplicit/`](../06-Int8IsNowExplicit/README.md)
-and `TacticRecorder` in [`../12-TacticsAndReproducibility/`](../12-TacticsAndReproducibility/README.md),
-which construct happily and fail much later.
+`TacticRecorder` hits its missing TensorRT interface later in the workflow.
+See [Tactics and reproducibility](../12-TacticsAndReproducibility/README.md).
 
 `SetTensorDatatypes` fails the bad way:
 

@@ -1,0 +1,101 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_parse_logs,(),{}]
+Device information (from build log):
+    Selected Device: NVIDIA RTX PRO 5000 Blackwell
+    Compute Capability: 12.0
+    SMs: 110
+    Device Global Memory: 48463 MiB
+
+Build options (subset):
+    Precision: Strongly Typed
+
+Performance summary (from profile log):
+    Throughput: 34803.1
+    Latency: [0.0270996, 0.0371094, 0.0278673, 0.0278931, 0.0280762, 0.0280762, 0.0289307]
+    GPU Compute Time: [0.0270996, 0.0371094, 0.0278673, 0.0278931, 0.0280762, 0.0280762, 0.0289307]
+============================== End   [case_parse_logs]
+============================== Start [case_write_metadata,(),{}]
+Wrote model.build.metadata.json and model.profile.metadata.json
+============================== End   [case_write_metadata]
+============================== Start [case_summary_with_metadata,(),{}]
+Model:
+	Inputs: x: [4, 1, 28, 28]x(Linear) Row major linear format
+	Outputs: y: [4, 10]x(Linear) Row major linear format
+		z: [4]x(Linear) Row major linear format
+	Average time: 0.066 ms
+	Layers: 19
+	Weights: 0.0 MB
+	Activations: 1.5 MB
+Device Properties:
+	Available Devices: 
+	Device 0: "NVIDIA RTX PRO 5000 Blackwell" UUID
+	Selected Device: NVIDIA RTX PRO 5000 Blackwell
+	Selected Device ID: 0
+	Selected Device UUID: GPU-afce5bf6-f63e-f2d3-d802-06f73a12f153
+	Compute Capability: 12.0
+	SMs: 110.0
+	Device Global Memory: 48463 MiB
+	Shared Memory per SM: 100 KiB
+	Memory Bus Width: 384.0
+	Application Compute Clock Rate: 2.377 GHz
+	Application Memory Clock Rate: 14.001 GHz
+Builder Configuration:
+	Format: ONNX
+	Model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained-int8-qat.onnx
+	Output: 
+	Memory Pools: workspace
+	avgTiming: 8
+	Precision: Strongly Typed
+	Layer Device Types: 
+	Decomposable Attentions: 
+	Refit: Disabled
+	Strip weights: Disabled
+	Version Compatible: Disabled
+	ONNX Plugin InstanceNorm: Disabled
+	ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
+	ONNX kREPORT_CAPABILITY_DLA flag: Disabled
+	ONNX kADJUST_FOR_DLA flag: Disabled
+	ONNX kENABLE_PLUGIN_OVERRIDE flag: Disabled
+	TensorRT runtime: full
+	Lean DLL Path: 
+	Tempfile Controls: { in_memory
+	Exclude Lean Runtime: Disabled
+	Sparsity: Disabled
+	Safe mode: Disabled
+	Build DLA standalone loadable: Disabled
+	Allow GPU fallback for DLA: Disabled
+	DirectIO mode: Disabled
+	Skip inference: Enabled
+	Save engine: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/00-LoadEnginePlan/../data/model.engine
+	Load engine: 
+	Profiling verbosity: 2
+	Tactic sources: Using default tactic sources
+	timingCacheMode: local
+	timingCacheFile: 
+	Enable Compilation Cache: Enabled
+	Enable Monitor Memory: Disabled
+	CPU Only Mode: Disabled
+	errorOnTimingCacheMiss: Disabled
+	Preview Features: Use default preview flags.
+	MaxAuxStreams: -1
+	BuilderOptimizationLevel: -1
+	MaxTactics: -1
+	Weight Streaming: Disabled
+	Runtime Platform: Same As Build
+	Debug Tensors: 
+	Distributive Independence: Disabled
+	Mark Unfused Tensors As Debug Tensors: Disabled
+	Input(s)s format: CHW
+	Output(s)s format: CHW
+	Input build shape (profile 0): x=4x1x28x28+4x1x28x28+4x1x28x28
+Performance Summary:
+	Throughput: 34803.1
+	Latency: [0.0270996, 0.0371094, 0.0278673, 0.0278931, 0.0280762, 0.0280762, 0.0289307]
+	Enqueue Time: [0.000976562, 0.0241699, 0.00131265, 0.00128174, 0.00146484, 0.00146484, 0.00170898]
+	H2D Latency: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+	GPU Compute Time: [0.0270996, 0.0371094, 0.0278673, 0.0278931, 0.0280762, 0.0280762, 0.0289307]
+	D2H Latency: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+	Total Host Walltime: 3.00005
+	Total GPU Compute Time: 2.90966
+============================== End   [case_summary_with_metadata]
+Finish

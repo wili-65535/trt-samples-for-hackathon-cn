@@ -70,30 +70,23 @@ class NetworkSerialization:
         "add_optimization_profile",  # Setter
         "can_run_on_DLA",  # Layer part
         "clear_flag",  # Setter
-        "clear_quantization_flag",  # Setter
         "create_timing_cache",  # Setter
-        "get_calibration_profile",  # SP
         "get_device_type",  # Layer part
         "get_flag",  # `flags` field
         "get_memory_pool_limit",  # SP
         "get_preview_feature",  # SP
-        "get_quantization_flag",  # SP
         "get_timing_cache",  # TODO: add support for timing cache and remove this
         "is_device_type_set",  # Layer part
-        "quantization_flags",  # `Quantization Flag` field
         "reset_device_type",  # Setter for per layer
         "reset",  # Setter
-        "set_calibration_profile",  # Setter
         "set_device_type",  # Setter for per layer
         "set_flag",  # Setter
         "set_memory_pool_limit",  # Setter
         "set_preview_feature",  # Setter
-        "set_quantization_flag",  # Setter
         "set_tactic_sources",  # Setter
         "set_timing_cache",  # Setter
     }
     _s2 = {
-        "calibration_profile",  # SP
         "default_device_type",  # SP
         "engine_capability",  # SP
         "get_tactic_sources",  # SP
@@ -103,7 +96,6 @@ class NetworkSerialization:
         "optimization_profile_list",  # SP
         "preview_feature",  # SP
         "profiling_verbosity",  # SP
-        "quantization_flag",  # SP
         "runtime_platform",  # SP
         "tiling_optimization_level",  # SP
     }

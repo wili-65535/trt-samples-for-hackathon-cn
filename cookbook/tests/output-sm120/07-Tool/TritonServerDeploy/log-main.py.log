@@ -1,0 +1,25 @@
+
+============================== Start [case_build_model_repository]
+    Engine: model_repository/mnist-cnn/1/model.plan (13258068 B)
+    Config: model_repository/mnist-cnn/config.pbtxt
+    Repository:
+        model_repository/mnist-cnn
+        model_repository/mnist-cnn/1
+        model_repository/mnist-cnn/1/model.plan
+        model_repository/mnist-cnn/config.pbtxt
+============================== End   [case_build_model_repository]
+
+Input: (4, 1, 28, 28) float32
+
+============================== Start [case_reference_inference]
+    y[0] = [ -0.599   -2.3657   5.6143  10.2168 -11.5503   0.8892  -5.1516  -3.6254  19.6232  -3.7577]
+    z    = [8, 8, 8, 8]
+============================== End   [case_reference_inference]
+
+============================== Start [case_serve_and_query]
+    skipped, no `tritonserver` binary in PATH (set TRITONSERVER_BIN to override).
+    The model repository above is ready to be served, see README.md for how to run it:
+        tritonserver --model-repository=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/TritonServerDeploy/model_repository
+============================== End   [case_serve_and_query]
+
+Finish

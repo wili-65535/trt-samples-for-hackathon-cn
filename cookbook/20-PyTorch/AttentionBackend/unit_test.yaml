@@ -1,0 +1,5 @@
+version: 1
+tags: [pytorch, attention]
+timeout: 900
+run:
+  - python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1

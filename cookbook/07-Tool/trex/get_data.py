@@ -30,6 +30,7 @@
 #
 # strongly typed by default and precision is derived from the ONNX graph itself.
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -40,6 +41,8 @@ from tensorrt_cookbook import cookbook_path
 model_dir = cookbook_path("00-Data", "model")
 data_path = Path(__file__).parent / "data"
 version_stamp = data_path / "trt-version.txt"
+test_log_root = os.environ.get("TRT_COOKBOOK_TEST_LOG_ROOT")
+log_path = Path(test_log_root) / "07-Tool/trex/data" if test_log_root else data_path
 
 # Build with a fixed shape (min == opt == max) so the engine-graph JSON reports
 # concrete tensor dimensions; this keeps the activation byte accounting correct.
@@ -52,9 +55,8 @@ engines = [
     ("model.fp16", model_dir / "model-trained.onnx"),
 ]
 
-def _stamped_version():
-    """TensorRT version that produced the artifacts in `data/`, or None if unknown."""
-    return version_stamp.read_text().strip() if version_stamp.exists() else None
+def _artifact_stamp():
+    return version_stamp.read_text().splitlines() if version_stamp.exists() else []
 
 def run(cmd, log_file):
     print(f"[get_data] Running: {' '.join(cmd)}")
@@ -68,6 +70,8 @@ def build_and_profile(prefix, onnx_file):
     graph_json = data_path / f"{prefix}.graph.json"
     profile_json = data_path / f"{prefix}.profile.json"
     timing_json = data_path / f"{prefix}.timing.json"
+    build_log = log_path / f"{prefix}.build.log"
+    profile_log = log_path / f"{prefix}.profile.log"
 
     # The JSON files are shared by all trex sub-examples; skip if already built.
     #
@@ -75,7 +79,8 @@ def build_and_profile(prefix, onnx_file):
     # `14-EngineArchive` deserializes this plan, and a plan only loads on the TensorRT that wrote
     # it. Without the version stamp a checkout carried across a TensorRT upgrade keeps the stale
     # engine and fails much later with `Failed to deserialize the engine plan`.
-    if engine_file.exists() and graph_json.exists() and profile_json.exists() and timing_json.exists() and _stamped_version() == trt.__version__:
+    artifacts = (engine_file, graph_json, profile_json, timing_json, build_log, profile_log)
+    if all(path.exists() for path in artifacts) and _artifact_stamp() == [trt.__version__, str(log_path.resolve())]:
         print(f"[get_data] Reusing existing artifacts for '{prefix}' (built by TensorRT {trt.__version__})")
         return
 
@@ -90,7 +95,7 @@ def build_and_profile(prefix, onnx_file):
             "--skipInference",
             *shapes,
         ],
-        data_path / f"{prefix}.build.log",
+        build_log,
     )
 
     # 2. Profile the engine and export the profile + timing JSON.
@@ -108,18 +113,19 @@ def build_and_profile(prefix, onnx_file):
             "--iterations=50",
             "--warmUp=200",
         ],
-        data_path / f"{prefix}.profile.log",
+        profile_log,
     )
     print(f"[get_data] Wrote {graph_json}, {profile_json}, {timing_json}")
 
 def main():
     data_path.mkdir(exist_ok=True)
-    previous = _stamped_version()
+    log_path.mkdir(parents=True, exist_ok=True)
+    previous = next(iter(_artifact_stamp()), None)
     if previous is not None and previous != trt.__version__:
         print(f"[get_data] Artifacts were built by TensorRT {previous}, now running {trt.__version__} -> rebuilding")
     for prefix, onnx_file in engines:
         build_and_profile(prefix, onnx_file)
-    version_stamp.write_text(trt.__version__)
+    version_stamp.write_text(f"{trt.__version__}\n{log_path.resolve()}\n")
 
 if __name__ == "__main__":
     main()

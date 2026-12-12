@@ -25,11 +25,8 @@ trt.IAlgorithmSelector present in TensorRT 11.1.0.106: False
 IBuilderConfig.algorithm_selector: False
 ```
 
-`TacticReplayData` survives because it is only an `OrderedDict` and never touches
-TensorRT — the same shape of trap as `Calibrator` in
-[`../06-Int8IsNowExplicit/`](../06-Int8IsNowExplicit/README.md): the object
-constructs, so the code reads as healthy until it meets the builder. This is the
-fourth upstream Polygraphy example that does not run on TensorRT 11.
+`TacticReplayData` can still be constructed because it stores the replay data in an
+`OrderedDict`. Applying the recorder or replayer requires the removed TensorRT interface.
 
 ## `save_timing_cache=` is write-only
 

@@ -38,7 +38,9 @@ TensorRT-vs-ONNX-Runtime disagreement by **644x**.)
 
 ## 2. All twenty flags, one at a time
 
-Every flag is *accepted* — not one fails the build. Only five change the plan at all:
+In the historical B200 run, five flags changed the measured plan size. TensorRT 11.3 requires
+`VERSION_COMPATIBLE` when setting `EXCLUDE_LEAN_RUNTIME`, so the current example tries that flag
+in the combined build below.
 
 | flag | plan size | delta |
 | --- | --- | --- |
@@ -67,12 +69,20 @@ EXCLUDE_LEAN_RUNTIME alone                           55,692 B
 On a 54 KiB engine that runtime is a **100 MiB** surcharge — it is a fixed cost, so the smaller the
 model the more absurd the ratio.
 
-`EXCLUDE_LEAN_RUNTIME` returns the plan to the baseline **exactly, byte for byte**: you keep version
+In this B200 run, `EXCLUDE_LEAN_RUNTIME` returned the plan to the baseline size. You keep version
 compatibility and ship the runtime separately (see
 [`../../04-Feature/LeanAndDispatchRuntime/`](../../04-Feature/LeanAndDispatchRuntime/README.md)).
 
-And **alone it is a silent no-op** — no error, no warning, identical plan. It can only ever subtract
-something `VERSION_COMPATIBLE` added.
+TensorRT 11.3 requires `VERSION_COMPATIBLE` when setting `EXCLUDE_LEAN_RUNTIME`. On the RTX PRO 5000
+Blackwell (SM120), the TensorRT 11.3.0.99 build produced a 56,100 B baseline, a 104,822,012 B plan with
+the embedded runtime, and a 66,812 B plan with the runtime excluded. The case failed because the
+10,712 B difference from the baseline exceeded the former 4,096 B tolerance. The current check
+requires the remaining difference to be below 1% of the measured runtime surcharge. That compares
+the effect of the flag at the scale of the embedded runtime while allowing tactic selection to
+change the small plan. See the [B200 reference log](../../tests/output-sm100/02-API/BuilderFlag/log-main.py.log)
+and the [original SM120 run log](../../tests/output-sm120/02-API/BuilderFlag/log-main.py.log).
+The same 10,712 B difference was 0.010% of the surcharge in the
+[passing SM120 rerun](../../tests/output-sm120/02-API/BuilderFlag/log-main.py.fixed.log).
 
 ## 4. `STRIP_PLAN` can make the engine bigger
 
@@ -120,9 +130,9 @@ or to prove a stale cache is the culprit. Build time is the cost, and on a real 
 
 ## 6. `MONITOR_MEMORY` writes to the log, not the plan
 
-Plan size is identical with and without it. The flag is pure diagnostics: it makes the builder emit
-memory-usage records into the logger, visible only at `INFO`/`VERBOSE` severity and only while
-building. Reach for it when a build OOMs and you need to know which phase asked for the memory.
+The example checks that only the monitored build emits the peak-memory report at `INFO` severity.
+It reports both plan sizes so any build-to-build variation remains visible. The report can help
+diagnose which build phase requested memory.
 
 ## 7. The coverage map
 

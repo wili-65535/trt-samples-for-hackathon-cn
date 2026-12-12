@@ -67,5 +67,5 @@ TensorRT build, so both examples measure it rather than quoting a constant.
 
 ## Related
 
-+ `06-DLFrameworkTRT/Torch-TensorRT/DynamicShapes/` — the same topic from the PyTorch side, where an out-of-range input either raises (AOT) or silently recompiles (JIT).
++ `20-PyTorch/Torch-TensorRT/DynamicShapes/` — the same topic from the PyTorch side, where an out-of-range input either raises (AOT) or silently recompiles (JIT).
 + [`../01-LazyVsImmediate/`](../01-LazyVsImmediate/README.md) — this example mixes both API styles, which is normal and explained there.

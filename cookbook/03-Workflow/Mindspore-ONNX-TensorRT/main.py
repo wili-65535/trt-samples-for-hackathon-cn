@@ -25,7 +25,7 @@ import onnx
 import tensorrt as trt
 from mindspore import Tensor
 
-from tensorrt_cookbook import case_mark, cookbook_path, CookbookCalibratorMNIST, parse_onnx, TRTWrapperV1
+from tensorrt_cookbook import case_mark, cookbook_path, parse_onnx, TRTWrapperV1
 
 np.random.seed(31193)
 batch_size, height, width = 128, 28, 28
@@ -36,9 +36,7 @@ test_data_file = data_path / "TestData.npz"
 onnx_file_trained = Path("model.onnx")
 
 data = np.load(data_path / "InferenceData.npy")
-calibration_data_file = data_path / "CalibrationData.npy"
 trt_file = Path("model.trt")
-int8_cache_file = Path("model.Int8Cache")
 
 ms.set_seed(31193)
 ms.set_context(mode=ms.PYNATIVE_MODE)
@@ -136,7 +134,7 @@ def case_get_onnx():
     print("Succeed converting model into ONNX")
 
 @case_mark
-def case_normal(is_fp16: bool = False, is_int8_ptq: bool = False):
+def case_normal():
     data_local = {"x": data.reshape(-1, 1, height, width)}
     shape = list(data_local["x"].shape)
 
@@ -155,33 +153,19 @@ def case_normal(is_fp16: bool = False, is_int8_ptq: bool = False):
     z.name = "z"
     tw.network.mark_output(z)
 
-    suffix = ""
-    if is_fp16:  # FP16 and INT8 can be used at the same time
-        print("Using FP16")
-        tw.builder_config.set_flag(trt.BuilderFlag.FP16)
-        suffix += "-fp16"
-    if is_int8_ptq:
-        print("Using INT8-PTQ")
-        tw.builder_config.set_flag(trt.BuilderFlag.INT8)
-        input_info = {"x": [data_local["x"].dtype, data_local["x"].shape]}
-        tw.builder_config.int8_calibrator = CookbookCalibratorMNIST(input_info, calibration_data_file, int8_cache_file)
-        suffix += "-int8ptq"
-
     tw.build()
-    tw.serialize_engine(Path(str(trt_file) + suffix))
+    tw.serialize_engine(trt_file)
 
     tw.setup(data_local)
     tw.infer()
     return
 
 if __name__ == "__main__":
-    for pattern in ("*.trt*", "*.Int8Cache", "*.onnx"):
+    for pattern in ("*.trt*", "*.onnx"):
         for target_path in Path(".").glob(pattern):
             target_path.unlink(missing_ok=True)
 
     case_get_onnx()
     case_normal()
-    case_normal(is_fp16=True)
-    case_normal(is_int8_ptq=True)
 
     print("Finish")

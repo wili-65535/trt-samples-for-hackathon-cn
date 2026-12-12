@@ -8,8 +8,8 @@ tags:
 pre:
   - make build
 run:
-  - python3 export.py > log-export.py.log 2>&1
-  - ./main.exe        > log-main.exe.log 2>&1
-  - python3 check.py  > log-check.py.log 2>&1
+  - python3 export.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-export.py.log" 2>&1
+  - ./main.exe        > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
+  - python3 check.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-check.py.log" 2>&1
 clean:
   - rm -rf *.d *.o *.exe *.log *.onnx *.ppm *.raw *.npy

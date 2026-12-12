@@ -1,0 +1,263 @@
+[TensorRT-Cookbook] Version: 2.0.0
+
+Hello (fallback)
+
+============================== Start [case_build_plugin,(),{}]
+    AddScalarPlugin.so: 155 KiB, registry sees 'AddScalarV3': True
+============================== End   [case_build_plugin]
+============================== Start [case_make_model,(),{}]
+    model-with_plugin.onnx: ['Conv', 'Relu', 'AddScalarV3', 'Conv']
+    custom node domain: ['trt.plugins']
+============================== End   [case_make_model]
+============================== Start [case_modelopt_compatibility,(),{}]
+    nvidia-modelopt expects `IPluginRegistry.plugin_creator_list`; TensorRT 11 provides `all_creators`
+    shim applied: True (71 creators visible through the old name)
+    Without it, `quantize(trt_plugins=...)` dies with AttributeError inside modelopt's
+    own debug logging, before any calibration happens.
+============================== End   [case_modelopt_compatibility]
+============================== Start [case_why_ptq_cannot_see_the_plugin,(),{}]
+2026-12-10 07:52:56,699 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin.onnx
+2026-12-10 07:52:56,699 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-10 07:52:56,699 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin.onnx
+
+Hello (fallback)
+
+2026-12-10 07:52:57,311 - [modelopt][onnx] - INFO - Found 1 custom layers and 5 tensors
+2026-12-10 07:52:57,311 - [modelopt][onnx] - INFO - Found custom operators: {'AddScalarV3'}
+2026-12-10 07:52:57,347 - [modelopt][onnx] - INFO - Added TRT plugin domain trt.plugins version 1
+2026-12-10 07:52:57,380 - [modelopt][onnx] - INFO - Updated tensors with type and shape information
+2026-12-10 07:52:57,708 - [modelopt][onnx] - INFO - Model with custom ops is saved to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin_ort_support.onnx. Model contains custom ops: {'AddScalarV3'}
+2026-12-10 07:52:57,788 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin_opset19.onnx with opset_version 19
+2026-12-10 07:52:57,789 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-10 07:52:57,826 - [modelopt][onnx] - INFO - Custom op detected, enabling TensorRT EP
+2026-12-10 07:52:57,858 - [modelopt][onnx] - INFO - Making TensorRT EP first choice in execution providers
+2026-12-10 07:52:57,858 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-10 07:52:58,005 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-10 07:52:58,043 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-10 07:52:58,044 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-10 07:52:58,117 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-10 07:52:58,156 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-10 07:52:58,156 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-10 07:52:58,156 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-10 07:52:58,191 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-10 07:52:58,226 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-10 07:52:58,226 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-10 07:52:58,261 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-10 07:52:58,295 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-10 07:52:58,330 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-10 07:52:58,365 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-10 07:52:58,400 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-10 07:52:58,434 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-10 07:52:58,469 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['TensorrtExecutionProvider', 'CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0})]
+2026-12-10 07:52:58,504 - [modelopt][onnx] - INFO - Quantizable op types: ['Conv']
+2026-12-10 07:52:58,538 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-10 07:52:58,573 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-10 07:52:58,607 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-10 07:52:58,642 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-10 07:52:58,677 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-10 07:52:58,711 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-10 07:52:58,746 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-10 07:52:58,746 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-10 07:52:58,781 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-10 07:52:58,816 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-10 07:52:58,850 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 2
+2026-12-10 07:52:58,850 - [modelopt][onnx] - INFO - Found 0 pooling/window ops
+2026-12-10 07:52:58,885 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 2
+2026-12-10 07:52:58,919 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 2
+2026-12-10 07:52:58,954 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-10 07:52:58,989 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-10 07:52:59.112422937 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using [('TensorrtExecutionProvider', {'trt_extra_plugin_lib_paths': '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample/AddScalarPlugin.so', 'trt_max_workspace_size': 85899345920}), ('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'})]
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+    trt_plugins + default EPs             : Fail
+        [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/ort.quant.66cqjczm/augmented_model.onnx failed:Fatal error: trt.plu
+2026-12-10 07:52:59,114 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin.onnx
+2026-12-10 07:52:59,147 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-10 07:52:59,147 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin.onnx
+
+Hello (fallback)
+
+2026-12-10 07:52:59,464 - [modelopt][onnx] - INFO - Found 1 custom layers and 5 tensors
+2026-12-10 07:52:59,465 - [modelopt][onnx] - INFO - Found custom operators: {'AddScalarV3'}
+2026-12-10 07:52:59,500 - [modelopt][onnx] - INFO - Added TRT plugin domain trt.plugins version 1
+2026-12-10 07:52:59,534 - [modelopt][onnx] - INFO - Updated tensors with type and shape information
+2026-12-10 07:52:59,997 - [modelopt][onnx] - INFO - Model with custom ops is saved to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin_ort_support.onnx. Model contains custom ops: {'AddScalarV3'}
+2026-12-10 07:53:00,119 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-with_plugin_opset19.onnx with opset_version 19
+2026-12-10 07:53:00,119 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-10 07:53:00,155 - [modelopt][onnx] - INFO - Custom op detected, enabling TensorRT EP
+2026-12-10 07:53:00,188 - [modelopt][onnx] - INFO - Making TensorRT EP first choice in execution providers
+2026-12-10 07:53:00,188 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-10 07:53:00,335 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-10 07:53:00,373 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-10 07:53:00,373 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-10 07:53:00,447 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-10 07:53:00,486 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-10 07:53:00,486 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-10 07:53:00,486 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-10 07:53:00,486 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-10 07:53:00,521 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-10 07:53:00,521 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-10 07:53:00,556 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-10 07:53:00,590 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-10 07:53:00,590 - [modelopt][onnx] - INFO - Successfully enabled 1 EPs for ORT: ['TensorrtExecutionProvider']
+2026-12-10 07:53:00,625 - [modelopt][onnx] - INFO - Quantizable op types: ['Conv']
+2026-12-10 07:53:00,659 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-10 07:53:00,694 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-10 07:53:00,694 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-10 07:53:00,729 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-10 07:53:00,763 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-10 07:53:00,798 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-10 07:53:00,832 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-10 07:53:00,832 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-10 07:53:00,867 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-10 07:53:00,867 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-10 07:53:00,902 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 2
+2026-12-10 07:53:00,902 - [modelopt][onnx] - INFO - Found 0 pooling/window ops
+2026-12-10 07:53:00,936 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 2
+2026-12-10 07:53:00,936 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 2
+2026-12-10 07:53:00,971 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-10 07:53:00,971 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-10 07:53:01.094900399 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using [('TensorrtExecutionProvider', {'trt_extra_plugin_lib_paths': '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample/AddScalarPlugin.so', 'trt_max_workspace_size': 85899345920})]
+Falling back to ['CPUExecutionProvider'] and retrying.
+****************************************
+    trt_plugins + calibration_eps=['trt'] : Fail
+        [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/ort.quant.47y8x5tj/augmented_model.onnx failed:Fatal error: trt.plu
+============================== End   [case_why_ptq_cannot_see_the_plugin]
+============================== Start [case_calibrate_on_a_reference_graph,(),{}]
+    reference graph: ['Conv', 'Relu', 'Add', 'Conv']
+2026-12-10 07:53:01,276 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-reference.onnx
+2026-12-10 07:53:01,276 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-10 07:53:01,276 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-reference.onnx
+2026-12-10 07:53:01,558 - [modelopt][onnx] - INFO - Found 0 custom layers and 7 tensors
+2026-12-10 07:53:01,634 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-10 07:53:01,713 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-reference_opset19.onnx with opset_version 19
+2026-12-10 07:53:01,713 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-10 07:53:01,750 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-10 07:53:01,894 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-10 07:53:01,933 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-10 07:53:01,933 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-10 07:53:02,006 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-10 07:53:02,045 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-10 07:53:02,045 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-10 07:53:02,045 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-10 07:53:02,045 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-10 07:53:02,080 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-10 07:53:02,080 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-10 07:53:02,115 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-10 07:53:02,149 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-10 07:53:02,184 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-10 07:53:02,219 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-10 07:53:02,254 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-10 07:53:02,288 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-10 07:53:02,323 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['TensorrtExecutionProvider', 'CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0})]
+2026-12-10 07:53:02,358 - [modelopt][onnx] - INFO - Quantizable op types: ['Conv', 'Add']
+2026-12-10 07:53:02,392 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-10 07:53:02,392 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-10 07:53:02,427 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-10 07:53:02,461 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-10 07:53:02,497 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-10 07:53:02,531 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-10 07:53:02,566 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-10 07:53:02,601 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-10 07:53:02,635 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-10 07:53:02,670 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-10 07:53:02,670 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 2
+2026-12-10 07:53:02,704 - [modelopt][onnx] - INFO - Found 0 pooling/window ops
+2026-12-10 07:53:02,704 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 2
+2026-12-10 07:53:02,739 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 2
+2026-12-10 07:53:02,774 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-10 07:53:02,809 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-10 07:53:02.931873426 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-10 07:53:02.932517020 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-10 07:53:02.966548319 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using ['TensorrtExecutionProvider', ('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'})]
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+Collecting tensor data and making histogram ...
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 2667.71it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/4 [00:00<?, ?it/s]100%|██████████| 4/4 [00:00<00:00, 4790.75it/s]
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 4
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+2026-12-10 07:53:03,145 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-10 07:53:03,178 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-10 07:53:03,210 - [modelopt][onnx] - INFO - Quantization completed successfully in 1.2426981925964355 seconds
+2026-12-10 07:53:03,244 - [modelopt][onnx] - INFO - Total number of nodes: 12
+2026-12-10 07:53:03,278 - [modelopt][onnx] - INFO - Total number of quantized nodes: 2
+2026-12-10 07:53:03,384 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/ONNXPTQWithPlugin/model-quantized.onnx
+2026-12-10 07:53:03,384 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-10 07:53:03,453 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-10 07:53:03,523 - [modelopt][onnx] - INFO - Quantization process completed
+    quantized reference graph: {'Add': 1, 'Conv': 2, 'DequantizeLinear': 4, 'QuantizeLinear': 4, 'Relu': 1}
+    Q/DQ pairs inserted: 4
+    transplanted the plugin node back into the quantized graph: 1 node(s)
+============================== End   [case_calibrate_on_a_reference_graph]
+============================== Start [case_build_and_run,(),{}]
+    FP32 graph with plugin      : built and ran
+    quantized graph with plugin : built and ran
+    INT8 vs FP32: max |diff| = 1.677e-02 (relative 2.13%)
+============================== End   [case_build_and_run]
+============================== Start [case_summary,(),{}]
+
+    ======================================================================
+    trt_plugins + default EPs             : [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/ort.quant.66cqj
+    trt_plugins + calibration_eps=['trt'] : [ONNXRuntimeError] : 1 : FAIL : Load model from /tmp/ort.quant.47y8x
+    reference-graph route : quantized, 4 Q/DQ pairs, plugin transplanted back
+    quantized graph builds: True
+    INT8 vs FP32        : max |diff| 1.677e-02 (relative 2.13%)
+    ======================================================================
+    Calibration has to RUN the graph, and ONNX-Runtime cannot run a custom op -- it
+    rejects the model at load, before any execution provider is consulted. So calibrate
+    an ONNX-expressible stand-in and move the ranges onto the real graph.
+============================== End   [case_summary]
+
+Finish

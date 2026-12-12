@@ -1,0 +1,191 @@
+[TensorRT-Cookbook] Version: 2.0.0
+
+Hello (fallback)
+
+
+Hello (fallback)
+
+
+Hello (fallback)
+
+============================== Start [case_plugin_v3,(),{}]
+trt.get_builder_plugin_registry(trt.EngineCapability.STANDARD) = <tensorrt.tensorrt.IPluginRegistry object at 0x72bb49d6da30>
+
+================ Public members of <tensorrt.tensorrt.IPluginRegistry object at 0x72bb49d6da30> (instance)
+ 1 Callback members: ['error_recorder']
+ 7 Callable methods: ['acquire_plugin_resource', 'deregister_creator', 'deregister_library', 'get_creator', 'load_library', 'register_creator', 'release_plugin_resource']
+ 3 Non-callable attributions: ['all_creators', 'all_creators_recursive', 'parent_search_enabled']
+trt.get_builder_plugin_registry(trt.EngineCapability.DLA_STANDALONE) = None
+trt.get_builder_plugin_registry(trt.EngineCapability.SAFETY) = None
+trt.get_builder_plugin_registry(trt.EngineCapability.STANDARD) = <tensorrt.tensorrt.IPluginRegistry object at 0x72bb49d6da30>
+plugin_registry.error_recorder = None
+plugin_registry.parent_search_enabled = True
+Count of default plugin creators = 34
+-----------------------------------------------------------------------
+                    Plugin Name                     |NameSpace|Version|
+-----------------------------------------------------------------------
+CaskConvActPoolWeightsTransformerPlugin             |         |   1   |
+CaskConvolutionRunnerWeightsTransformerPlugin       |         |   1   |
+CaskDeconvV1RunnerWeightsTransformerPlugin          |         |   1   |
+CaskDeconvV2RunnerWeightsTransformerPlugin          |         |   1   |
+CaskDepSepConvWeightsTransformerPlugin              |         |   1   |
+CaskFlattenConvolutionRunnerWeightsTransformerPlugin|         |   1   |
+CustomEmbLayerNormPluginDynamic                     |         |   6   |
+CustomEmbLayerNormPluginDynamic                     |         |   4   |
+CustomEmbLayerNormPluginDynamic                     |         |   5   |
+CustomEmbLayerNormPluginDynamic                     |         |   1   |
+CustomEmbLayerNormPluginDynamic                     |         |   2   |
+CustomEmbLayerNormPluginDynamic                     |         |   3   |
+CustomFCPluginDynamic                               |         |   1   |
+CustomQKVToContextPluginDynamic                     |         |   6   |
+CustomQKVToContextPluginDynamic                     |         |   4   |
+CustomQKVToContextPluginDynamic                     |         |   5   |
+CustomQKVToContextPluginDynamic                     |         |   3   |
+CustomQKVToContextPluginDynamic                     |         |   1   |
+CustomQKVToContextPluginDynamic                     |         |   2   |
+CustomSkipLayerNormPluginDynamic                    |         |   7   |
+CustomSkipLayerNormPluginDynamic                    |         |   8   |
+CustomSkipLayerNormPluginDynamic                    |         |   5   |
+CustomSkipLayerNormPluginDynamic                    |         |   6   |
+CustomSkipLayerNormPluginDynamic                    |         |   3   |
+CustomSkipLayerNormPluginDynamic                    |         |   4   |
+CustomSkipLayerNormPluginDynamic                    |         |   1   |
+CustomSkipLayerNormPluginDynamic                    |         |   2   |
+DLRM_BOTTOM_MLP_TRT                                 |         |   1   |
+DisentangledAttention_TRT                           |         |   2   |
+DisentangledAttention_TRT                           |         |   1   |
+GroupNormalizationPlugin                            |         |   1   |
+MyelinWeightsTransformPlugin                        |         |   1   |
+RnRes2FullFusion_TRT                                |         |   1   |
+SmallTileGEMM_TRT                                   |         |   1   |
+-----------------------------------------------------------------------
+
+================ Public members of <tensorrt.tensorrt.IPluginCreatorV3One object at 0x72ba1b7bed30> (instance)
+ 0 Callback members: []
+ 1 Callable methods: ['create_plugin']
+ 6 Non-callable attributions: ['api_language', 'field_names', 'interface_info', 'name', 'plugin_namespace', 'plugin_version']
+plugin_creator.api_language = <APILanguage.CPP: 0>
+plugin_creator.interface_info = <tensorrt.tensorrt.InterfaceInfo object at 0x72ba1002c1f0>
+plugin_creator.interface_info.kind = 'PLUGIN CREATOR_V3ONE'
+plugin_creator.interface_info.major = 1
+plugin_creator.interface_info.minor = 0
+plugin_creator.name = 'AddScalarV3'
+plugin_creator.plugin_namespace = ''
+plugin_creator.plugin_version = '1'
+plugin_creator.field_names = <tensorrt.tensorrt.PluginFieldCollection_ object at 0x72ba1002f370>
+ 0->scalar,PluginFieldType.FLOAT32,1,[-2.4699187e+17]
+
+================ Public members of <tensorrt.tensorrt.IPluginV3 object at 0x72ba1c030930> (instance)
+ 0 Callback members: []
+ 3 Callable methods: ['clone', 'destroy', 'get_capability_interface']
+ 2 Non-callable attributions: ['api_language', 'interface_info']
+plugin.api_language = <APILanguage.CPP: 0>
+plugin.interface_info = <tensorrt.tensorrt.InterfaceInfo object at 0x72ba1b3d1670>
+
+================ Public members of <tensorrt.tensorrt.IPluginV3OneCore object at 0x72ba1b9b04b0> (instance)
+ 0 Callback members: []
+ 0 Callable methods: []
+ 5 Non-callable attributions: ['api_language', 'interface_info', 'plugin_name', 'plugin_namespace', 'plugin_version']
+interface_core.api_language = <APILanguage.CPP: 0>
+interface_core.interface_info = <tensorrt.tensorrt.InterfaceInfo object at 0x72ba1b3d1670>
+interface_core.interface_info.kind = 'PLUGIN_V3ONE_CORE'
+interface_core.interface_info.major = 1
+interface_core.interface_info.minor = 0
+interface_core.plugin_name = 'AddScalarV3'
+interface_core.plugin_namespace = ''
+interface_core.plugin_version = '1'
+
+================ Public members of <tensorrt.tensorrt.IPluginV3OneBuildV2 object at 0x72ba1b3bf9b0> (instance)
+ 0 Callback members: []
+ 7 Callable methods: ['configure_plugin', 'get_aliased_input', 'get_output_data_types', 'get_output_shapes', 'get_valid_tactics', 'get_workspace_size', 'supports_format_combination']
+ 7 Non-callable attributions: ['DEFAULT_FORMAT_COMBINATION_LIMIT', 'api_language', 'format_combination_limit', 'interface_info', 'metadata_string', 'num_outputs', 'timing_cache_id']
+interface_build.DEFAULT_FORMAT_COMBINATION_LIMIT = 100
+interface_build.format_combination_limit = 0
+interface_build.interface_info = <tensorrt.tensorrt.InterfaceInfo object at 0x72ba1b3c5970>
+interface_build.interface_info.kind = 'PLUGIN_V3ONE_BUILD'
+interface_build.interface_info.major = 1
+interface_build.interface_info.minor = 0
+interface_build.metadata_string = None
+interface_build.num_outputs = 1
+interface_build.timing_cache_id = None
+
+================ Public members of <tensorrt.tensorrt.IPluginV3OneRuntime object at 0x72ba1b3c5970> (instance)
+ 0 Callback members: []
+ 5 Callable methods: ['attach_to_context', 'enqueue', 'get_fields_to_serialize', 'on_shape_change', 'set_tactic']
+ 2 Non-callable attributions: ['api_language', 'interface_info']
+interface_runtime.api_language = <APILanguage.CPP: 0>
+interface_runtime.interface_info = <tensorrt.tensorrt.InterfaceInfo object at 0x72ba1b832f70>
+interface_runtime.interface_info.kind = 'PLUGIN_V3ONE_RUNTIME'
+interface_runtime.interface_info.major = 1
+interface_runtime.interface_info.minor = 0
+
+================ Public members of <tensorrt.tensorrt.PluginTensorDesc object at 0x72ba1b9abcf0> (instance)
+ 0 Callback members: []
+ 0 Callable methods: []
+ 4 Non-callable attributions: ['dims', 'format', 'scale', 'type']
+plugin_tensor_desc.dims = ()
+plugin_tensor_desc.format = <TensorFormat.LINEAR: 0>
+plugin_tensor_desc.scale = 0.0
+plugin_tensor_desc.type = <DataType.FLOAT: 0>
+
+================ Public members of <tensorrt.tensorrt.DynamicPluginTensorDesc object at 0x72ba1bcdfcb0> (instance)
+ 0 Callback members: []
+ 0 Callable methods: []
+ 4 Non-callable attributions: ['desc', 'max', 'min', 'opt']
+dynamic_plugin_tensor_desc.desc = <tensorrt.tensorrt.PluginTensorDesc object at 0x72ba1c5cbab0>
+dynamic_plugin_tensor_desc.min = ()
+dynamic_plugin_tensor_desc.opt = ()
+dynamic_plugin_tensor_desc.max = ()
+<tensorrt.tensorrt.IPluginV3 object at 0x72ba1c7989f0>
+============================== End   [case_plugin_v3]
+============================== Start [case_plugin_api_reference,(),{}]
+trt.IPluginCreatorInterface = <class 'tensorrt.tensorrt.IPluginCreatorInterface'>
+trt.IPluginCreatorV3Quick = <class 'tensorrt.tensorrt.IPluginCreatorV3Quick'>
+trt.IPluginV3OneBuildV2 = <class 'tensorrt.tensorrt.IPluginV3OneBuildV2'>
+trt.IPluginV3QuickAOTBuild = <class 'tensorrt.tensorrt.IPluginV3QuickAOTBuild'>
+trt.IPluginV3QuickBuild = <class 'tensorrt.tensorrt.IPluginV3QuickBuild'>
+trt.IPluginV3QuickCore = <class 'tensorrt.tensorrt.IPluginV3QuickCore'>
+trt.IPluginV3QuickRuntime = <class 'tensorrt.tensorrt.IPluginV3QuickRuntime'>
+trt.PluginFieldCollection_ = <class 'tensorrt.tensorrt.PluginFieldCollection_'>
+(trt.PluginFieldCollection is trt.PluginFieldCollection_) = False
+Members of tensorrt.tensorrt.PluginArgDataType:
+ 0 -> INT8
+ 1 -> INT16
+ 2 -> INT32
+Members of tensorrt.tensorrt.PluginArgType:
+ 0 -> INT
+Members of tensorrt.tensorrt.PluginCreatorVersion:
+ 0 -> V1
+64 -> V1_PYTHON
+Members of tensorrt.tensorrt.QuickPluginCreationRequest:
+ 0 -> UNKNOWN
+ 1 -> PREFER_JIT
+ 2 -> PREFER_AOT
+ 3 -> STRICT_JIT
+ 4 -> STRICT_AOT
+Members of tensorrt.tensorrt.PluginFieldType:
+ 0 -> FLOAT16
+ 1 -> FLOAT32
+ 2 -> FLOAT64
+ 3 -> INT8
+ 4 -> INT16
+ 5 -> INT32
+ 6 -> CHAR
+ 7 -> DIMS
+ 8 -> UNKNOWN
+ 9 -> BF16
+10 -> INT64
+11 -> FP8
+12 -> INT4
+13 -> FP4
+trt.KernelLaunchParams.grid_x = <property object at 0x72bb3db1e480>
+trt.KernelLaunchParams.grid_y = <property object at 0x72bb3db1e570>
+trt.KernelLaunchParams.grid_z = <property object at 0x72bb3db1e660>
+trt.KernelLaunchParams.block_x = <property object at 0x72bb3db1e750>
+trt.KernelLaunchParams.block_y = <property object at 0x72bb3db1e840>
+trt.KernelLaunchParams.block_z = <property object at 0x72bb3db1e930>
+trt.IPluginRegistry.acquire_plugin_resource = <instancemethod acquire_plugin_resource at 0x72bb3db01330>
+trt.IPluginV2Ext.detach_from_context = <instancemethod detach_from_context at 0x72bb6859f610>
+trt.IPluginV2Ext.get_output_data_type = <instancemethod get_output_data_type at 0x72bb55f976d0>
+============================== End   [case_plugin_api_reference]
+Finish

@@ -1,0 +1,86 @@
+[TensorRT-Cookbook] Version: 2.0.0
+[12/10/2026-07:45:04] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/10/2026-07:45:07] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/10/2026-07:45:08] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/10/2026-07:45:10] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/10/2026-07:45:13] [TRT] [E] IExecutionContext::setProfiler: Error Code 3: API Usage Error (Parameter check failed, condition: (profiler) != nullptr.  In setProfiler at /_src/runtime/api/executionContext.h:161)
+============================== Start [case_normal,(True,),{}]
+Input ->DataType.FLOAT, (-1, 1, 28, 28), (1, 1, 28, 28), x
+Output->DataType.FLOAT, (-1, 10), (1, 10), y
+Output->DataType.INT64, (-1,), (1,), z
+Timing:    0.384us -> __mye362_0_myl0_0
+Timing:   11.200us -> __myl_Move_myl0_1
+Timing:   28.960us -> node_conv2d_myl0_2
+Timing:    8.480us -> node_max_pool2d_myl0_3
+Timing:   16.640us -> node_conv2d_1_myl0_4
+Timing:    4.864us -> node_max_pool2d_1_myl0_5
+Timing:    3.360us -> __myl_Resh_myl0_6
+Timing:   22.176us -> node_linear_myl0_7
+Timing:    7.264us -> node_linear_1_2_myl0_8
+Timing:    3.328us -> __myl_MaxrSubExpSum_myl0_9
+Timing:    3.360us -> __myl_DivTopk_myl0_10
+Timing:    3.392us -> __myl_CastReshCast_myl0_11
+Timing:    0.352us -> __mye362_0_myl0_0
+Timing:    5.952us -> __myl_Move_myl0_1
+Timing:    7.456us -> node_conv2d_myl0_2
+Timing:    3.168us -> node_max_pool2d_myl0_3
+Timing:   12.928us -> node_conv2d_1_myl0_4
+Timing:    4.512us -> node_max_pool2d_1_myl0_5
+Timing:    3.200us -> __myl_Resh_myl0_6
+Timing:   11.904us -> node_linear_myl0_7
+Timing:    7.392us -> node_linear_1_2_myl0_8
+Timing:    3.712us -> __myl_MaxrSubExpSum_myl0_9
+Timing:    3.744us -> __myl_DivTopk_myl0_10
+Timing:    3.744us -> __myl_CastReshCast_myl0_11
+============================== End   [case_normal]
+============================== Start [case_normal,(False,),{}]
+Input ->DataType.FLOAT, (-1, 1, 28, 28), (1, 1, 28, 28), x
+Output->DataType.FLOAT, (-1, 10), (1, 10), y
+Output->DataType.INT64, (-1,), (1,), z
+Timing:    0.384us -> __mye362_0_myl0_0
+Timing:   11.520us -> __myl_MoveReplConc_myl0_1
+Timing:   31.872us -> node_conv2d_myl0_2
+Timing:    8.480us -> node_max_pool2d_myl0_3
+Timing:   16.672us -> node_conv2d_1_myl0_4
+Timing:    3.168us -> node_max_pool2d_1_myl0_5
+Timing:    3.392us -> __myl_Resh_myl0_6
+Timing:   21.152us -> node_linear_myl0_7
+Timing:    6.880us -> node_linear_1_2_myl0_8
+Timing:    3.296us -> __myl_MaxrSubExpSum_myl0_9
+Timing:    3.392us -> __myl_DivTopk_myl0_10
+Timing:    3.744us -> __myl_CastReshCast_myl0_11
+============================== End   [case_normal]
+============================== Start [case_latency_report,(),{}]
+      metric |       min       max      mean    median       p90       p95       p99       cv
+---------------------------------------------------------------------------------------------
+         H2D |    0.0044    0.0119    0.0054    0.0053    0.0056    0.0063    0.0096   16.49%  ms
+     compute |    0.0402    0.0508    0.0419    0.0416    0.0437    0.0459    0.0501    4.25%  ms
+         D2H |    0.0016    0.0089    0.0025    0.0018    0.0035    0.0038    0.0071   43.21%  ms
+     latency |    0.0474    0.0662    0.0498    0.0488    0.0522    0.0556    0.0609    5.47%  ms
+     enqueue |    0.0208    0.0345    0.0224    0.0217    0.0245    0.0265    0.0331    9.45%  ms
+
+Throughput: 8.194e+04 inference/s at the median
+p99 / median = 1.25x -- the tail the mean would have hidden
+
+ median ms     share  layer
+    0.0115     19.9%  Convolution2_myl0_4
+    0.0115     19.9%  MatrixMultiplication1_myl0_7
+    0.0075     13.0%  MatrixMultiplication2_myl0_8
+    0.0055      9.5%  Convolution1_myl0_2
+    0.0042      7.3%  __myl_MoveReplConc_myl0_1
+    0.0037      6.5%  __myl_Topk_myl0_10
+    0.0037      6.5%  __myl_MaxrSubExpSumDiv_myl0_9
+    0.0033      5.6%  Pooling1_myl0_3
+    0.0032      5.6%  Pooling2_myl0_5
+    0.0032      5.5%  __myl_Resh_myl0_6
+    0.0004      0.6%  __mye324_0_myl0_0
+----------------------------------------------------------------------------------------------------
+    0.0578           (sum of per-layer medians)
+    The sum does not match the un-profiled compute time above, and that is expected:
+    profiling serialises the layers. Per-layer numbers find the expensive layer; they
+    are never a total to quote.
+
+    After `context.profiler = None`, context.profiler is MedianProfiler, not None
+    and it was still called 11 more times by the next execution.
+============================== End   [case_latency_report]
+Finish

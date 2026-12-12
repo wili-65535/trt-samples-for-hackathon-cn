@@ -24,4 +24,4 @@
 
 ## Torch-TensorRT
 
-+ Use Torch-TensorRT (PyTorch 2.x Dynamo path) to compile a torch network and run it.
++ See [Torch-TensorRT in 20-PyTorch](../20-PyTorch/Torch-TensorRT/README.md) for the examples.

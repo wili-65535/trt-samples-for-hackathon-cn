@@ -18,7 +18,7 @@
 
 set -xeuo pipefail
 
-rm -rf *.Int8Cache *.json *.lock *.log *.onnx *.TimingCache *.trt
+rm -rf *.json *.lock *.log *.onnx *.TimingCache *.trt
 
 export MODEL_TRAINED=${TRT_COOKBOOK_PATH}/00-Data/model/model-trained.onnx
 export MODEL_HALF_MNIST=${TRT_COOKBOOK_PATH}/00-Data/model/model-half-mnist.onnx

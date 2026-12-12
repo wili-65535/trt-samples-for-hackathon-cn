@@ -12,10 +12,8 @@ python3 main.py
 
 ## TODO
 
-- [ ] INT8-PTQ
 - [ ] Advanced feature
 - [ ] Timing cache
-- [ ] Calibration cache
 - [ ] Refit
 - [ ] callback object dict
 - [ ] Skipped cases

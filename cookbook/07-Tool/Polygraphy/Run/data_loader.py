@@ -18,20 +18,15 @@
 
 Without this, Polygraphy generates random inputs, which is fine for checking that two backends
 agree but useless for checking that the model is *right*: a random 28x28 image has no digit in it.
-
-This file used to serve the INT8 calibration example of `../Convert/`. TensorRT 11 removed the
-calibrator API (`--int8` raises `AttributeError: module 'tensorrt' has no attribute
-'IInt8EntropyCalibrator2'`, see `../More/06-Int8IsNowExplicit/`), so its only remaining use is
-here: a data loader is just a generator of feed dicts, and `run` accepts one.
 """
 
 import numpy as np
 from tensorrt_cookbook import cookbook_path
 
-data = np.load(cookbook_path("00-Data", "data", "CalibrationData.npy"))
-n_iteration = min(data.shape[0], 10)
+with np.load(cookbook_path("00-Data", "data", "TrainData.npz")) as dataset:
+    data = dataset["data"][:10].copy()
 
 def load_data():
     """Yield one feed dict per iteration. The function name is what `--data-loader-func-name` selects."""
-    for i in range(n_iteration):
-        yield {"x": data[i:i + 1]}
+    for image in data:
+        yield {"x": image[None]}

@@ -26,7 +26,7 @@ them, because "pick the profile that matches your shape" is only advice if the
 difference is never shown.
 
 The Torch-TensorRT side of the same topic is
-`06-DLFrameworkTRT/Torch-TensorRT/DynamicShapes/`.
+`20-PyTorch/Torch-TensorRT/DynamicShapes/`.
 """
 
 import time

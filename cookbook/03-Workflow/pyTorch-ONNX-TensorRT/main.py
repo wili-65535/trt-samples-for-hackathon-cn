@@ -25,7 +25,6 @@ onnx_file = model_path / "model-trained.onnx"
 onnx_file_int8qat = model_path / "model-trained-int8-qat.onnx"
 data_path = cookbook_path("00-Data", "data")
 data = {"x": np.load(data_path / "InferenceData.npy")}
-calibration_data_file = data_path / "CalibrationData.npy"
 shape = list(data["x"].shape)
 trt_file = Path("model.trt")
 

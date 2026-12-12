@@ -5,10 +5,9 @@ tags:
   - tool
   - polygraphy
   - slow
-# Builds three engines from 00-Data models. The first case deliberately triggers
-# two failures (the removed INT8 calibration API) and catches them.
+# Builds and compares the FP32 and explicit-Q/DQ models from 00-Data.
 timeout: 3600
 run:
-  - python3 main.py > log-main.py.log 2>&1
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 clean:
   - rm -rf *.log

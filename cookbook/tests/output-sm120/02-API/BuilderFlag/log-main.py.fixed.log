@@ -1,0 +1,135 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_set_get_clear,(),{}]
+    flags on a freshly created BuilderConfig: 64 -> ['TF32']
+    after set_flag(REFIT)   : get_flag(REFIT) = True, flags = 80
+    after clear_flag(REFIT) : get_flag(REFIT) = False, flags = 64
+    after `flags = 1<<REFIT | 1<<DEBUG`: TF32 still on? False
+    -> **TF32 is on by default.** Assigning `flags` wholesale silently turns it off, which is a
+       precision change nobody asked for. Prefer `set_flag` / `clear_flag` over assigning `flags`.
+============================== End   [case_set_get_clear]
+============================== Start [case_flag_matrix,(),{}]
+    baseline, no flags set: 66,812 B
+
+    flag                              plan size            delta
+    DEBUG                                56,100          -10,712
+    GPU_FALLBACK                         66,812               +0
+    REFIT                                83,188          +16,376
+    DISABLE_TIMING_CACHE                 66,812               +0
+    EDITABLE_TIMING_CACHE                56,100          -10,712
+    TF32                                 56,100          -10,712
+    SPARSE_WEIGHTS                       56,100          -10,712
+    SAFETY_SCOPE                         66,812               +0
+    DIRECT_IO                            66,812               +0
+    VERSION_COMPATIBLE              104,811,300     +104,744,488
+    EXCLUDE_LEAN_RUNTIME                      -   requires VERSION_COMPATIBLE
+    ERROR_ON_TIMING_CACHE_MISS           56,100          -10,712
+    DISABLE_COMPILATION_CACHE            66,812               +0
+    STRIP_PLAN                           79,876          +13,064
+    REFIT_IDENTICAL                      83,188          +16,376
+    WEIGHT_STREAMING                     56,100          -10,712
+    REFIT_INDIVIDUAL                     56,364          -10,448
+    STRICT_NANS                          66,812               +0
+    MONITOR_MEMORY                       66,812               +0
+    DISTRIBUTIVE_INDEPENDENCE            56,100          -10,712
+
+    only 12 of 19 flags changed the plan at all: ['DEBUG', 'DISTRIBUTIVE_INDEPENDENCE', 'EDITABLE_TIMING_CACHE', 'ERROR_ON_TIMING_CACHE_MISS', 'REFIT', 'REFIT_IDENTICAL', 'REFIT_INDIVIDUAL', 'SPARSE_WEIGHTS', 'STRIP_PLAN', 'TF32', 'VERSION_COMPATIBLE', 'WEIGHT_STREAMING']
+    -> the table measures serialized plan size. Other effects appear at runtime,
+       in build diagnostics, or on hardware with the relevant capability.
+============================== End   [case_flag_matrix]
+============================== Start [case_version_compatible_and_lean_runtime,(),{}]
+    baseline                                             66,812 B
+    VERSION_COMPATIBLE                              104,822,012 B
+    VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME            56,100 B
+
+    the embedded lean runtime costs 100 MiB on a 65 KiB engine
+    excluding it leaves a 10,712 B difference (0.010% of the surcharge)
+    ship the compatible runtime separately (04-Feature/LeanAndDispatchRuntime).
+[12/10/2026-14:11:43] [TRT] [E] IBuilderConfig::setFlag: Error Code 3: API Usage Error (Parameter check failed, condition: builderFlag != BuilderFlag::kEXCLUDE_LEAN_RUNTIME || flags[BuilderFlag::kVERSION_COMPATIBLE]. kEXCLUDE_LEAN_RUNTIME can only be set if kVERSION_COMPATIBLE is set. In apiCheckAndSetFlag at /_src/optimizer/api/builderConfig.cpp:185)
+    TensorRT rejects EXCLUDE_LEAN_RUNTIME without VERSION_COMPATIBLE.
+============================== End   [case_version_compatible_and_lean_runtime]
+============================== Start [case_strip_plan,(),{}]
+    small network (32 conv filters)                      66,812 ->       79,876 B  (BIGGER)
+    weight-heavy network (+2.4 M matmul weights)      9,508,052 ->      110,132 B  (86x smaller)
+    -> the flag is worth it exactly when weights dominate the plan, and counterproductive when
+       they do not. Check the ratio before adopting it; and remember the weights have to come
+       back via a refit at load time (04-Feature/WeightStripping).
+============================== End   [case_strip_plan]
+============================== Start [case_cache_flags,(),{}]
+    flags                                 build   timing cache after the build
+    (none)                                1.85s                     26,769 B
+    DISABLE_TIMING_CACHE                  1.85s                        198 B
+    DISABLE_COMPILATION_CACHE             1.85s                        318 B
+
+    -> **both** flags leave the cache essentially empty (135x and 84x smaller).
+       That is the surprise, and it says what a `timing` cache actually holds. Reading the three
+       sizes as header + timings + compiled kernels:
+           header alone                  ~    198 B  (timing cache off)
+           + tactic timings              ~    120 B
+           + JIT-compiled kernels        ~ 26,451 B  (98.8% of the file)
+       So the thing everyone calls `the timing cache` is overwhelmingly a *compilation* cache;
+       the tactic timings it is named after are a rounding error. That is also why
+       `DISABLE_COMPILATION_CACHE` shrinks a file that has `timing` in its name.
+    Turn either off to make a build reproducible (07-Tool/Polygraphy/More/12-TacticsAndReproducibility)
+    or to prove a stale cache is the culprit. Build time is the cost, and on a real model it is minutes.
+============================== End   [case_cache_flags]
+============================== Start [case_monitor_memory,(),{}]
+[My Logger] In input (x), minShape is not the same as maxShape.
+[My Logger] [MemUsageChange] Init builder kernel library: CPU -289, GPU +0, now: CPU 4008, GPU 948 (MiB)
+[My Logger] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[My Logger] Compiler backend is used during engine build.
+[My Logger] Detected 1 inputs and 1 output network tensors.
+[My Logger] Total Host Persistent Memory: 80 bytes
+[My Logger] Total Device Persistent Memory: 0 bytes
+[My Logger] Max Scratch Memory: 614912 bytes
+[My Logger] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
+[My Logger] [BlockAssignment] Algorithm ShiftNTopDown took 0.01326ms to assign 1 blocks to 1 nodes requiring 614912 bytes.
+[My Logger] Total Activation Memory: 614912 bytes
+[My Logger] Total Weights Memory: 3584 bytes
+[My Logger] Compiler backend is used during engine execution.
+[My Logger] Engine generation completed in 1.79159 seconds.
+[My Logger] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 10 MiB
+[My Logger] In input (x), minShape is not the same as maxShape.
+[My Logger] [MemUsageChange] Init builder kernel library: CPU -289, GPU +0, now: CPU 4011, GPU 966 (MiB)
+[My Logger] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[My Logger] Compiler backend is used during engine build.
+[My Logger] Detected 1 inputs and 1 output network tensors.
+[My Logger] Total Host Persistent Memory: 80 bytes
+[My Logger] Total Device Persistent Memory: 0 bytes
+[My Logger] Max Scratch Memory: 690176 bytes
+[My Logger] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
+[My Logger] [BlockAssignment] Algorithm ShiftNTopDown took 0.00635ms to assign 1 blocks to 1 nodes requiring 690176 bytes.
+[My Logger] Total Activation Memory: 690176 bytes
+[My Logger] Total Weights Memory: 13184 bytes
+[My Logger] Compiler backend is used during engine execution.
+[My Logger] Engine generation completed in 1.63241 seconds.
+[My Logger] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 10 MiB
+[My Logger] [MemUsageStats] Peak memory usage during Engine building and serialization: CPU: 3919 MiB
+    plan size without / with MONITOR_MEMORY: 56,100 / 66,812 B (differ by 10,712)
+    -> only the monitored build emits the peak-memory report, visible at INFO severity.
+       Reach for it when a build OOMs and you need to know which phase asked for the memory.
+============================== End   [case_monitor_memory]
+============================== Start [case_coverage_map,(),{}]
+     2 DEBUG                        listed only - build-time debug sync, no artifact to show; debug *tensors* are 04-Feature/DebugTensor
+     3 GPU_FALLBACK                 04-Feature/DLAStandalone - needs a DLA core, absent on this GPU
+     4 REFIT                        04-Feature/Refit
+     5 DISABLE_TIMING_CACHE         here (case_cache_flags) + 04-Feature/TimingCache
+    26 EDITABLE_TIMING_CACHE        04-Feature/TimingCache (queryKeys / query / update)
+     6 TF32                         07-Tool/Onnxruntime - clearing it moves TRT-vs-ORT agreement by 644x
+     7 SPARSE_WEIGHTS               04-Feature/Sparsity
+     8 SAFETY_SCOPE                 04-Feature/Safety, 08-Advance/Safety - QNX / DRIVE only
+    11 DIRECT_IO                    04-Feature/DataFormat
+    12 VERSION_COMPATIBLE           here (case_version_compatible_and_lean_runtime) + 04-Feature/VersionCompatibility
+    13 EXCLUDE_LEAN_RUNTIME         here (case_version_compatible_and_lean_runtime) + 04-Feature/LeanAndDispatchRuntime
+    15 ERROR_ON_TIMING_CACHE_MISS   07-Tool/Polygraphy/More/12-TacticsAndReproducibility
+    17 DISABLE_COMPILATION_CACHE    here (case_cache_flags)
+    18 STRIP_PLAN                   here (case_strip_plan) + 04-Feature/WeightStripping
+    19 REFIT_IDENTICAL              04-Feature/WeightStripping
+    20 WEIGHT_STREAMING             04-Feature/WeightStreaming
+    22 REFIT_INDIVIDUAL             04-Feature/Refit
+    23 STRICT_NANS                  listed only - needs a NaN-producing graph; no dedicated example yet
+    24 MONITOR_MEMORY               here (case_monitor_memory)
+    27 DISTRIBUTIVE_INDEPENDENCE    listed only - needs a tensor-parallel group to mean anything
+
+    all 20 flags of TensorRT 11.3.0.99 are accounted for
+============================== End   [case_coverage_map]
+Finish

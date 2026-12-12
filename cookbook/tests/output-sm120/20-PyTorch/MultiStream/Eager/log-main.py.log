@@ -1,0 +1,18 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+
+Batch 16, width 512, torch.float16, four residual GEMMs per branch
+Eager serial first call: 0.126 ms
+Eager serial: both inputs verified, max absolute error=0
+Eager two streams first call: 0.435 ms
+Eager two streams: both inputs verified, max absolute error=0
+Eager serial: p50=0.073 ms, p95=0.083 ms, vs Eager serial=1.000x
+Eager two streams: p50=0.091 ms, p95=0.095 ms, vs Eager serial=0.805x
+
+Batch 1024, width 512, torch.float16, four residual GEMMs per branch
+Eager serial first call: 0.089 ms
+Eager serial: both inputs verified, max absolute error=0
+Eager two streams first call: 0.286 ms
+Eager two streams: both inputs verified, max absolute error=0
+Eager serial: p50=0.078 ms, p95=0.087 ms, vs Eager serial=1.000x
+Eager two streams: p50=0.096 ms, p95=0.107 ms, vs Eager serial=0.806x
+Finish

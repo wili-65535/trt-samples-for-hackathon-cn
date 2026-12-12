@@ -91,7 +91,7 @@ Graphviz（`/usr/bin/dot`，apt 装的）到目前为止都活下来了。**一�
 并在每个延迟旁边打印 SM 时钟。**这台机器上任何背靠背取得的延迟数字，如果没有同时记录时钟，都值得怀疑。**
 
 **编排开销淹没被测量。** `08-Advance/MultiTask` 和
-`06-DLFrameworkTRT/Torch-TensorRT/DistributedInference` 一开始都把并发测成了**退步**（0.35x、0.65x、
+`20-PyTorch/Torch-TensorRT/DistributedInference` 一开始都把并发测成了**退步**（0.35x、0.65x、
 0.79x），因为每次迭代两道 Python 屏障的开销比被计时的 GPU 工作还大。修法是把工作量放大，并改测吞吐
 （屏障只付一次）而不是每轮延迟。`MultiTask` 现在显式测量屏障的地板值并打印在每个结果旁边。
 **当每次迭代的工作量逼近它周围同步的开销时，这个基准测试就不再是关于 TensorRT 的了。**
@@ -116,7 +116,7 @@ entropy 与 max 校准 —— 在那种数据上 `max` 按构造必赢。加上�
 | **ModelOpt 0.44.0 与 TRT 11 不兼容。** TRT 11 移除了 `IPluginRegistry.plugin_creator_list`，而 ModelOpt 仍在读它                                                                                                                                                                                      | `05-Plugin/ONNXPTQWithPlugin`                               | 自带 `apply_modelopt_trt11_shim()`，把该属性作为 `all_creators` 的别名加回去。**应上报 ModelOpt** —— 这个 shim 是为了让例子能跑，不是修复 |
 | **`trt_plugins=` 在这里不可用。** 即使过了 shim，ONNX Runtime 在**加载 session 时**就会拒绝含 TensorRT 自定义算子的图；`calibration_eps=["trt"]` 也没用。三条报错，没有一条说出自己的原因                                                                                                             | `05-Plugin/ONNXPTQWithPlugin`                               | 校准一个可用 ONNX 表达的替身，再把得到的 Q/DQ 移植到 plugin 图上                                                                          |
 | **低于 8 bit 的格式根本到不了 engine。** Torch-TRT 的转换器直接拒绝 NVFP4 / MXFP8 / INT4-AWQ；ONNX 路线对**全部五种**格式都失败；把 ModelOpt 量化过的 torch 模块导出到 ONNX 对每种格式都失败；INT4 weight-only 能量化但在 TRT 构建时因块大小整除失败（`inputSize % scaleSize == 0`，3211264 / 25600） | `04-Feature/LowBitQuantization`、`04-Feature/OnnxPTQMethod` | 把负面结果原样发布。**这套栈上只有 INT8 和 FP8 能到达 engine**                                                                            |
-| **TRT-LLM 的 plugin 拒绝 CUDA 13**，所以**张量并行**演示不了（仅限 TP；同目录的数据并行在 CUDA 13 / 4×B200 上正常，2026-10-14 复测四卡逐位一致）                                                                                                                                                                                                                                              | `06-DLFrameworkTRT/Torch-TensorRT/DistributedInference`     | 只做数据并行（4 卡 3.11x）；TP 被记录为受阻                                                                                               |
+| **TRT-LLM 的 plugin 拒绝 CUDA 13**，所以**张量并行**演示不了（仅限 TP；同目录的数据并行在 CUDA 13 / 4×B200 上正常，2026-10-14 复测四卡逐位一致）                                                                                                                                                                                                                                              | `20-PyTorch/Torch-TensorRT/DistributedInference`     | 只做数据并行（4 卡 3.11x）；TP 被记录为受阻                                                                                               |
 | **`GroupNormalizationPlugin` 已被移除**（TRT ≥ 10.7，Blackwell）                                                                                                                                                                                                                                      | `07-Tool/OnnxGraphSurgeon/14_fold_exporter_subgraphs.py`    | 改为发出原生的 ONNX `GroupNormalization`（opset 21）而不是 plugin 节点                                                                    |
 | **E8M0 块缩放构建不起来。** 用一个 2x2 测试隔离过 —— 裸的 Q/DQ 对能正常构建，**E8M0 这个 scale 才是阻塞点**；FP4 的块 QDQ 则被直接拒绝                                                                                                                                                                | `02-API/Layer/QDQStructure/main.py`（`case_block_*`）           | 作为实测边界记录在案                                                                                                                      |
 
@@ -126,7 +126,7 @@ entropy 与 max 校准 —— 在那种数据上 `max` 按构造必赢。加上�
 
 + **`refit_module_weights` 接受结构不同的模型。** 用一个 8 层的模块去 refit 一个 6 层的 engine 是
   **被接受的**；之后这个 engine 与该模块的**前 6 层完全一致**（差值 0.0），与它真正的输出则毫无关系。
-  多出来的层被一声不吭地丢掉。这是本页最危险的一条 —— `06-DLFrameworkTRT/Torch-TensorRT/Refit`。
+  多出来的层被一声不吭地丢掉。这是本页最危险的一条 —— `20-PyTorch/Torch-TensorRT/Refit`。
 + **`use_explicit_typing=True` 与 `enabled_precisions=...` 同时出现会被静默接受**，而不是被拒绝。
   我预测会报错，预测错了 —— `06-DLFrameworkTRT/ModelOptimizer`。
 + **给 shape tensor 绑一个设备指针是 SIGSEGV，不是报错。** shape tensor 在主机侧读取，而没有任何地方

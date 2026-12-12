@@ -8,6 +8,6 @@ tags:
 # needs the `polygraphy` executable on PATH as well as the Python package.
 timeout: 1800
 run:
-  - python3 main.py > log-main.py.log 2>&1
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 clean:
   - rm -rf *.log *.json

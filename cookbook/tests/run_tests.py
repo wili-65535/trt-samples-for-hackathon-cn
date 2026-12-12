@@ -25,12 +25,15 @@ import argparse
 import fnmatch
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any
+from uuid import uuid4
 
 DEFAULT_SKIP_DIRS = {
     "__pycache__",
@@ -47,6 +50,12 @@ DEFAULT_SKIP_DIRS = {
     "tests",
 }
 ROOT = Path(__file__).resolve().parents[1]
+LOG_DIRECTORY_ENV = "TRT_COOKBOOK_TEST_LOG_DIR"
+LOG_ROOT_ENV = "TRT_COOKBOOK_TEST_LOG_ROOT"
+LOG_DIRECTORY_NAMES = {(10, 0): "output-sm100", (12, 0): "output-sm120"}
+LOG_ARCHIVE_PREFIXES = tuple(f"tests/{name}/" for name in LOG_DIRECTORY_NAMES.values()) + ("tests/output/",)
+NON_TEST_LOGS = {Path("07-Tool/EnginePrinter/log-main.py-internal.log")}
+NON_TEST_LOG_DIRS = {Path("07-Tool/ListAPIs/output")}
 
 #: Tags that mark an example as needing a deep-learning framework beyond pyTorch. These are
 #: skipped by default and run only when the matching `--framework` is passed, so the common case
@@ -210,6 +219,9 @@ def _classify_changes(changed_file_list: list[str], relpath_list: list[str]) -> 
     notes: list[str] = []
 
     for entry in changed_file_list:
+        if entry.startswith(LOG_ARCHIVE_PREFIXES):
+            notes.append(f"{entry}: archived test output, selects nothing")
+            continue
         if entry.startswith(CHANGE_SHARED_PREFIXES) or entry in CHANGE_SHARED_FILES:
             notes.append(f"{entry}: shared -> everything")
             return "all", set(relpath_list), notes
@@ -308,7 +320,7 @@ def _build_spec(example_dir: Path, base_dir: Path, default_timeout: int | None) 
             timeout=default_timeout,
             # `2>&1` is not optional: without it a traceback goes to the terminal and never reaches
             # the log file, so a failure found in a sweep cannot be diagnosed afterwards.
-            run=["python3 main.py > log-main.py.log 2>&1"],
+            run=[f'python3 main.py > "${{{LOG_DIRECTORY_ENV}}}/log-main.py.log" 2>&1'],
         )
 
     return None
@@ -329,10 +341,70 @@ def _run_command(cmd: str, cwd: Path, env: dict[str, str], timeout: int | None, 
     except subprocess.TimeoutExpired:
         return 124, f"timeout after {timeout}s"
 
+def _default_log_root() -> Path:
+    name = "output"
+    try:
+        from cuda.bindings import runtime
+
+        status, properties = runtime.cudaGetDeviceProperties(0)
+        if status == runtime.cudaError_t.cudaSuccess:
+            capability = (properties.major, properties.minor)
+            name = LOG_DIRECTORY_NAMES.get(capability, "output")
+    except (ImportError, OSError):
+        pass
+    return ROOT / "tests" / name
+
+
+@contextmanager
+def _lock_log_root(log_root: Path):
+    """Keep a default sweep from rotating logs while another run is writing them."""
+    import fcntl
+
+    lock_file = log_root.with_name(f".{log_root.name}.lock")
+    with lock_file.open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def _archive_log_root(log_root: Path) -> None:
+    if log_root.exists() or log_root.is_symlink():
+        timestamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        previous = log_root.with_name(f".{log_root.name}.previous-{timestamp}-{uuid4().hex[:8]}")
+        log_root.rename(previous)
+        print(f"Previous test logs: {previous}")
+
+
+def _case_logs(case_dir: Path, log_root: Path) -> dict[Path, tuple[int, int, int]]:
+    """Find case-local logs that still serve as working files during a test."""
+    logs = {}
+    archive_dirs = {log_root, log_root / case_dir.relative_to(ROOT)}
+    for dirpath, dirnames, filenames in os.walk(case_dir):
+        directory = Path(dirpath)
+        dirnames[:] = [
+            name for name in dirnames if not name.startswith(".") and name != "__pycache__"
+            and directory / name not in archive_dirs and (directory / name).relative_to(ROOT) not in NON_TEST_LOG_DIRS
+        ]
+        for filename in filenames:
+            path = directory / filename
+            if path.suffix != ".log" or path.is_symlink() or path.relative_to(ROOT) in NON_TEST_LOGS:
+                continue
+            try:
+                stat = path.stat()
+            except FileNotFoundError:
+                continue
+            logs[path] = (stat.st_ino, stat.st_mtime_ns, stat.st_size)
+    return logs
+
 def _run_case(spec: ExampleSpec, args: argparse.Namespace) -> CaseResult:
     start = time.perf_counter()
     merged_env = dict(root_env)
     merged_env.update(spec.env)
+    log_dir = args.log_root / spec.relpath
+    merged_env[LOG_DIRECTORY_ENV] = str(log_dir)
+    merged_env[LOG_ROOT_ENV] = str(args.log_root)
+    if not args.dry_run:
+        log_dir.mkdir(parents=True, exist_ok=True)
+        original_logs = _case_logs(spec.path, args.log_root)
 
     timeout = spec.timeout if spec.timeout is not None else args.timeout
 
@@ -342,19 +414,28 @@ def _run_case(spec: ExampleSpec, args: argparse.Namespace) -> CaseResult:
     steps.extend(spec.post)
 
     print(f"\n=== [{spec.relpath}] ===")
-    for cmd in steps:
-        print(f"$ {cmd}")
-        code, err = _run_command(cmd, spec.path, merged_env, timeout, args.dry_run)
-        if code != 0:
-            elapsed = time.perf_counter() - start
-            return CaseResult(
-                relpath=spec.relpath,
-                status="failed",
-                elapsed_s=elapsed,
-                command=cmd,
-                returncode=code,
-                error=err,
-            )
+    try:
+        for cmd in steps:
+            print(f"$ {cmd}")
+            code, err = _run_command(cmd, spec.path, merged_env, timeout, args.dry_run)
+            if code != 0:
+                elapsed = time.perf_counter() - start
+                return CaseResult(
+                    relpath=spec.relpath,
+                    status="failed",
+                    elapsed_s=elapsed,
+                    command=cmd,
+                    returncode=code,
+                    error=err,
+                )
+    finally:
+        if not args.dry_run:
+            for path, stat in _case_logs(spec.path, args.log_root).items():
+                if stat != original_logs.get(path):
+                    archive = args.log_root / path.relative_to(ROOT)
+                    if archive != path:
+                        archive.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.move(path, archive)
 
     if args.clean and spec.clean:
         for cmd in spec.clean:
@@ -421,6 +502,7 @@ def main() -> int:
     parser.add_argument("--list", action="store_true", help="list discovered cases and exit")
     parser.add_argument("--dry-run", action="store_true", help="print commands only")
     parser.add_argument("--summary-json", type=Path, help="write summary report as JSON")
+    parser.add_argument("--log-root", type=Path, help="override the architecture-specific test log directory")
 
     parser.add_argument(
         "--since",
@@ -484,6 +566,26 @@ def main() -> int:
         print("No examples selected.")
         return 0
 
+    override_log_root = args.log_root is not None
+    if override_log_root:
+        args.log_root = args.log_root.resolve()
+    elif args.dry_run:
+        args.log_root = ROOT / "tests" / "output"
+    else:
+        args.log_root = _default_log_root()
+
+    full_sweep = not any((args.case, args.include, args.exclude, args.tags, args.exclude_tags, args.since, args.framework))
+    default_location = args.log_root.parent == ROOT / "tests" and args.log_root.name in (*LOG_DIRECTORY_NAMES.values(), "output")
+    lock = _lock_log_root(args.log_root) if default_location and not args.dry_run else nullcontext()
+    with lock:
+        if full_sweep and not override_log_root and not args.dry_run:
+            _archive_log_root(args.log_root)
+        return _run_specs(specs, args)
+
+
+def _run_specs(specs: list[ExampleSpec], args: argparse.Namespace) -> int:
+    if not args.dry_run:
+        print(f"Test logs: {args.log_root}")
     results: list[CaseResult] = []
     t0 = time.perf_counter()
 
@@ -516,6 +618,7 @@ def main() -> int:
     if args.summary_json:
         payload = {
             "root": str(ROOT),
+            "log_root": str(args.log_root),
             "selected": len(specs),
             "passed": passed,
             "failed": failed,

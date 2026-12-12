@@ -1,0 +1,37 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_memory_table,(),{}]
+Total weights     = 0.000 MB
+Total activations = 1.508 MB
+Total footprint   = 1.508 MB
+
+Top 20 layers by footprint:
+         210.3 KB  [custom_layer]  __mye1839_myl0_18
+         210.3 KB  [custom_layer]  __mye1837_myl0_0
+         196.0 KB  [kgen]  __myl_Move_myl0_4
+         196.0 KB  [kgen]  __myl_Tran_myl0_3
+         122.5 KB  [maxpool]  __mye777_pooling_myl0_5
+         110.2 KB  [Convolution]  /conv1/Conv_myl0_2
+          98.0 KB  [kgen]  __myl_TranResh_myl0_9
+          98.0 KB  [kgen]  __myl_Move_myl0_10
+          73.5 KB  [Convolution]  /conv2/Conv_myl0_8
+          61.2 KB  [maxpool]  __mye797_pooling_myl0_11
+          49.0 KB  [kgen]  __myl_MoveResh_myl0_6
+          49.0 KB  [kgen]  __myl_Move_myl0_7
+          24.5 KB  [kgen]  __myl_MoveResh_myl0_12
+          24.5 KB  [kgen]  __myl_MulMinMaxRounCastConc_myl0_1
+          16.2 KB  [gemm]  /gemm1/Gemm_myl0_13
+           4.2 KB  [gemm]  /gemm2/Gemm_myl0_14
+           0.5 KB  [kgen]  __myl_SlicMaxrSubExpSum_myl0_15
+           0.2 KB  [kgen]  __myl_DivMaxr_myl0_16
+           0.0 KB  [kgen]  __myl_CastReshCast_myl0_17
+============================== End   [case_memory_table]
+============================== Start [case_footprint_per_layer,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/05-ReportCardMemory/footprint_per_layer.png
+============================== End   [case_footprint_per_layer]
+============================== Start [case_footprint_by_type,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/05-ReportCardMemory/footprint_by_type.png
+============================== End   [case_footprint_by_type]
+============================== Start [case_footprint_distribution,(),{}]
+Saved /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/05-ReportCardMemory/footprint_distribution.png
+============================== End   [case_footprint_distribution]
+Finish

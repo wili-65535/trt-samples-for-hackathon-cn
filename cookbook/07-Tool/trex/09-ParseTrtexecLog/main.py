@@ -23,6 +23,7 @@
 # EnginePlan fills the Device / Builder / Performance sections of print_summary
 # (which are empty when only the graph + profile JSON are provided).
 
+import os
 from pathlib import Path
 
 from tensorrt_cookbook import (
@@ -35,11 +36,13 @@ from tensorrt_cookbook import (
     write_profiling_metadata,
 )
 
-data_path = Path(__file__).parent.parent / "data"  # shared engine JSON + logs
+data_path = Path(__file__).parent.parent / "data"  # shared engine JSON
+test_log_root = os.environ.get("TRT_COOKBOOK_TEST_LOG_ROOT")
+log_path = Path(test_log_root) / "07-Tool/trex/data" if test_log_root else data_path
 graph_json = data_path / "model.graph.json"
 profile_json = data_path / "model.profile.json"
-build_log = data_path / "model.build.log"
-profile_log = data_path / "model.profile.log"
+build_log = log_path / "model.build.log"
+profile_log = log_path / "model.profile.log"
 # Write the metadata next to this example (do not touch the shared data/ dir).
 out_path = Path(__file__).parent
 build_meta = out_path / "model.build.metadata.json"

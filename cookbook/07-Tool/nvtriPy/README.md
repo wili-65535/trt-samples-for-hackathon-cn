@@ -182,7 +182,7 @@ maintenance for a moving target.
 
 ## Related
 
-+ [`../../06-DLFrameworkTRT/Torch-TensorRT/`](../../06-DLFrameworkTRT/Torch-TensorRT/README.md) —
++ [`../../20-PyTorch/Torch-TensorRT/`](../../20-PyTorch/Torch-TensorRT/README.md) —
   the other "write it in Python, get TensorRT" frontend, mature and covered in depth.
 + [`../../08-Advance/MultiOptimizationProfile/`](../../08-Advance/MultiOptimizationProfile/README.md)
   — the profile mechanism of case 3, at the TensorRT API level.

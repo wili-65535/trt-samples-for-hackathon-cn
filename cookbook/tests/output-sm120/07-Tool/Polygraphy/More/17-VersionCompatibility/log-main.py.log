@@ -1,0 +1,41 @@
+[TensorRT-Cookbook] Version: 2.0.0
+[!] Cannot set EXCLUDE_LEAN_RUNTIME if version compatibility is not enabled.
+[12/10/2026-08:36:13] [TRT] [E] IRuntime::deserializeCudaEngine: Error Code 4: API Usage Error (Cannot deserialize engine with lean runtime since IRuntime::getEngineHostCodeAllowed() is false. In verifyLeanCompatibility at /_src/runtime/dispatch/runtime.cpp:160)
+============================== Start [case_what_the_flag_puts_in_the_plan,(),{}]
+    baseline plan            :   13.258 MB
+    version_compatible plan  :  118.007 MB  (8.90x)
+    difference               :  104.750 MB
+    libnvinfer_lean.so.11.3.0:  104.755 MB  -- the plan carries a copy of it
+    the two agree to within 5568 bytes
+    a one-layer engine       :    0.012 MB ->  104.768 MB  (8446x)
+    the surcharge is a flat ~105 MB, not a percentage -- the smaller the model, the worse the ratio
+============================== End   [case_what_the_flag_puts_in_the_plan]
+============================== Start [case_getting_the_size_back,(),{}]
+    baseline                       :   13.252 MB
+    version_compatible             :  118.011 MB
+    + exclude_lean_runtime         :   13.256 MB  (+3528 B vs baseline)
+    exclude_lean_runtime alone -> PolygraphyException: Cannot set EXCLUDE_LEAN_RUNTIME if version compatibility is not enabled.
+    loaded the excluded plan with LoadRuntime(libnvinfer_lean.so.11.3.0): I/O ['x', 'y', 'z']
+============================== End   [case_getting_the_size_back]
+============================== Start [case_where_the_cost_actually_lands,(),{}]
+    baseline           :   13.26 MB, deserialize    1.02 ms, infer 0.283 ms
+    version_compatible :  118.02 MB, deserialize   39.37 ms, infer 0.282 ms
+    + exclude_lean     :   13.26 MB, deserialize    1.01 ms, infer 0.279 ms
+    deserialization is 38.5x slower with the runtime embedded
+    inference differs by 1 us -- noise
+============================== End   [case_where_the_cost_actually_lands]
+============================== Start [case_deserializing_it_by_hand,(),{}]
+    raw trt.Runtime, host code not allowed, baseline           : engine
+    raw trt.Runtime, host code not allowed, version_compatible : None
+    raw trt.Runtime, host code not allowed, + exclude_lean     : engine
+    same plan after engine_host_code_allowed = True                    : engine
+    Polygraphy's EngineFromBytes always sets that flag, so it never sees this
+============================== End   [case_deserializing_it_by_hand]
+============================== Start [case_the_other_compatibility_axis,(),{}]
+    baseline             :  13.257 MB, infer 0.281 ms
+    AMPERE_PLUS          :  13.937 MB, infer 0.273 ms
+    SAME_COMPUTE_CAPABILITY:  13.256 MB, infer 0.280 ms
+    the two flags compose: version + hardware compatibility is one plan for many versions and many GPUs
+============================== End   [case_the_other_compatibility_axis]
+
+Finish

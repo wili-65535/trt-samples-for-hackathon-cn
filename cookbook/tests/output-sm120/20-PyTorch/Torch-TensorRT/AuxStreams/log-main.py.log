@@ -1,0 +1,60 @@
+CUDA 13 is not currently supported for TRT-LLM plugins. Please install pytorch with CUDA 12.x support
+[12/11/2026-08:50:17] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1211 08:50:19.791000 370371 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1211 08:50:19.849000 370371 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1211 08:50:20.767000 370371 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1211 08:50:20.767000 370371 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 08:50:20.767000 370371 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1211 08:50:20.768000 370371 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1211 08:50:20.802000 370371 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 08:50:20.837000 370371 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1211 08:50:20.838000 370371 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1211 08:50:20.838000 370371 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 08:50:20.838000 370371 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1211 08:50:20.838000 370371 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1211 08:50:20.838000 370371 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 08:50:20.838000 370371 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:55: UserWarning: transformers 5.27.0 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+W1211 08:50:22.634000 370371 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1211 08:50:22.635000 370371 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1211 08:50:22.669000 370371 torch/_library/opaque_object.py:207] typ='reference' is deprecated, use typ='symbolic' instead
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+Torch-TensorRT 2.14.0a0, TensorRT 11.3.0.99
+
+Batch 16, width 512, torch.float16, four residual GEMMs per branch
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+Build Torch-TensorRT max_aux_streams=0: 3746.394 ms
+Torch-TensorRT max_aux_streams=0: actual_aux_streams=0, context_device_memory=83968 bytes
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING:torch_tensorrt [TensorRT Conversion Context]:[MS] Multi stream is disabled because the stream assignment failed.
+Build Torch-TensorRT max_aux_streams=2: 2854.625 ms
+Torch-TensorRT max_aux_streams=2: actual_aux_streams=1, context_device_memory=149504 bytes
+Torch-TensorRT max_aux_streams=0 first call: 0.391 ms
+Torch-TensorRT max_aux_streams=0: both inputs verified, max absolute error=0.01172
+Torch-TensorRT max_aux_streams=2 first call: 0.328 ms
+Torch-TensorRT max_aux_streams=2: both inputs verified, max absolute error=0.01172
+Torch-TensorRT max_aux_streams=0: p50=0.035 ms, p95=0.040 ms, vs Torch-TensorRT max_aux_streams=0=1.000x
+Torch-TensorRT max_aux_streams=2: p50=0.038 ms, p95=0.046 ms, vs Torch-TensorRT max_aux_streams=0=0.910x
+
+Batch 1024, width 512, torch.float16, four residual GEMMs per branch
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+Build Torch-TensorRT max_aux_streams=0: 2987.008 ms
+Torch-TensorRT max_aux_streams=0: actual_aux_streams=0, context_device_memory=5244928 bytes
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING:torch_tensorrt [TensorRT Conversion Context]:[MS] Multi stream is disabled because the stream assignment failed.
+Build Torch-TensorRT max_aux_streams=2: 2846.595 ms
+Torch-TensorRT max_aux_streams=2: actual_aux_streams=1, context_device_memory=9439232 bytes
+Torch-TensorRT max_aux_streams=0 first call: 0.335 ms
+Torch-TensorRT max_aux_streams=0: both inputs verified, max absolute error=0.01172
+Torch-TensorRT max_aux_streams=2 first call: 0.318 ms
+Torch-TensorRT max_aux_streams=2: both inputs verified, max absolute error=0.01172
+Torch-TensorRT max_aux_streams=0: p50=0.064 ms, p95=0.068 ms, vs Torch-TensorRT max_aux_streams=0=1.000x
+Torch-TensorRT max_aux_streams=2: p50=0.068 ms, p95=0.070 ms, vs Torch-TensorRT max_aux_streams=0=0.949x
+Finish

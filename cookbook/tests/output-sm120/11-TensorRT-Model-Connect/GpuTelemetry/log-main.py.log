@@ -1,0 +1,30 @@
+[TensorRT-Cookbook] Version: 2.0.0
+[12/10/2026-09:18:32] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/10/2026-09:18:38] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+============================== Start [case_telemetry_around_inference,(),{}]
+    300 iterations in 18.12 ms -> 0.0604 ms/iteration
+    rows=1 (1 polls x 1 GPU), device=NVIDIA RTX PRO 5000 Blackwell
+    gpu_utilization_percent   min=     0.00  mean=     0.00  max=     0.00
+    memory_used_mib           min=   855.00  mean=   855.00  max=   855.00
+    power_w                   min=    67.20  mean=    67.20  max=    67.20
+============================== End   [case_telemetry_around_inference]
+============================== Start [case_build_is_where_the_memory_goes,(),{}]
+    Engine build took 2508.67 ms, engine is 12.64 MiB
+    rows=35 (35 polls x 1 GPU), device=NVIDIA RTX PRO 5000 Blackwell
+    gpu_utilization_percent   min=     0.00  mean=     0.00  max=     0.00
+    memory_used_mib           min=   419.00  mean=   689.00  max=   869.00
+    power_w                   min=    63.04  mean=    71.36  max=    76.27
+============================== End   [case_build_is_where_the_memory_goes]
+============================== Start [case_degrades_instead_of_failing,(),{}]
+    Work completed under disabled telemetry, result=333328333350000
+    samples=0, error="telemetry disabled by mode='off'"
+    summary() is still well formed: {'n_sample': 0, 'error': "telemetry disabled by mode='off'"}
+============================== End   [case_degrades_instead_of_failing]
+============================== Start [case_sampling_cost_stays_outside,(),{}]
+    interval=  20 ms -> 0.0618 ms/iteration, 30 polls
+    interval= 200 ms -> 0.0590 ms/iteration, 6 polls
+    10x the sampling rate changed per-iteration latency by 4.8%
+    Read this as a sanity check, not a guarantee: it is one unrepeated pair on a shared GPU.
+============================== End   [case_sampling_cost_stays_outside]
+
+Finish

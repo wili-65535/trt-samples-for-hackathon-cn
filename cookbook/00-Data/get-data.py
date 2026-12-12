@@ -25,7 +25,6 @@ if __name__ == "__main__":
     data_path = Path("./data")
     n_train = 6000  # <= 60,000
     n_test = 500  # <= 10,000
-    n_calibration = 100  # <= n_train
 
     train_picture_path = data_path / "train"
     test_picture_path = data_path / "test"
@@ -37,12 +36,6 @@ if __name__ == "__main__":
         data[i] = cv2.imread(str(file), cv2.IMREAD_GRAYSCALE).astype(np.float32)
         label[i, int(file.stem.split("-")[-1])] = 1
     np.savez(data_path / "TrainData.npz", **{"data": data, "label": label})
-
-    # Calibration data
-    data = np.zeros([n_calibration, 1, 28, 28], dtype=np.float32)
-    for i, file in enumerate(sorted(train_picture_path.glob("*.jpg"))[:n_calibration]):
-        data[i] = cv2.imread(str(file), cv2.IMREAD_GRAYSCALE).astype(np.float32)
-    np.save(data_path / "CalibrationData.npy", data)
 
     # Test data
     data = np.zeros([n_test, 1, 28, 28], dtype=np.float32)

@@ -108,7 +108,13 @@ spread — here monotonically increasing, on other runs not — is **TensorRT bu
 the knob**. Without the hash column, row 2 or 3 reads as a sweet spot worth tuning toward. It is not
 one. *When a sweep changes a number, check whether it changed the artefact before explaining it.*
 
-For the same reason `case_node_sensitivity` asserts the **Cast count** (deterministic: 3 vs 2) and
-deliberately does **not** assert the error ordering — `data_max=1` has landed on both sides of the
-others across runs. Pinning nodes to FP32 inside an FP16 graph is not free accuracy; each extra
-boundary is another round trip through FP16.
+`case_node_sensitivity` checks that the low threshold retains more FP32 initializers and produces a
+different graph. It reports the Cast count and inference error for each threshold. Both can vary
+with the exported graph and the TensorRT build.
+
+With ModelOptimizer 0.46.0 on the RTX PRO 5000, `data_max=1` kept four FP32 initializers versus
+zero at the high threshold. Both exports had two `Cast` nodes, which triggered the former assertion.
+See the [historical reference log](../../tests/output-sm100/03-Workflow/pyTorch-ModelOptimizer-ONNX-TensorRT/log-main.py.log)
+and the [original SM120 run log](../../tests/output-sm120/03-Workflow/pyTorch-ModelOptimizer-ONNX-TensorRT/log-main.py.log).
+The [replay on the same FP32 ONNX](../../tests/output-sm120/03-Workflow/pyTorch-ModelOptimizer-ONNX-TensorRT/log-node-sensitivity.original-onnx.log)
+again produced two Casts at each threshold and passed the precision and graph checks.

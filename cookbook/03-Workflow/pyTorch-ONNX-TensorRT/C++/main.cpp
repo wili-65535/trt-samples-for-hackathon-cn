@@ -25,10 +25,8 @@ using namespace nvinfer1;
 std::string const cookbookPath {resolveCookbookRoot(__FILE__)};
 
 std::string const onnxFile {cookbookPath + "/00-Data/model/model-trained.onnx"};
-std::string const calibrationDataFile {cookbookPath + "/00-Data/data/CalibrationData.npy"};
 std::string const inferenceDataFile {cookbookPath + "/00-Data/data/InferenceData.npy"};
 std::string const trtFile {"model.trt"};
-std::string const int8CacheFile {"model.Int8Cache"};
 int const         nHeight {28};
 int const         nWidth {28};
 Dims64 const      inputShape {4, {1, 1, nHeight, nWidth}};

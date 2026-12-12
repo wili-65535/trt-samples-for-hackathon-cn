@@ -14,8 +14,8 @@ GENCODE         =
 # GENCODE        += -gencode=arch=compute_70,code=sm_70
 # GENCODE        += -gencode=arch=compute_75,code=sm_75
 # GENCODE        += -gencode=arch=compute_80,code=sm_80
-GENCODE        += -gencode=arch=compute_89,code=sm_89
-GENCODE        += -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90
+# GENCODE        += -gencode=arch=compute_89,code=sm_89
+# GENCODE        += -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90
 # GENCODE        += -gencode=arch=compute_100,code=sm_100
 # GENCODE        += -gencode=arch=compute_110,code=sm_110
 # GENCODE        += -gencode=arch=compute_120,code=sm_120
@@ -39,9 +39,6 @@ COMMAND_SO      = $(NVCC) $(LDFLAG) $(SOFLAG) -o $@ $^
 -include $(shell find . -name '*.d')
 
 cookbookHelper.o: $(TRT_COOKBOOK_PATH)/include/cookbookHelper.cu
-	$(COMMAND_O)
-
-calibrator.o: $(TRT_COOKBOOK_PATH)/include/calibrator.cpp
 	$(COMMAND_O)
 
 cnpy.o: $(TRT_COOKBOOK_PATH)/include/cnpy.cpp

@@ -1,0 +1,40 @@
+[TensorRT-Cookbook] Version: 2.0.0
+[!] Algorithm selectors (TacticRecorder/TacticReplayer) is not available on TensorRT version 11.3.0.99.
+[!] Algorithm selectors (TacticRecorder/TacticReplayer) is not available on TensorRT version 11.3.0.99.
+============================== Start [case_the_replay_api_is_gone,(),{}]
+    TacticReplayData(): TacticReplayData -- constructs fine, it is just a dict
+[E] 
+    TacticRecorder: PolygraphyException: Algorithm selectors (TacticRecorder/TacticReplayer) is not available on TensorRT version 11.3.0.99.
+      warned first: TacticRecorder is deprecated and will be removed in Polygraphy 0.55.0.
+[E] 
+    TacticReplayer: PolygraphyException: Algorithm selectors (TacticRecorder/TacticReplayer) is not available on TensorRT version 11.3.0.99.
+      warned first: TacticReplayer is deprecated and will be removed in Polygraphy 0.55.0.
+    trt.IAlgorithmSelector present in TensorRT 11.3.0.99: False
+    IBuilderConfig.algorithm_selector: False
+============================== End   [case_the_replay_api_is_gone]
+============================== Start [case_save_timing_cache_does_not_load_it,(),{}]
+    warm-up (CUDA init, discarded):  4.04 s
+    no cache at all               :  2.62 s
+    save_timing_cache=, run 1     :  2.77 s  (wrote 57659 B)
+    save_timing_cache=, run 2     :  2.93 s  <- the file is there and full, and nothing got faster
+    speed-up from run 1 to run 2  : 0.94x
+============================== End   [case_save_timing_cache_does_not_load_it]
+============================== Start [case_loading_it_properly,(),{}]
+    no cache                      :  2.59 s
+    cache loaded onto the config  :  2.25 s
+    speed-up                      : 1.15x  -- against 1.00x for the kwarg alone
+============================== End   [case_loading_it_properly]
+============================== Start [case_proving_the_cache_was_used,(),{}]
+    flag set, no cache loaded  : built
+    flag set, cache loaded     : built
+    the same flag would have caught the kwarg-only setup on day one
+============================== End   [case_proving_the_cache_was_used]
+============================== Start [case_what_the_cache_actually_holds,(),{}]
+    entries in timing.cache: 5
+      tactic 0x38045e9a41a05, measured 0.001229 ms
+      tactic 0x4b9ef35ad8721, measured 0.005222 ms
+      tactic 0x42db7610aa3d6, measured 0.015258 ms
+    one entry per autotuned layer -- this is where the tactic choice now lives
+============================== End   [case_what_the_cache_actually_holds]
+
+Finish

@@ -8,6 +8,6 @@ tags:
 # a couple of minutes. One of those builds sets VERSION_COMPATIBLE, which embeds a ~100 MiB lean
 # runtime in the plan -- held in memory only, nothing is written to disk.
 run:
-  - python3 main.py > log-main.py.log 2>&1
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 clean:
   - rm -rf *.log

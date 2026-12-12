@@ -1,0 +1,14 @@
+version: 1
+name: 20-PyTorch/Torch-TensorRT/MixedPrecisionAutocast
+enabled: true
+tags:
+  - framework
+  - torch-tensorrt
+  - slow
+# Compiles the same stack eight times with different precision settings and
+# benchmarks each. Needs a GPU; no downloads.
+timeout: 3600
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.log

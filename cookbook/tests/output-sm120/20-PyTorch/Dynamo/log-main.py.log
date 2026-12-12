@@ -1,0 +1,41 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09
+Dynamo capture 1, input shapes [(4, 8)]
+
+
+
+def forward(self, L_x_ : torch.Tensor):
+    l_x_ = L_x_
+    sin = l_x_.sin()
+    add = sin + l_x_;  sin = l_x_ = None
+    relu = add.relu();  add = None
+    return (relu,)
+    
+Batch 4, total Dynamo captures 1
+Dynamo capture 2, input shapes [(7, 8)]
+
+
+
+def forward(self, L_x_ : torch.Tensor):
+    l_x_ = L_x_
+    sin = l_x_.sin()
+    add = sin + l_x_;  sin = l_x_ = None
+    relu = add.relu();  add = None
+    return (relu,)
+    
+Batch 7, total Dynamo captures 2
+Batch 4, total Dynamo captures 2
+Classic torch.fx.symbolic_trace
+graph():
+    %x : torch.Tensor [num_users=2] = placeholder[target=x]
+    %sin : [num_users=1] = call_method[target=sin](args = (%x,), kwargs = {})
+    %add : [num_users=1] = call_function[target=operator.add](args = (%sin, %x), kwargs = {})
+    %relu : [num_users=1] = call_method[target=relu](args = (%add,), kwargs = {})
+    return relu
+torch.export ATen-level FX graph
+graph():
+    %x : [num_users=2] = placeholder[target=x]
+    %sin : [num_users=1] = call_function[target=torch.ops.aten.sin.default](args = (%x,), kwargs = {})
+    %add : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%sin, %x), kwargs = {})
+    %relu : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%add,), kwargs = {})
+    return (relu,)
+Finish

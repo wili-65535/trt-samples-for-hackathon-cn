@@ -1,0 +1,43 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09
+/usr/local/lib/python3.12/dist-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:13: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if x.sum() > 0:
+/usr/local/lib/python3.12/dist-packages/torch/jit/_serialization.py:89: FutureWarning: `torch.jit.save` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Loaded trace graph
+graph(%self : __torch__.DataBranch,
+      %x.1 : Tensor):
+  %4 : int = prim::Constant[value=1]()
+  %3 : Tensor = prim::Constant[value={2}]() # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:14:0
+  %5 : Tensor = aten::add(%x.1, %3, %4) # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:14:0
+  return (%5)
+
+Loaded script graph
+graph(%self : __torch__.___torch_mangle_1.DataBranch,
+      %x.1 : Tensor):
+  %12 : int = prim::Constant[value=1]()
+  %3 : NoneType = prim::Constant()
+  %5 : int = prim::Constant[value=0]() # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:13:21
+  %11 : int = prim::Constant[value=2]() # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:14:23
+  %4 : Tensor = aten::sum(%x.1, %3) # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:13:11
+  %6 : Tensor = aten::gt(%4, %5) # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:13:11
+  %8 : bool = aten::Bool(%6) # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:13:11
+  %25 : Tensor = prim::If(%8) # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:13:8
+    block0():
+      %13 : Tensor = aten::add(%x.1, %11, %12) # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:14:19
+      -> (%13)
+    block1():
+      %16 : Tensor = aten::sub(%x.1, %11, %12) # /work/cookbook-multistream-gpu.a5ov5GOF/cookbook/20-PyTorch/TorchScript/main.py:15:15
+      -> (%16)
+  return (%25)
+
+Negative input, traced output [1.0, 1.0, 1.0, 1.0], eager and scripted output [-3.0, -3.0, -3.0, -3.0]
+Trace branch specialization and script correctness verified
+Finish
