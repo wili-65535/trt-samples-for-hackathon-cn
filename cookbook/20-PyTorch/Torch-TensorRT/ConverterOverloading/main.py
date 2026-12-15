@@ -44,7 +44,6 @@ from torch.fx.node import Argument, Target
 from torch_tensorrt.dynamo import SourceIR
 from torch_tensorrt.dynamo.conversion import ConversionContext, ConverterPriority, dynamo_tensorrt_converter, impl
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -120,13 +119,11 @@ def compile_and_report(tag: str, model, expected_caller: str) -> None:
         assert n_call[expected_caller] > 0, f"the {expected_caller} converter did not run"
     return
 
-@case_mark
 def case_builtin_baseline() -> None:
     """No custom converter registered yet: the built-in one handles `gelu`."""
     compile_and_report("built-in converter", tanh_model, "none")
     return
 
-@case_mark
 def case_standard_priority_does_nothing() -> None:
     """The trap: registering at `STANDARD` does not override anything.
 
@@ -143,7 +140,6 @@ def case_standard_priority_does_nothing() -> None:
     print("    zero calls: the built-in converter was still used")
     return
 
-@case_mark
 def case_high_priority_overrides() -> None:
     """`HIGH` prepends, so the custom converter is consulted first and wins.
 
@@ -156,7 +152,6 @@ def case_high_priority_overrides() -> None:
     print("    one call: the polynomial above became the TensorRT layers")
     return
 
-@case_mark
 def case_validator_gates_by_node() -> None:
     """`capability_validator` decides per node, so `erf` mode falls through.
 

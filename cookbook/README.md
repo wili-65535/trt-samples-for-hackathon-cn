@@ -10,11 +10,11 @@
 
 + Recommend order to read the subtopics if you are a freshman to the TensorRT:
   + 01-SimpleDemo/TensorRT10
-  + 03-Workflow/pyTorch-ONNX-TensorRT
-  + 07-Tool/Netron
-  + 07-Tool/trtexec
-  + 05-Plugin/BasicExample
-  + 05-Plugin/ONNXParserWithPlugin
+  + 06-Workflow/PyTorch-ONNX-TensorRT
+  + 05-Tool/Netron
+  + 05-Tool/trtexec
+  + 04-Plugin/BasicExample
+  + 04-Plugin/ONNXParserWithPlugin
   + ...
 
 ## Steps to setup
@@ -24,16 +24,18 @@
 + The packages of pyTorch and TensorFlow in the Docker is somewhere different from the version installed directly by `pip install`, especially quantization related features. So I recommend you use them inside the docker image rather than install by yourself.
 + Recommended docker images
 
-|            Name of Docker Image             | python |  Driver   |    CUDA    |  TensorRT  | Nsight-Systems |            Comment             |
-| :-----------------------------------------: | :----: | :-------: | :--------: | :--------: | :------------: | :----------------------------: |
-|    **nvcr.io/nvidia/tensorrt:19.12-py3**    |  3.6   | 440.33.01 |  10.2.89   |   6.0.1    |    2019.6.1    |  Last version with TensorRT 6  |
-|    **nvcr.io/nvidia/tensorrt:21.06-py3**    |  3.8   | 465.19.01 |   11.3.1   |  7.2.3.4   |  2021.2.1.58   |  Last version with TensorRT 7  |
-|    **nvcr.io/nvidia/pytorch:23.02-py3**     |  3.8   |    525    |   12.0.1   |   8.5.3    |    2022.5.1    |  Last version with pyTorch 1   |
-| **nvcr.io/nvidia/tensorflow:23.03-tf1-py3** |  3.8   |    530    |   12.1.0   |   8.5.3    |  2023.1.1.127  | Last version with TensorFlow 1 |
-|    **nvcr.io/nvidia/pytorch:24.04-py3**     |  3.10  |    545    |   12.3.2   |  8.6.1.6   |  2023.4.1.97   |  Last version with TensorRT 8  |
-|    **nvcr.io/nvidia/pytorch:25.06-py3**     |  3.12  |     /     | 12.9.1.010 | 10.11.0.33 |  2025.5.1.121  |   Last version with CUDA 12    |
-|    **nvcr.io/nvidia/pytorch:26.05-py3**     |  3.12  |     /     |   13.2.1   | 10.16.1.11 |  2026.2.1.210  | Last version with TensorRT 10  |
-|    **nvcr.io/nvidia/pytorch:26.06-py3**     |  3.12  |     /     |   13.3.0   | 11.0.0.114 |       ?        |       **prefer version**       |
+|            Name of Docker Image             | Python |       PyTorch        |  Driver   |    CUDA    |  TensorRT  | Nsight-Systems |            Comment             |
+| :-----------------------------------------: | :----: | :------------------: | :-------: | :--------: | :--------: | :------------: | :----------------------------: |
+|    **nvcr.io/nvidia/tensorrt:19.12-py3**    |  3.6   |          —           | 440.33.01 |  10.2.89   |   6.0.1    |    2019.6.1    |  Last version with TensorRT 6  |
+|    **nvcr.io/nvidia/tensorrt:21.06-py3**    |  3.8   |          —           | 465.19.01 |   11.3.1   |  7.2.3.4   |  2021.2.1.58   |  Last version with TensorRT 7  |
+|    **nvcr.io/nvidia/pytorch:23.02-py3**     |  3.8   |   1.14.0a0+44dac51   |    525    |   12.0.1   |   8.5.3    |    2022.5.1    |  Last version with pyTorch 1   |
+| **nvcr.io/nvidia/tensorflow:23.03-tf1-py3** |  3.8   |          —           |    530    |   12.1.0   |   8.5.3    |  2023.1.1.127  | Last version with TensorFlow 1 |
+|    **nvcr.io/nvidia/pytorch:24.04-py3**     |  3.10  |  2.3.0a0+6ddf5cf85e  |    545    |   12.3.2   |  8.6.1.6   |  2023.4.1.97   |  Last version with TensorRT 8  |
+|    **nvcr.io/nvidia/pytorch:25.06-py3**     |  3.12  |  2.8.0a0+5228986c39  |     /     | 12.9.1.010 | 10.11.0.33 |  2025.5.1.121  |   Last version with CUDA 12    |
+|    **nvcr.io/nvidia/pytorch:26.05-py3**     |  3.12  | 2.12.0a0+5aff3928d8  |     /     |   13.2.1   | 10.16.1.11 |  2026.2.1.210  | Last version with TensorRT 10  |
+|    **nvcr.io/nvidia/pytorch:26.09-py3**     |  3.12  | 2.14.0a0+b2c75dd062  |     /     |   13.4.1   |    11.3    |  2026.5.1.161  | Recommended for this Cookbook  |
+
++ Use the PyTorch 26.09 image for the current Cookbook. It includes PyTorch 2.14.0a0+b2c75dd062, TensorRT 11.3 and Torch-TensorRT 2.14. See the [NVIDIA PyTorch 26.09 release notes](https://docs.nvidia.com/deeplearning/frameworks/pytorch-release-notes/rel-26-09.html) for host driver compatibility.
 
 + Start the container
 
@@ -43,7 +45,7 @@ docker run \
     --shm-size 16G --ulimit memlock=-1 --ulimit stack=67108864 \
     --name trt-cookbook \
     -v <PathToTheCookbookRepo>:/trtcookbook \
-    nvcr.io/nvidia/pytorch:26.03-py3 \
+    nvcr.io/nvidia/pytorch:26.09-py3 \
     /bin/bash
 ```
 
@@ -52,7 +54,8 @@ docker run \
 ```bash
 cd <PathToTheCookbookRepo>
 export TRT_COOKBOOK_PATH=$(pwd)  # Optional: package now auto-discovers this path in most cases.
-pip install -r requirements.txt  # Add "-i https://pypi.tuna.tsinghua.edu.cn/simple" to accelerate downloading for Chinese users.
+python3 setup_environment.py       # Base dependencies and editable Cookbook installation
+# python3 setup_environment.py --dev # Add workflow frameworks and exporters
 
 # For release usage:
 python -m pip install -U build
@@ -68,7 +71,7 @@ pip install -e . --no-deps
 
 + [Optional] Prepare the dataset (following the steps in 00-Data/README.md) which some examples need.
 
-+ Now it's OK to go through other directories and enjoy the examples.
++ After preparing the shared data, run the standard sweep with `python3 tests/run_tests.py` or include all enabled framework workflows with `python3 tests/run_tests.py --all-frameworks`. [Test runner](tests/README.md)
 
 + Related materials (slices, datasets, models and PDF files): [Baidu Netdisk](https://pan.baidu.com/s/14HNCFbySLXndumicFPD-Ww?pwd=gpq2).
 
@@ -126,37 +129,57 @@ pip install -e . --no-deps
 
 + Examples of TensorRT APIs shown in Python, since those are mostly one-to-one correspondence to C++.
 
-## 03-Workflow
-
-+ Common workflow of using TensorRT from DL frameworks.
-
-## 04-Feature
+## 03-Feature
 
 + Examples of the feature APIs, which are not necessary in a basic workflow.
 
-## 05-Plugin
+## 04-Plugin
 
 + Examples of using TensorRT plugins.
 
-## 06-DLFrameworkTRT
-
-+ TensorRT APIs in other Deep Learning Framework.
-
-## 07-Tool
+## 05-Tool
 
 + Tools of using TensorRT beyond the original APIs.
 
-## 08-Advance
+## 06-Workflow
+
++ Common workflow of using TensorRT from DL frameworks.
++ TensorRT integration in PyTorch, TensorFlow, PaddlePaddle, ONNX Runtime and DALI.
+
++ Install and test the enabled workflows from the cookbook root.
+
+  ```bash
+  python3 setup_environment.py --dev
+  python3 tests/run_tests.py --include '06-Workflow/**' --all-frameworks
+  ```
+
++ The development setup installs TensorFlow CPU, JAX, Flax, Optax, PaddlePaddle CPU, MindSpore and CUDA 13 DALI. TensorRT still executes inference on the GPU.
++ JAX2ONNX and Paddle2ONNX use their own interpreters under `dependence_packages/venvs/`. All requirements, including the per-exporter entries consumed by the setup script, are listed in `requirements-dev.txt`. The base environment uses `onnxruntime-gpu` for both CPU and GPU execution providers. JAX2ONNX declares the separate `onnxruntime` distribution and Paddle2ONNX requires ONNX at most 1.17. The corresponding `main.py` selects its interpreter automatically after development setup.
++ Torch-TensorRT uses the compatible build supplied by the recommended NGC image. The OneFlow requirement is recorded separately in the development manifest because the stable PyPI wheels do not support Python 3.12. The native TF-TRT, Paddle Inference TensorRT and ONNX Runtime TensorRT EP examples retain their explicit skip markers for their separate runtime compatibility requirements.
+
+## 07-Advance
 
 + Tool combinations of using TensorRT and other CUDA / pyTorch features.
 
-## 09-TensorRT-LLM
+## 10-TensorRT-LLM
 
 + TensorRT workflow extracted from deprecated TensorRT-LLM engine workflow.
 
-## 10-TensorRT-RTX
+## 11-TensorRT-RTX
 
 + TensorRT-RTX basic examples and TensorRT-vs-RTX API-diff examples.
+
+## 12-TensorRT-Model-Connect
+
++ Patterns adapted from [NVIDIA/TensorRT-Model-Connect](https://github.com/NVIDIA/TensorRT-Model-Connect),
+
+## 13-TensorRT-Edge-LLM
+
++ 从 [NVIDIA/TensorRT-Edge-LLM](https://github.com/NVIDIA/TensorRT-Edge-LLM) 吸纳的内容。
+
+## 20-PyTorch
+
+本章以 PyTorch eager 为基线，比较图编译、部署、GPU 提交与 CPU 推理的开销。
 
 ## 90-Misc
 
@@ -168,7 +191,7 @@ pip install -e . --no-deps
 
 ## 99-Todo
 
-+ Todo list and research notes for the cookbook.
++ cookbook 的待办清单与调研笔记。
 
 ## Cookbook Test Runner Notes
 

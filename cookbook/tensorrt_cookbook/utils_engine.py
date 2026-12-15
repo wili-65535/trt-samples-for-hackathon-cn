@@ -334,7 +334,7 @@ def export_engine_as_onnx(engine_json_file: Path = None, export_onnx_file: Path 
     # Renaming alone would silently lose the fact that the last version flows back to the first, so
     # `version_map` records the chain and a `BackEdge` marker node is emitted for each one further
     # down. Dropping the back-edge quietly is exactly what the other two writers in
-    # `07-Tool/EngineVisualization` do, and it costs them 44% of the edges on a Loop engine.
+    # `05-Tool/EngineVisualization` do, and it costs them 44% of the edges on a Loop engine.
     reg_myelin_tensor = r"(__my.+)|(__tran)(\d+)"  # for example: "__myln_k_arg__bb1_24", "__tran7010"
     n_producer = {}
     for layer in layer_list:

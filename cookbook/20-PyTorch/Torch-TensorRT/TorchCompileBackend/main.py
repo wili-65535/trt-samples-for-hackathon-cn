@@ -43,7 +43,6 @@ import torch
 import torch_tensorrt
 from torch._dynamo.utils import counters
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -89,7 +88,6 @@ def compile_aot(model, **kwargs):
     exported = torch.export.export(model, (data, ))
     return torch_tensorrt.dynamo.compile(exported, (data, ), min_block_size=1, **kwargs)
 
-@case_mark
 def case_two_spellings() -> None:
     """`torch.compile(backend=...)` and `ir="torch_compile"` are the same path.
 
@@ -111,7 +109,6 @@ def case_two_spellings() -> None:
         print(f"    {tag}: max |eager - TensorRT| = {(expected - output).abs().max().item():.1e}")
     return
 
-@case_mark
 def case_when_is_the_engine_built() -> None:
     """The defining difference in one measurement: AOT pays up front, JIT pays late.
 
@@ -140,7 +137,6 @@ def case_when_is_the_engine_built() -> None:
     print("    `torch.compile` returns immediately -- it has not looked at the model yet")
     return
 
-@case_mark
 def case_data_dependent_control_flow() -> None:
     """The case where the choice is made for you.
 
@@ -171,7 +167,6 @@ def case_data_dependent_control_flow() -> None:
     print("    the branch stays in Python; each side is its own graph")
     return
 
-@case_mark
 def case_saveability() -> None:
     """Only the AOT result is a artifact you can ship.
 
@@ -197,7 +192,6 @@ def case_saveability() -> None:
     print("    to ship a JIT-compiled model, recompile AOT or use engine caching (see ../EngineCaching/)")
     return
 
-@case_mark
 def case_backend_options() -> None:
     """Backend options are the same dictionary in both front ends.
 

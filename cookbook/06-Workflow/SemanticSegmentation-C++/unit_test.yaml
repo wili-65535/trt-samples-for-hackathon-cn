@@ -1,0 +1,15 @@
+version: 1
+name: 06-Workflow/SemanticSegmentation-C++
+enabled: true
+tags:
+  - workflow
+  - cpp
+  - onnx
+pre:
+  - make build
+run:
+  - python3 export.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-export.py.log" 2>&1
+  - ./main.exe        > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
+  - python3 check.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-check.py.log" 2>&1
+clean:
+  - rm -rf *.d *.o *.exe *.log *.onnx *.ppm *.raw *.npy

@@ -37,7 +37,6 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -105,7 +104,6 @@ def compile_it(**kwargs):
     """Compile the shared model with the given options."""
     return torch_tensorrt.compile(exported.module(), arg_inputs=data, min_block_size=1, **kwargs)
 
-@case_mark
 def case_autocast() -> None:
     """The baseline and the two low-precision types, measured.
 
@@ -118,7 +116,6 @@ def case_autocast() -> None:
         report(f"autocast, low type = {str(low_type)[6:]}", compile_it(enable_autocast=True, autocast_low_precision_type=low_type))
     return
 
-@case_mark
 def case_exclusions() -> None:
     """Keeping part of the graph in FP32.
 
@@ -146,7 +143,6 @@ def case_exclusions() -> None:
     print("             Prefer `autocast_excluded_ops` unless the exact lowered names are known.")
     return
 
-@case_mark
 def case_enabled_precisions_is_ignored() -> None:
     """The trap: the old way of asking for FP16 is silently a no-op.
 
@@ -163,7 +159,6 @@ def case_enabled_precisions_is_ignored() -> None:
     print("      identical latency and zero error on the first row -- nothing happened, and nothing warned")
     return
 
-@case_mark
 def case_with_pytorch_autocast() -> None:
     """Torch-TensorRT Autocast composes with PyTorch's own `torch.autocast`.
 

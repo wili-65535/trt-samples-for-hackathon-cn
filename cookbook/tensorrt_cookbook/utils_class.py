@@ -1132,7 +1132,7 @@ class FP16Tuning:
     produces a table that answers "which layer is responsible for the FP16 error" directly, instead
     of by bisection.
 
-    Driven by `07-Tool/FP16Tuning/`, which shows the two ways of feeding it input data.
+    Driven by `05-Tool/FP16Tuning/`, which shows the two ways of feeding it input data.
 
     Why the tuning happens on the ONNX graph
     ----------------------------------------

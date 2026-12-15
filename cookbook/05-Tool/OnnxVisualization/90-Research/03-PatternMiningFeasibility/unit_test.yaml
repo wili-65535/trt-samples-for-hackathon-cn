@@ -1,0 +1,12 @@
+version: 1
+name: 05-Tool/OnnxVisualization/90-Research/03-PatternMiningFeasibility
+enabled: true
+tags:
+  - tool
+  - onnxvisualization
+timeout: 1800
+run:
+  - python3 graph_statistics.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-graph_statistics.py.log" 2>&1
+  - python3 topological_order_experiment.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-topological_order_experiment.py.log" 2>&1
+clean:
+  - rm -rf *.log

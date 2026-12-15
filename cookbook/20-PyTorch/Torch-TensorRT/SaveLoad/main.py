@@ -36,7 +36,6 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -92,7 +91,6 @@ def usable_batch(module, batch_list: list) -> list:
             result.append(f"{batch}(x)")
     return result
 
-@case_mark
 def case_roundtrip() -> None:
     """Save, load, and check that the loaded module is the same engine.
 
@@ -121,7 +119,6 @@ def case_roundtrip() -> None:
     print("    bit-identical and loaded in milliseconds, so the engine was deserialized, not rebuilt")
     return
 
-@case_mark
 def case_what_preserves_dynamism() -> None:
     """The trap: `save` re-exports by default, and a re-export can specialize.
 
@@ -157,7 +154,6 @@ def case_what_preserves_dynamism() -> None:
     print(f"    `(x)` means the guard rejected it, e.g. `Guard failed: x.size()[0] == {BATCH_EXAMPLE}`")
     return
 
-@case_mark
 def case_multiple_dynamic_dimension() -> None:
     """Batch, height and width all dynamic, through one `Input` spec.
 

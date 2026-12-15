@@ -37,7 +37,6 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -103,7 +102,6 @@ def benchmark(module, data) -> float:
         torch.cuda.synchronize()
     return (time.perf_counter() - t0) * 1000 / N_TEST
 
-@case_mark
 def case_static_baseline() -> None:
     """Why bother: a statically compiled engine only accepts the traced shape.
 
@@ -126,7 +124,6 @@ def case_static_baseline() -> None:
         print(f"      batch={BATCH_OPT * 2}  : rejected, {type(e).__name__}: {str(e).splitlines()[0][:88]}")
     return
 
-@case_mark
 def case_aot_input_range() -> None:
     """AOT declaration 1: `torch_tensorrt.Input(min_shape / opt_shape / max_shape)`.
 
@@ -150,7 +147,6 @@ def case_aot_input_range() -> None:
     print("      one engine covers the whole range, no recompilation in between")
     return
 
-@case_mark
 def case_aot_export_dim() -> None:
     """AOT declaration 2: `torch.export.Dim` on an `ExportedProgram`.
 
@@ -166,7 +162,6 @@ def case_aot_export_dim() -> None:
     check_range(compiled, [BATCH_MIN, BATCH_OPT, 17, BATCH_MAX])
     return
 
-@case_mark
 def case_jit_mark_dynamic() -> None:
     """JIT declaration: `torch._dynamo.mark_dynamic` + `torch.compile`.
 
@@ -186,7 +181,6 @@ def case_jit_mark_dynamic() -> None:
     check_range(compiled, [BATCH_OPT, 17, BATCH_MAX])
     return
 
-@case_mark
 def case_out_of_range() -> None:
     """The one place the three declarations really differ.
 
@@ -229,7 +223,6 @@ def case_out_of_range() -> None:
     print(f"      (numerics stay correct throughout: max diff {(output - model(over)).abs().max().item():.1e})")
     return
 
-@case_mark
 def case_min_block_size() -> None:
     """A trap found while writing `case_cost_of_being_dynamic`: silent fallback.
 
@@ -258,7 +251,6 @@ def case_min_block_size() -> None:
               f"dynamic engines={n_trt_submodule(dynamic)} {benchmark(dynamic, data):.3f} ms{note}")
     return
 
-@case_mark
 def case_cost_of_being_dynamic() -> None:
     """What the shape range costs at the shape a static engine would have used.
 

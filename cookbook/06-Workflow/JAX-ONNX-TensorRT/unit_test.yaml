@@ -1,0 +1,11 @@
+version: 1
+name: 06-Workflow/JAX-ONNX-TensorRT
+# Selected for full-framework runs and explicit --framework runs.
+enabled: true
+tags:
+  - workflow
+  - jax
+run:
+  - python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.log *.trt*

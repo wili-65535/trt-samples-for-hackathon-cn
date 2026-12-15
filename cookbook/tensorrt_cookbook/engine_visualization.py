@@ -19,7 +19,7 @@
 `trtexec --exportLayerInfo` (or `IEngineInspector`) writes a JSON description of the *final* engine
 - after fusion, after Myelin, with the layer names the profiler will use. Past about thirty layers
 it stops being readable as text. This module turns that JSON into a node/edge list and formats it;
-`07-Tool/EngineVisualization/` is the example that drives it.
+`05-Tool/EngineVisualization/` is the example that drives it.
 
 Three writers, one graph
 ------------------------
@@ -605,7 +605,7 @@ def draw_engine_graph(
     an extra output: call twice with different paths to get both.
 
     `b_validate` parses the structured formats back and checks them, because string-building XML and
-    HTML is easy to get subtly wrong in ways that still render. See `07-Tool/EngineVisualization/`
+    HTML is easy to get subtly wrong in ways that still render. See `05-Tool/EngineVisualization/`
     for the two faults this has actually caught.
 
     Returns the `EngineGraph` that was drawn, so the caller can go on inspecting it.

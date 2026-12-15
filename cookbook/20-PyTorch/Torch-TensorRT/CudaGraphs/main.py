@@ -35,7 +35,6 @@ import torch
 import torch_tensorrt
 import torchvision.models as models
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -79,7 +78,6 @@ def compile_static(model, data, **kwargs):
     """Compile for one fixed shape."""
     return torch_tensorrt.compile(model, ir="dynamo", inputs=[data], min_block_size=1, **kwargs)
 
-@case_mark
 def case_three_ways_to_enable() -> None:
     """The context manager, the session switch, and off -- all give the same numbers.
 
@@ -106,7 +104,6 @@ def case_three_ways_to_enable() -> None:
         print(f"    {tag}: max |eager - TensorRT| = {(output - reference).abs().max().item():.1e}")
     return
 
-@case_mark
 def case_when_it_helps() -> None:
     """Whether CUDA graphs pay off is a property of the model, not a setting.
 
@@ -131,7 +128,6 @@ def case_when_it_helps() -> None:
     print("    long kernels leave no launch overhead to remove; short ones are almost all overhead")
     return
 
-@case_mark
 def case_shape_change() -> None:
     """A recording belongs to one input shape, and only one is kept.
 
@@ -157,7 +153,6 @@ def case_shape_change() -> None:
             print(f"      batch={batch:<4}: {(time.perf_counter() - t0) * 1000:7.3f} ms   {note}")
     return
 
-@case_mark
 def case_graph_break() -> None:
     """With graph breaks the context returns a wrapper that records everything.
 

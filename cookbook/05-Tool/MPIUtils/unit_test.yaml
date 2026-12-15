@@ -1,0 +1,12 @@
+version: 1
+name: 05-Tool/MPIUtils
+enabled: true
+tags:
+  - tool
+  - mpi
+run:
+  - python3 main.py               > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+  - python3 main_multi_node.py    > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main_multi_node.py.log" 2>&1
+  - python3 main_hierarchical.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main_hierarchical.py.log" 2>&1
+clean:
+  - rm -rf *.log

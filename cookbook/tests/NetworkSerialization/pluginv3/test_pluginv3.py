@@ -27,7 +27,7 @@ from tensorrt_cookbook import (TRTWrapperV2, datatype_cast, disable_plugin_hook,
 @pytest.fixture(scope="module", autouse=True)
 def prepare_plugin_so_for_test_pluginv3():
     cookbook_root = cookbook_path()
-    plugin_dir = cookbook_root / "05-Plugin" / "BasicExample"
+    plugin_dir = cookbook_root / "04-Plugin" / "BasicExample"
     source_so = plugin_dir / "AddScalarPlugin.so"
     target_so = Path(__file__).parent / "AddScalarPlugin.so"
 
@@ -44,7 +44,7 @@ def prepare_plugin_so_for_test_pluginv3():
         check=False,
     )
     if result.returncode != 0:
-        pytest.fail("Failed to build plugin in 05-Plugin/BasicExample with `make build`.\n"
+        pytest.fail("Failed to build plugin in 04-Plugin/BasicExample with `make build`.\n"
                     f"stdout:\n{result.stdout}\n"
                     f"stderr:\n{result.stderr}")
 

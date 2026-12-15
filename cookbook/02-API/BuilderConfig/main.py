@@ -27,7 +27,7 @@ print(f"\n{'=' * 64} Usage show")
 
 builder_config.reset()  # Reset BuilderConfig to default
 
-print(f"{builder_config.progress_monitor = }")  # Get/set progress_monitor, 04-Feature/ProgressMonitor
+print(f"{builder_config.progress_monitor = }")  # Get/set progress_monitor, 03-Feature/ProgressMonitor
 
 # Build a network to use other APIs
 input_tensor = tw.network.add_input("inputT0", trt.float32, [-1, -1, -1])
@@ -121,7 +121,7 @@ print(f"{builder_config.remote_auto_tuning_config = }")  # Get/set remote auto-t
 # `build_route` / `all_build_routes`: the internal tuner's knobs, added mid-TensorRT-11.1
 # (absent in 11.1.0.2, present in 11.1.0.106). `all_build_routes` is read-only and returns a JSON
 # database of every knob with its default and help text - the only API that reports TensorRT's
-# default build strategy. See 04-Feature/BuildRoute for what is in it and what setting one does.
+# default build strategy. See 03-Feature/BuildRoute for what is in it and what setting one does.
 print(f"{builder_config.build_route = }")  # Get/set the build route handed to the tuner, default: ""
 builder_config.build_route = "-conv_use_long_w=off"
 print(f"{builder_config.build_route = }")
@@ -129,7 +129,7 @@ builder_config.build_route = ""  # Reset, so the rest of this script builds norm
 print(f"all_build_routes: {len(builder_config.all_build_routes)} characters of JSON")
 
 timing_cache = tw.builder_config.create_timing_cache(b"")
-tw.builder_config.set_timing_cache(timing_cache, False)  # Set timing cache, 04-Feature/TimingCache
-tw.builder_config.get_timing_cache()  # Get timing cache, 04-Feature/TimingCache
+tw.builder_config.set_timing_cache(timing_cache, False)  # Set timing cache, 03-Feature/TimingCache
+tw.builder_config.get_timing_cache()  # Get timing cache, 03-Feature/TimingCache
 
 print("Finish")

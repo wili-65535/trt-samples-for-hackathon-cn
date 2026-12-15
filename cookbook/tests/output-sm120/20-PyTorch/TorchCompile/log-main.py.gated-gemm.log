@@ -1,0 +1,48 @@
+torch.compile modes
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+batch=1, mode=eager, first=0.797 ms, steady_p50=0.527 ms, new_graphs=0, peak_allocated=50.77 MiB, CUDA kernels=100, parity=PASS
+batch=2, mode=eager, first=0.837 ms, steady_p50=0.747 ms, new_graphs=0, peak_allocated=50.86 MiB, CUDA kernels=103, parity=PASS
+batch=4, mode=eager, first=0.753 ms, steady_p50=0.718 ms, new_graphs=0, peak_allocated=51.06 MiB, CUDA kernels=98, parity=PASS
+batch=8, mode=eager, first=0.785 ms, steady_p50=0.722 ms, new_graphs=0, peak_allocated=51.45 MiB, CUDA kernels=98, parity=PASS
+batch=16, mode=eager, first=0.750 ms, steady_p50=0.713 ms, new_graphs=0, peak_allocated=56.22 MiB, CUDA kernels=98, parity=PASS
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+batch=1, mode=default, first=4014.895 ms, steady_p50=0.226 ms, new_graphs=1, peak_allocated=143.19 MiB, CUDA kernels=23, parity=PASS
+batch=2, mode=default, first=1547.990 ms, steady_p50=0.287 ms, new_graphs=1, peak_allocated=143.67 MiB, CUDA kernels=26, parity=PASS
+batch=4, mode=default, first=1435.479 ms, steady_p50=0.261 ms, new_graphs=1, peak_allocated=144.62 MiB, CUDA kernels=21, parity=PASS
+batch=8, mode=default, first=1491.872 ms, steady_p50=0.266 ms, new_graphs=1, peak_allocated=142.51 MiB, CUDA kernels=21, parity=PASS
+batch=16, mode=default, first=1326.708 ms, steady_p50=0.258 ms, new_graphs=1, peak_allocated=146.69 MiB, CUDA kernels=21, parity=PASS
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+batch=1, mode=reduce-overhead, first=3957.249 ms, steady_p50=0.116 ms, new_graphs=1, peak_allocated=143.19 MiB, CUDA kernels=25, parity=PASS
+batch=2, mode=reduce-overhead, first=1560.200 ms, steady_p50=0.142 ms, new_graphs=1, peak_allocated=143.67 MiB, CUDA kernels=27, parity=PASS
+batch=4, mode=reduce-overhead, first=1479.320 ms, steady_p50=0.135 ms, new_graphs=1, peak_allocated=144.62 MiB, CUDA kernels=22, parity=PASS
+batch=8, mode=reduce-overhead, first=1554.945 ms, steady_p50=0.152 ms, new_graphs=1, peak_allocated=142.51 MiB, CUDA kernels=22, parity=PASS
+batch=16, mode=reduce-overhead, first=1392.137 ms, steady_p50=0.172 ms, new_graphs=1, peak_allocated=147.29 MiB, CUDA kernels=22, parity=PASS
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+batch=1, mode=max-autotune, first=19942.617 ms, steady_p50=0.116 ms, new_graphs=1, peak_allocated=147.04 MiB, CUDA kernels=19, parity=PASS
+batch=2, mode=max-autotune, first=17995.598 ms, steady_p50=0.135 ms, new_graphs=1, peak_allocated=143.67 MiB, CUDA kernels=19, parity=PASS
+batch=4, mode=max-autotune, first=18275.635 ms, steady_p50=0.137 ms, new_graphs=1, peak_allocated=144.62 MiB, CUDA kernels=19, parity=PASS
+batch=8, mode=max-autotune, first=19011.639 ms, steady_p50=0.155 ms, new_graphs=1, peak_allocated=144.98 MiB, CUDA kernels=20, parity=PASS
+batch=16, mode=max-autotune, first=18195.848 ms, steady_p50=0.169 ms, new_graphs=1, peak_allocated=147.88 MiB, CUDA kernels=19, parity=PASS
+torch.compile dynamic shapes
+dynamic=False, batches=(4, 8, 4, 12, 8, 16), cumulative compiles=(1, 2, 2, 3, 3, 4), parity=PASS
+dynamic=None , batches=(4, 8, 4, 12, 8, 16), cumulative compiles=(1, 2, 2, 2, 2, 2), parity=PASS
+dynamic=True , batches=(4, 8, 4, 12, 8, 16), cumulative compiles=(1, 1, 1, 1, 1, 1), parity=PASS
+AOTInductor export and deployment
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+Export graph: 1133.125 ms
+Input constraints {s40: VR[1, 16]}
+Compile and package (freezing + max_autotune): 24925.305 ms
+AOTI package 13002.3 KiB
+Python package load: 2797.789 ms
+batch=1, mode=aoti-python, first=187.900 ms, steady_p50=0.120 ms, parity=PASS
+batch=2, mode=aoti-python, first=22.784 ms, steady_p50=0.140 ms, parity=PASS
+batch=4, mode=aoti-python, first=3.662 ms, steady_p50=0.119 ms, parity=PASS
+batch=8, mode=aoti-python, first=3.059 ms, steady_p50=0.130 ms, parity=PASS
+batch=16, mode=aoti-python, first=2.381 ms, steady_p50=0.155 ms, parity=PASS
+C++ package load 76.391 ms
+batch=1, mode=aoti-cpp, first=165.880 ms, steady_p50=0.082 ms, parity=PASS
+batch=2, mode=aoti-cpp, first=20.074 ms, steady_p50=0.095 ms, parity=PASS
+batch=4, mode=aoti-cpp, first=3.356 ms, steady_p50=0.086 ms, parity=PASS
+batch=8, mode=aoti-cpp, first=2.809 ms, steady_p50=0.098 ms, parity=PASS
+batch=16, mode=aoti-cpp, first=1.949 ms, steady_p50=0.124 ms, parity=PASS
+Finish

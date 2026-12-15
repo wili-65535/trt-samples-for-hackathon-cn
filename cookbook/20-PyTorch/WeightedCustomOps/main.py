@@ -118,8 +118,13 @@ def run_packages(directory, library_path):
 
 def main():
     from operators import build_cuda_operator
+    from triton_kernel import demonstrate_triton_kernel
 
     print_environment()
+    print("\nTriton kernel and Inductor fusion", flush=True)
+    demonstrate_triton_kernel()
+
+    print("\nWeighted Triton and CUDA operators", flush=True)
     torch.manual_seed(0)
     baseline = WeightedModel("aten").eval().cuda()
     inputs = [torch.randn(BATCH, INPUT_SIZE, device="cuda") for _ in range(2)]

@@ -381,7 +381,7 @@ def case_int8qat_modelopt():
 
         model = mtq.quantize(model, mtq.INT8_DEFAULT_CFG, forward_loop)
 
-    See `03-Workflow/pyTorch-ModelOptimizer-ONNX-TensorRT` for the wider workflow this comes from,
+    See `06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT` for the wider workflow this comes from,
     including FP8 and the ONNX-level (post-training) path.
     """
     import modelopt.torch.quantization as mtq

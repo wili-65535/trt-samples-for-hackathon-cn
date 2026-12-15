@@ -47,7 +47,7 @@ def case_normal():
 
     print(f"\n{'=' * 64} Usage show")
 
-    print(f"{engine.error_recorder = }")  # 04-Feature/ErrorRecorder
+    print(f"{engine.error_recorder = }")  # 03-Feature/ErrorRecorder
 
     print(f"\n{'-' * 64} Meta data related")
     n_io_tensor = engine.num_io_tensors
@@ -80,16 +80,16 @@ def case_normal():
     print(f"{[engine.get_tensor_dtype(i) for i in tnl] = }")
     print(f"{[engine.get_tensor_format(i) for i in tnl] = }")
     print(f"{[engine.get_tensor_format_desc(i) for i in tnl] = }")
-    print(f"{[engine.get_tensor_vectorized_dim(i) for i in tnl] = }")  # 08-Advance/DataFormat
-    print(f"{[engine.get_tensor_components_per_element(i) for i in tnl] = }")  # 08-Advance/DataFormat
-    print(f"{[engine.get_tensor_bytes_per_component(i) for i in tnl] = }")  # 08-Advance/DataFormat
+    print(f"{[engine.get_tensor_vectorized_dim(i) for i in tnl] = }")  # 07-Advance/DataFormat
+    print(f"{[engine.get_tensor_components_per_element(i) for i in tnl] = }")  # 07-Advance/DataFormat
+    print(f"{[engine.get_tensor_bytes_per_component(i) for i in tnl] = }")  # 07-Advance/DataFormat
     print(f"{[engine.is_shape_inference_io(i) for i in tnl] = }")
     print(f"{[engine.is_debug_tensor(i) for i in tnl] = }")
     print(f"{engine.get_tensor_profile_shape(tnl[0], 0)  = }, only for input execution tensor")
     print(f"{engine.get_tensor_profile_values(0, tnl[1])  = }, only for input shape tensor")
 
     print(f"\n{'-' * 64} Inspector related")
-    engine.create_engine_inspector()  # 04-Feature/EngineInspector
+    engine.create_engine_inspector()  # 03-Feature/EngineInspector
 
     print(f"\n{'-' * 64} Context related")
     print_enumerated_members(trt.ExecutionContextAllocationStrategy)

@@ -448,5 +448,5 @@ Concrete rules:
   output keeps the type the graph gives it.
 - Precision and quantization are separate request values. Change one at a time.
 
-Cookbook references: `02-API/Layer/Cast/`, `04-Feature/LowBitQuantization/`,
-`11-TensorRT-Model-Connect/GraphTransform/` (for the read-only dtype measurement).
+Cookbook references: `02-API/Layer/Cast/`, `03-Feature/LowBitQuantization/`,
+`12-TensorRT-Model-Connect/GraphTransform/` (for the read-only dtype measurement).

@@ -184,14 +184,25 @@ consistently since 2026-09-08:
    python3 tests/run_tests.py --tags optional-package
    ```
 
+### Full framework sweep
+
+Install the development environment, prepare the shared models and data, then run all enabled cases in one invocation.
+
+```bash
+python3 setup_environment.py --dev
+python3 tests/run_tests.py --all-frameworks
+```
+
+`--all-frameworks` includes the standard suite and enabled framework-gated cases. `--framework NAME` and `--framework all` keep their framework-only selection. OneFlow and the native integration cases with explicit skip markers remain available for separate compatible environments.
+
 ### Which packages, and why they are safe to add
 
 | Package | Needed by | Note |
 | ------- | --------- | ---- |
-| `tensorrt_rtx` | `10-TensorRT-RTX/**`, `07-Tool/Polygraphy/TensorRTRTX` | separate Python module, does **not** shadow `tensorrt` |
-| `tensorrt-lean`, `tensorrt-dispatch` | `04-Feature/LeanAndDispatchRuntime` | separate modules, same as above |
-| `cupy` | `05-Plugin/PythonPlugin`, `05-Plugin/CuteDSLPlugin` | **carries its own CUDA runtime**, see below |
-| Graphviz `dot` **binary** | `07-Tool/trex/11-ProcessEnginePipeline`, and `07-Tool/EngineVisualization` for the picture beside its `.gv` | `apt-get install graphviz`, **not** `pip` — the `graphviz` PyPI package only shells out to the binary. Installed here 2026-09-08 (2.43.0) |
+| `tensorrt_rtx` | `11-TensorRT-RTX/**`, `05-Tool/Polygraphy/TensorRTRTX` | separate Python module, does **not** shadow `tensorrt` |
+| `tensorrt-lean`, `tensorrt-dispatch` | `03-Feature/LeanAndDispatchRuntime` | separate modules, same as above |
+| `cupy` | `04-Plugin/PythonPlugin`, `04-Plugin/CuteDSLPlugin` | **carries its own CUDA runtime**, see below |
+| Graphviz `dot` **binary** | `05-Tool/trex/11-ProcessEnginePipeline`, and `05-Tool/EngineVisualization` for the picture beside its `.gv` | `apt-get install graphviz`, **not** `pip` — the `graphviz` PyPI package only shells out to the binary. Installed here 2026-09-08 (2.43.0) |
 
 ### Why CuPy does not need a virtualenv
 

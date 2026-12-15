@@ -58,9 +58,9 @@ refitting is enough, and is the check this API does not do for you.
 
 ## Related
 
-+ [`../../../04-Feature/Refit/`](../../../04-Feature/Refit/README.md) — the same feature at the
++ [`../../../03-Feature/Refit/`](../../../03-Feature/Refit/README.md) — the same feature at the
   TensorRT API level, where weights are named and set individually.
-+ [`../../../04-Feature/WeightStripping/`](../../../04-Feature/WeightStripping/README.md) — shipping
++ [`../../../03-Feature/WeightStripping/`](../../../03-Feature/WeightStripping/README.md) — shipping
   an engine without weights and supplying them at load time.
 + [`../WeightStreaming/`](../WeightStreaming/README.md) — the other way to decouple weights from the
   engine, by keeping them in host memory.

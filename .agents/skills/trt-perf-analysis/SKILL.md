@@ -129,7 +129,7 @@ changing anything else.
 **Do not compare instrumented with uninstrumented.** A profiler-attached run, a CUDA-graph run and
 a plain enqueue run are three different measurements. Note that `--dumpProfile` makes trtexec run
 inference a *second* time, so its per-layer times and its latency report come from different runs
-(see `07-Tool/trtexec/README.md`).
+(see `05-Tool/trtexec/README.md`).
 
 **Separate first-request setup from warm steady state.** Engine load, allocation and the first
 enqueue are not the steady-state number, and are often the number that actually matters to a user.

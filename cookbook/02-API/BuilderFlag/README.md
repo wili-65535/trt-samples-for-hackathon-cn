@@ -33,7 +33,7 @@ one line silently drops TF32, which is a precision change nobody asked for, and 
 that your engine gets slower. Prefer `set_flag` / `clear_flag`.
 
 (What TF32 being on actually costs you numerically is measured in
-[`../../07-Tool/Onnxruntime/`](../../07-Tool/Onnxruntime/README.md): clearing it moves the
+[`../../05-Tool/Onnxruntime/`](../../05-Tool/Onnxruntime/README.md): clearing it moves the
 TensorRT-vs-ONNX-Runtime disagreement by **644x**.)
 
 ## 2. All twenty flags, one at a time
@@ -71,7 +71,7 @@ model the more absurd the ratio.
 
 In this B200 run, `EXCLUDE_LEAN_RUNTIME` returned the plan to the baseline size. You keep version
 compatibility and ship the runtime separately (see
-[`../../04-Feature/LeanAndDispatchRuntime/`](../../04-Feature/LeanAndDispatchRuntime/README.md)).
+[`../../03-Feature/LeanAndDispatchRuntime/`](../../03-Feature/LeanAndDispatchRuntime/README.md)).
 
 TensorRT 11.3 requires `VERSION_COMPATIBLE` when setting `EXCLUDE_LEAN_RUNTIME`. On the RTX PRO 5000
 Blackwell (SM120), the TensorRT 11.3.0.99 build produced a 56,100 B baseline, a 104,822,012 B plan with
@@ -96,7 +96,7 @@ weight-heavy network (+2.4 M matmul weights)      9,508,100 ->      109,532 B  (
 On a small network the refit metadata it **adds** outweighs the weights it **removes**. It is worth
 it exactly when weights dominate the plan — so check the ratio before adopting it, and remember the
 weights have to come back via a refit at load time
-([`../../04-Feature/WeightStripping/`](../../04-Feature/WeightStripping/README.md)).
+([`../../03-Feature/WeightStripping/`](../../03-Feature/WeightStripping/README.md)).
 
 ## 5. What a "timing cache" is actually full of
 
@@ -125,7 +125,7 @@ timings it is named after are a rounding error. That is also why `DISABLE_COMPIL
 a file with `timing` in its name — which looks like a bug report until you know the layout.
 
 Turn either off to make a build reproducible
-([`../../07-Tool/Polygraphy/More/12-TacticsAndReproducibility/`](../../07-Tool/Polygraphy/More/12-TacticsAndReproducibility/README.md))
+([`../../05-Tool/Polygraphy/More/12-TacticsAndReproducibility/`](../../05-Tool/Polygraphy/More/12-TacticsAndReproducibility/README.md))
 or to prove a stale cache is the culprit. Build time is the cost, and on a real model it is minutes.
 
 ## 6. `MONITOR_MEMORY` writes to the log, not the plan
@@ -141,23 +141,23 @@ demonstrated anywhere, and say so:
 
 | flag | demonstrated in |
 | --- | --- |
-| `DEBUG` | listed only — build-time debug sync, no artifact to show; debug *tensors* are `04-Feature/DebugTensor` |
-| `GPU_FALLBACK` | `04-Feature/DLAStandalone` — needs a DLA core, absent on this GPU |
-| `REFIT` | `04-Feature/Refit` |
-| `DISABLE_TIMING_CACHE` | here (`case_cache_flags`) + `04-Feature/TimingCache` |
-| `EDITABLE_TIMING_CACHE` | `04-Feature/TimingCache` |
-| `TF32` | `07-Tool/Onnxruntime` |
-| `SPARSE_WEIGHTS` | `04-Feature/Sparsity` |
-| `SAFETY_SCOPE` | `04-Feature/Safety`, `08-Advance/Safety` — QNX / DRIVE only |
-| `DIRECT_IO` | `04-Feature/DataFormat` |
-| `VERSION_COMPATIBLE` | here + `04-Feature/VersionCompatibility` |
-| `EXCLUDE_LEAN_RUNTIME` | here + `04-Feature/LeanAndDispatchRuntime` |
-| `ERROR_ON_TIMING_CACHE_MISS` | `07-Tool/Polygraphy/More/12-TacticsAndReproducibility` |
+| `DEBUG` | listed only — build-time debug sync, no artifact to show; debug *tensors* are `03-Feature/DebugTensor` |
+| `GPU_FALLBACK` | `03-Feature/DLAStandalone` — needs a DLA core, absent on this GPU |
+| `REFIT` | `03-Feature/Refit` |
+| `DISABLE_TIMING_CACHE` | here (`case_cache_flags`) + `03-Feature/TimingCache` |
+| `EDITABLE_TIMING_CACHE` | `03-Feature/TimingCache` |
+| `TF32` | `05-Tool/Onnxruntime` |
+| `SPARSE_WEIGHTS` | `03-Feature/Sparsity` |
+| `SAFETY_SCOPE` | `03-Feature/Safety`, `07-Advance/Safety` — QNX / DRIVE only |
+| `DIRECT_IO` | `03-Feature/DataFormat` |
+| `VERSION_COMPATIBLE` | here + `03-Feature/VersionCompatibility` |
+| `EXCLUDE_LEAN_RUNTIME` | here + `03-Feature/LeanAndDispatchRuntime` |
+| `ERROR_ON_TIMING_CACHE_MISS` | `05-Tool/Polygraphy/More/12-TacticsAndReproducibility` |
 | `DISABLE_COMPILATION_CACHE` | here (`case_cache_flags`) |
-| `STRIP_PLAN` | here + `04-Feature/WeightStripping` |
-| `REFIT_IDENTICAL` | `04-Feature/WeightStripping` |
-| `WEIGHT_STREAMING` | `04-Feature/WeightStreaming` |
-| `REFIT_INDIVIDUAL` | `04-Feature/Refit` |
+| `STRIP_PLAN` | here + `03-Feature/WeightStripping` |
+| `REFIT_IDENTICAL` | `03-Feature/WeightStripping` |
+| `WEIGHT_STREAMING` | `03-Feature/WeightStreaming` |
+| `REFIT_INDIVIDUAL` | `03-Feature/Refit` |
 | `STRICT_NANS` | listed only — needs a NaN-producing graph; no dedicated example yet |
 | `MONITOR_MEMORY` | here (`case_monitor_memory`) |
 | `DISTRIBUTIVE_INDEPENDENCE` | listed only — needs a tensor-parallel group to mean anything |
@@ -172,5 +172,5 @@ of being true only on the day it was written.
 + [`../BuilderConfig/`](../BuilderConfig/README.md) — the rest of `IBuilderConfig`: memory pools,
   optimization level, tactic sources, profiling verbosity.
 + [`../Builder/`](../Builder/README.md) — `IBuilder` itself.
-+ [`../../04-Feature/`](../../04-Feature/README.md) — the dedicated example for most of the flags
++ [`../../03-Feature/`](../../03-Feature/README.md) — the dedicated example for most of the flags
   above.

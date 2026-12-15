@@ -18,7 +18,7 @@
 
 This is the **only** script in the cookbook that downloads a model, and it is deliberately here in
 `00-Data` rather than inside the example that needs it
-(`03-Workflow/pyTorch-KVCache-ONNX-TensorRT`). An example that pulls half a gigabyte the first time
+(`06-Workflow/PyTorch-KVCache-ONNX-TensorRT`). An example that pulls half a gigabyte the first time
 it runs cannot be run offline, cannot be run reproducibly, and turns a network outage into a
 confusing mid-case failure. Downloads are a separate, explicit, one-off step - the same convention
 the MNIST dataset and `model-large.onnx` already follow in this directory.

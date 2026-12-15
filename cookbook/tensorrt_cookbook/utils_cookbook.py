@@ -571,6 +571,16 @@ def build_readme(path: Path, outline: str | None = None):
     with open(path / "README.md", "w") as f:
         f.write(output)
 
+
+def use_framework_environment(framework: str):
+    """Run the current example with its development exporter when installed."""
+    python_version = f"python-{sys.version_info.major}.{sys.version_info.minor}"
+    directory = cookbook_path() / "dependence_packages" / "venvs" / python_version / framework
+    python = directory / "bin" / "python"
+    if python.is_file() and Path(sys.prefix).resolve() != directory.resolve():
+        os.execv(str(python), [str(python), *sys.orig_argv[1:]])
+
+
 def case_mark(f):
     """
     Wrapper of cookbook example case

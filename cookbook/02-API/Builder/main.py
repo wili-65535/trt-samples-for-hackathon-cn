@@ -27,9 +27,9 @@ print(f"\n{'=' * 64} Usage show")
 
 builder.reset()  # Reset Builder to default
 
-print(f"{builder.error_recorder = }")  # Get/set error recorder, 04-Feature/ErrorRecorder
-# print(f"{builder.gpu_allocator = }")  # Set gpu allocator, 04-Feature/GPUAllocator
-print(f"{builder.logger = }")  # Get/set logger, 04-Feature/Logger
+print(f"{builder.error_recorder = }")  # Get/set error recorder, 03-Feature/ErrorRecorder
+# print(f"{builder.gpu_allocator = }")  # Set gpu allocator, 03-Feature/GPUAllocator
+print(f"{builder.logger = }")  # Get/set logger, 03-Feature/Logger
 
 network = builder.create_network()
 # Alternative argument:

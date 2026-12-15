@@ -1,0 +1,12 @@
+version: 1
+name: 05-Tool/trex/14-EngineArchive
+enabled: true
+tags:
+  - tool
+  - trex
+pre:
+  - python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.log *.tea

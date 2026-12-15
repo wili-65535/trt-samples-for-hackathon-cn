@@ -29,11 +29,11 @@ only one of them runs here:
       Please install pytorch with CUDA 12.x support
 
   The TensorRT-level equivalent is not blocked and is covered by
-  `08-Advance/ContextParallelism`, which does the same collectives through `IDistCollective`
+  `07-Advance/ContextParallelism`, which does the same collectives through `IDistCollective`
   without going near TRT-LLM.
 
 The thing to get right in data parallel is that **each GPU needs its own compilation**. An
-engine is device-specific (see `08-Advance/MultiDevice`), so a module compiled on device 0
+engine is device-specific (see `07-Advance/MultiDevice`), so a module compiled on device 0
 cannot simply be moved; each rank compiles its own, and the batch is sharded across them.
 """
 
@@ -46,14 +46,13 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-from tensorrt_cookbook import case_mark
 
 np.random.seed(31193)
 torch.manual_seed(31193)
 
 # Sized so one GPU's share takes milliseconds. At microsecond scale the Python barrier
 # that releases the workers costs more than the inference, and the measurement becomes
-# one of threading rather than of TensorRT -- see 08-Advance/MultiTask for that effect
+# one of threading rather than of TensorRT -- see 07-Advance/MultiTask for that effect
 # measured directly.
 N_BATCH_PER_GPU = 256
 N_FEATURE = 4096
@@ -100,7 +99,6 @@ def measure(module, input_tensor, device: int) -> float:
 
 # ================================================================ Cases
 
-@case_mark
 def case_compile_per_device() -> None:
     """Compile one engine per visible GPU, from identical weights."""
     device_count = torch.cuda.device_count()
@@ -127,7 +125,6 @@ def case_compile_per_device() -> None:
     result["skip"] = False
     return
 
-@case_mark
 def case_same_answer_everywhere() -> None:
     """All replicas must agree, or the throughput number is meaningless."""
     if result.get("skip"):
@@ -150,7 +147,6 @@ def case_same_answer_everywhere() -> None:
         assert difference < 1e-2, f"Replica {device} disagrees with replica 0"
     return
 
-@case_mark
 def case_throughput_scaling() -> None:
     """One GPU against all of them, each holding its own shard of the batch."""
     if result.get("skip"):
@@ -179,7 +175,7 @@ def case_throughput_scaling() -> None:
     # Throughput, not per-round latency: each worker runs all its iterations back to back and
     # the wall time covers the whole run. Synchronising the workers every iteration would put
     # two Python barriers on the critical path per round, which at these speeds costs more
-    # than the inference does -- that mistake is measured directly in 08-Advance/MultiTask.
+    # than the inference does -- that mistake is measured directly in 07-Advance/MultiTask.
     start_barrier = threading.Barrier(device_count + 1)
     done_barrier = threading.Barrier(device_count + 1)
 
@@ -210,7 +206,6 @@ def case_throughput_scaling() -> None:
     result["parallel"] = parallel
     return
 
-@case_mark
 def case_summary() -> None:
     if result.get("skip"):
         print("    Skipped: fewer than 2 GPUs")
@@ -225,7 +220,7 @@ def case_summary() -> None:
     print(f"    {f'{device_count} GPUs, data parallel':<22}{N_BATCH_PER_GPU * device_count:>8}{result['parallel']:>10.3f}{parallel_throughput:>14.0f}{parallel_throughput / single_throughput:>11.2f}x")
     print("    " + "=" * 66)
     print("    Data parallel needs no communication during inference, so the ceiling is the number")
-    print("    of GPUs; what eats into it is the host-side cost of driving them (see 08-Advance/MultiTask).")
+    print("    of GPUs; what eats into it is the host-side cost of driving them (see 07-Advance/MultiTask).")
     return
 
 def main() -> None:

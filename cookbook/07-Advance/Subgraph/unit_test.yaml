@@ -1,0 +1,10 @@
+version: 1
+name: 07-Advance/Subgraph
+enabled: true
+tags:
+  - advance
+  - subgraph
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.onnx *.log

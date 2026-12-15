@@ -67,4 +67,4 @@ Measure before adopting. A JIT plugin buys structure, not speed.
 
 + [`../ConverterOverloading/`](../ConverterOverloading/README.md) — writing a converter by hand, when the op maps onto existing TensorRT layers.
 + [`../TorchCompileBackend/`](../TorchCompileBackend/README.md) — where `_run_on_acc_*` / `_run_on_gpu_*` come from.
-+ `05-Plugin/` — the lower-level `IPluginV3` route, independent of PyTorch.
++ `04-Plugin/` — the lower-level `IPluginV3` route, independent of PyTorch.

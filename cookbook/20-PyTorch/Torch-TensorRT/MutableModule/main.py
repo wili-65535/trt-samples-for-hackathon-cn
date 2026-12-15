@@ -37,7 +37,6 @@ import torch
 import torch_tensorrt as torch_trt
 import torchvision.models as models
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -54,7 +53,6 @@ def build_model(b_randomize: bool = False):
                 parameter.copy_(torch.randn_like(parameter) * 0.02)
     return model
 
-@case_mark
 def case_plain_module_goes_stale() -> None:
     """The problem: a compiled module does not follow its source model.
 
@@ -79,7 +77,6 @@ def case_plain_module_goes_stale() -> None:
     print("    the engine kept the weights it was built with, silently")
     return
 
-@case_mark
 def case_mutable_refits() -> None:
     """`MutableTorchTensorRTModule` refits on `load_state_dict`.
 
@@ -108,7 +105,6 @@ def case_mutable_refits() -> None:
     assert difference < 1e-5, "the refit did not take effect"
     return
 
-@case_mark
 def case_save_and_load() -> None:
     """The whole thing pickles, engine included.
 

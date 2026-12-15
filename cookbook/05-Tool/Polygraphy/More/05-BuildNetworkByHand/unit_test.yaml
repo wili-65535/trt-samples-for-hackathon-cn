@@ -1,0 +1,12 @@
+version: 1
+name: 05-Tool/Polygraphy/More/05-BuildNetworkByHand
+enabled: true
+tags:
+  - tool
+  - polygraphy
+# Four tiny hand-built networks; each builds in about a second.
+timeout: 1800
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.log

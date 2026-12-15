@@ -47,7 +47,6 @@ import torchvision.models as models
 from torch_tensorrt.dynamo._defaults import TIMING_CACHE_PATH
 from torch_tensorrt.dynamo._engine_cache import BaseEngineCache
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -122,7 +121,6 @@ def report(title: str, second_list: list) -> None:
     print(f"      -> reusing is {second_list[0] / second_list[2]:.0f}x faster than building")
     return
 
-@case_mark
 def case_aot_dynamo_compile() -> None:
     """AOT: `torch_tensorrt.dynamo.compile`, three compilations of the same model.
 
@@ -137,7 +135,6 @@ def case_aot_dynamo_compile() -> None:
     print(f"      engines in {cache_path.name}/: {n_cached_engine()}")
     return
 
-@case_mark
 def case_jit_torch_compile() -> None:
     """JIT: the same three steps through `torch.compile(backend="tensorrt")`.
 
@@ -152,7 +149,6 @@ def case_jit_torch_compile() -> None:
     print(f"      engines in {cache_path.name}/: {n_cached_engine()}")
     return
 
-@case_mark
 def case_weight_agnostic() -> None:
     """The cache key covers the graph, not the weights.
 
@@ -213,7 +209,6 @@ class RAMEngineCache(BaseEngineCache):
         self.n_miss += 1
         return None
 
-@case_mark
 def case_custom_cache() -> None:
     """Swap the on-disk cache for a `BaseEngineCache` subclass."""
     reset_cache()

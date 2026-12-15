@@ -17,6 +17,7 @@
 
 from contextlib import contextmanager
 from time import perf_counter
+from types import SimpleNamespace
 
 import torch
 from torch import nn
@@ -58,14 +59,47 @@ class GatedResidualClassifier(nn.Module):
         self.up = nn.Linear(bottleneck_width, width)
         self.head = nn.Linear(width, NUM_CLASSES)
 
-    def forward(self, x):
+    def forward_features(self, x):
         for index in range(self.gain.shape[0]):
             if index == self.gain.shape[0] // 2:
                 x = x + 0.1 * self.up(self.down(x).relu())
             update = (x * self.gain[index] + self.bias[index]).tanh()
             gate = (x * self.gate[index]).sigmoid()
             x = x + 0.2 * (update * gate + 0.125 * x.square())
-        return self.head(x).argmax(dim=1)
+        return x
+
+    def forward(self, x):
+        return self.head(self.forward_features(x)).argmax(dim=1)
+
+
+class MnistGatedGemm(nn.Module):
+    """Combine the MNIST convolution stem with gated residual blocks and a dense FFN."""
+
+    def __init__(self):
+        super().__init__()
+        width = 1024
+        stem = MnistModel()
+        self.conv1 = stem.conv1
+        self.conv2 = stem.conv2
+        self.project = nn.Linear(64, width)
+        self.gated = GatedResidualClassifier(width=width, depth=6, bottleneck_width=512)
+        self.expand = nn.Linear(width, 2 * width)
+        self.contract = nn.Linear(2 * width, width)
+        self.adapter_down = nn.Parameter(torch.randn(64, width) * 0.015)
+        self.adapter_up = nn.Parameter(torch.randn(2 * width, 64) * 0.015)
+
+    def forward(self, image):
+        x = F.max_pool2d(F.relu(self.conv1(image)), 2)
+        x = F.max_pool2d(F.relu(self.conv2(x)), 2)
+        x = self.project(x.flatten(2).transpose(1, 2)).flatten(0, 1)
+        x = self.gated.forward_features(x)
+        # Freezing can fold the fixed low-rank adapter into the expansion weight.
+        weight = self.expand.weight + self.adapter_up @ self.adapter_down
+        x = x + 0.1 * self.contract(F.gelu(F.linear(x, weight, self.expand.bias)))
+        logits = self.gated.head(x.unflatten(0, (image.shape[0], 49)).mean(dim=1))
+        probabilities = logits.float().softmax(dim=1)
+        labels = probabilities.argmax(dim=1, keepdim=True).to(torch.int32)
+        return probabilities, labels
 
 
 def set_fp32_precision():
@@ -74,14 +108,16 @@ def set_fp32_precision():
 
 
 @contextmanager
-def time_block(description: str):
-    """Print the elapsed wall-clock time on exit."""
+def time_block(description: str | None = None):
+    """Measure wall-clock time and print it on exit when a description is supplied."""
+    timing = SimpleNamespace(elapsed_ms=None)
     start = perf_counter()
     try:
-        yield
+        yield timing
     finally:
-        elapsed_ms = (perf_counter() - start) * 1000
-        print(f"{description}: {elapsed_ms:.3f} ms")
+        timing.elapsed_ms = (perf_counter() - start) * 1000
+        if description is not None:
+            print(f"{description}: {timing.elapsed_ms:.3f} ms")
 
 
 def make_model():
@@ -89,9 +125,9 @@ def make_model():
     return MnistModel().eval().cuda()
 
 
-def make_input(batch):
+def make_input(batch, *, device="cuda"):
     generator = torch.Generator().manual_seed(batch)
-    return torch.randn(batch, *INPUT_SHAPE, generator=generator).cuda()
+    return torch.randn(batch, *INPUT_SHAPE, generator=generator).to(device)
 
 
 def print_environment():

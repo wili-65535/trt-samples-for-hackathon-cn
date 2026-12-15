@@ -96,10 +96,10 @@ Call it before `execute_async_v3` and the two silent mistakes above become a pri
 ## Related
 
 + [`../ISymExprs/`](../ISymExprs/README.md) — the symbolic-expression machinery behind shape inference.
-+ [`../../05-Plugin/ShapeInputTensor/`](../../05-Plugin/ShapeInputTensor/README.md) — consuming a shape
++ [`../../04-Plugin/ShapeInputTensor/`](../../04-Plugin/ShapeInputTensor/README.md) — consuming a shape
   input inside a plugin.
-+ [`../../05-Plugin/DataDependentShape/`](../../05-Plugin/DataDependentShape/README.md) and
-  [`../../04-Feature/OutputAllocator/`](../../04-Feature/OutputAllocator/README.md) — the other
++ [`../../04-Plugin/DataDependentShape/`](../../04-Plugin/DataDependentShape/README.md) and
+  [`../../03-Feature/OutputAllocator/`](../../03-Feature/OutputAllocator/README.md) — the other
   direction, where the *output* shape is not known until the data is seen.
 + [`../Layer/Fill/`](../Layer/Fill/README.md), [`../Layer/Slice/`](../Layer/Slice/README.md),
   [`../Layer/Resize/`](../Layer/Resize/README.md) — layers that take shape inputs.

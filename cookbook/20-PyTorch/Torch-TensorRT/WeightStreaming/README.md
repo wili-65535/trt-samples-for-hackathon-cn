@@ -57,8 +57,8 @@ which is where the weight mass of an LLM sits. A 384 MiB model is enough to show
 
 ## Related
 
-+ [`../../../04-Feature/WeightStreaming/`](../../../04-Feature/WeightStreaming/README.md) — the same
++ [`../../../03-Feature/WeightStreaming/`](../../../03-Feature/WeightStreaming/README.md) — the same
   feature at the TensorRT API level, without the Torch frontend.
-+ [`../../../04-Feature/WeightStripping/`](../../../04-Feature/WeightStripping/README.md) — the other
++ [`../../../03-Feature/WeightStripping/`](../../../03-Feature/WeightStripping/README.md) — the other
   way to shrink an engine: ship it without weights and refit them at load.
 + [`../EngineCaching/`](../EngineCaching/README.md) — the compile-time cost this pairs with.

@@ -1,0 +1,10 @@
+version: 1
+name: 05-Tool/EngineVisualization
+enabled: true
+tags:
+  - tool
+  - engineinspector
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.log *.json *.gv *.svg *.html *.graphml *.onnx *.weight

@@ -1,0 +1,10 @@
+version: 1
+name: 05-Tool/Polygraphy
+enabled: true
+tags:
+  - tool
+  - polygraphy
+run:
+  - polygraphy --help > Help.txt 2>&1
+clean:
+  - rm -rf *.txt

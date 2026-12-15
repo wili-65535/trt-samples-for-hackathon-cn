@@ -28,18 +28,18 @@ main.py           ──> prefill 一步 + 自回归 decode 循环
 
 | # | 技术 | 为什么能推广 | cookbook 目标 | 优先级 |
 | - | ---- | ---- | ---- | ---- |
-| C1 | **把整个 KV cache 融成一个 I/O 张量** | 28 层 × (K,V) = **56 输入 + 56 输出 → 1 + 1** | 03-Workflow（新建一个 LLM 形状的叶子）/ 04-Feature | **高** |
-| C2 | **把 KV 输入和 KV 输出绑到同一个地址** | cache 原地增长；无拷贝、无乒乓 | 08-Advance 或 04-Feature | **高** |
-| C3 | **把后处理搬进 engine** —— 切出最后一个位置 → MatMul(lm_head) → Softmax → ArgMax，于是 engine 返回一个 **token id** | 省掉**每生成一个 token** 一次 130528 宽的 D2H 拷贝 | 03-Workflow | **高** |
-| C4 | **靠给模型自己的 `forward` 打补丁来导出**，而不是另写一个导出脚本 | 捕获的是你真正在跑的那张图，带着真实的 KV 输入 | 03-Workflow / 07-Tool | **高** |
-| C5 | **`markGraphOutput` —— 一个图手术的调试原语** | 在任意节点处截断 ONNX，用来二分一个精度 bug | 07-Tool/OnnxGraphSurgeon | **高** |
-| C6 | **在手术阶段把 rotary 的 cos/sin 预计算成常量表** | 普适教训：任何在整次运行中恒定的东西都不该留在图里 | 07-Tool/OnnxGraphSurgeon | 中高 |
-| C7 | **就地改 `Transpose.perm` 来重写 attention 的布局** | 怎么把融合 MHA kernel 想要的布局递给它 | 07-Tool/OnnxGraphSurgeon | 中 |
-| C8 | **把第二个 ONNX 文件作为 Constant 并入**（`lm_head` 的权重从它自己的 ONNX 里提出来） | 把两张导出的图合成一个 engine | 07-Tool/OnnxGraphSurgeon | 中 |
-| C9 | **每个 `gs.Constant` 都要 `np.ascontiguousarray`** | 不这么做 TensorRT 会把这个 Constant 的形状读成 `(0)` —— 静默，作者留了一条吼叫式的注释 | 07-Tool/OnnxGraphSurgeon（陷阱注记） | 中 |
-| C10 | **prefill 与 decode 是同一个 engine 上的两种形状状态** | 流水线先设 `[B,L]` 再设 `[B,1]`，`L_past` 从 0 到 N；这是多 optimization profile 的天然动机 | 关联 §1 的 P5 / `08-Advance/MultiOptimizationProfile` | 中 |
-| C11 | **「生成配置 + Makefile」的流水线结构** | cookbook 的每个例子都是一个文件；四阶段工作流需要分段和缓存 | 03-Workflow（新叶子的结构） | 中低 |
-| C12 | **在打过补丁的 PyTorch 模型里埋 NVTX range**（`TRAN` 绿色、`LM` 蓝色） | 在同一条 Nsight 时间线上把 torch 阶段和 TRT 阶段对齐 | 07-Tool/nvtx（交叉引用） | 低 |
+| C1 | **把整个 KV cache 融成一个 I/O 张量** | 28 层 × (K,V) = **56 输入 + 56 输出 → 1 + 1** | 06-Workflow（新建一个 LLM 形状的叶子）/ 03-Feature | **高** |
+| C2 | **把 KV 输入和 KV 输出绑到同一个地址** | cache 原地增长；无拷贝、无乒乓 | 07-Advance 或 03-Feature | **高** |
+| C3 | **把后处理搬进 engine** —— 切出最后一个位置 → MatMul(lm_head) → Softmax → ArgMax，于是 engine 返回一个 **token id** | 省掉**每生成一个 token** 一次 130528 宽的 D2H 拷贝 | 06-Workflow | **高** |
+| C4 | **靠给模型自己的 `forward` 打补丁来导出**，而不是另写一个导出脚本 | 捕获的是你真正在跑的那张图，带着真实的 KV 输入 | 06-Workflow / 05-Tool | **高** |
+| C5 | **`markGraphOutput` —— 一个图手术的调试原语** | 在任意节点处截断 ONNX，用来二分一个精度 bug | 05-Tool/OnnxGraphSurgeon | **高** |
+| C6 | **在手术阶段把 rotary 的 cos/sin 预计算成常量表** | 普适教训：任何在整次运行中恒定的东西都不该留在图里 | 05-Tool/OnnxGraphSurgeon | 中高 |
+| C7 | **就地改 `Transpose.perm` 来重写 attention 的布局** | 怎么把融合 MHA kernel 想要的布局递给它 | 05-Tool/OnnxGraphSurgeon | 中 |
+| C8 | **把第二个 ONNX 文件作为 Constant 并入**（`lm_head` 的权重从它自己的 ONNX 里提出来） | 把两张导出的图合成一个 engine | 05-Tool/OnnxGraphSurgeon | 中 |
+| C9 | **每个 `gs.Constant` 都要 `np.ascontiguousarray`** | 不这么做 TensorRT 会把这个 Constant 的形状读成 `(0)` —— 静默，作者留了一条吼叫式的注释 | 05-Tool/OnnxGraphSurgeon（陷阱注记） | 中 |
+| C10 | **prefill 与 decode 是同一个 engine 上的两种形状状态** | 流水线先设 `[B,L]` 再设 `[B,1]`，`L_past` 从 0 到 N；这是多 optimization profile 的天然动机 | 关联 §1 的 P5 / `07-Advance/MultiOptimizationProfile` | 中 |
+| C11 | **「生成配置 + Makefile」的流水线结构** | cookbook 的每个例子都是一个文件；四阶段工作流需要分段和缓存 | 06-Workflow（新叶子的结构） | 中低 |
+| C12 | **在打过补丁的 PyTorch 模型里埋 NVTX range**（`TRAN` 绿色、`LM` 蓝色） | 在同一条 Nsight 时间线上把 torch 阶段和 TRT 阶段对齐 | 05-Tool/nvtx（交叉引用） | 低 |
 
 ### C1 —— 一个张量取代 112 个
 
@@ -70,7 +70,7 @@ context.set_tensor_address(lTensorName[4], bufferKVCacheList.data_ptr())  # 输�
 因为输出 cache 就是输入 cache 沿第 0 维再追加 `L` 条，所以输入和输出可以共用一块分配。
 `backupFile/main-twoBuffer.py` 是更早的乒乓版本（`bufferKVCacheList = [.., ..]` 配
 `iSource`/`iTarget`）—— 把两份都留着构成一组很好的前后对照：最终版本把 cache 内存减半并去掉了交换。
-值得与 `05-Plugin/AliasedIOPlugin` 配对，那是低一层的同一个想法。
+值得与 `04-Plugin/AliasedIOPlugin` 配对，那是低一层的同一个想法。
 
 ### C3 —— engine 返回的是一个 token，不是一个 logit 向量
 
@@ -124,7 +124,7 @@ markGraphOutput(graph, ["/TopK"], lMarkOutput=[1])    # 它的第二个输出
 ```
 
 这是「FP16 engine 在 400 个节点里的某处不对」背后的实用工具 —— 在某个节点处剪断图、构建、比较、二分。
-`07-Tool/OnnxGraphSurgeon/08_isolate_subgraph.py` 能隔离子图，但没有提供这套「二分精度 bug」的工作流；
+`05-Tool/OnnxGraphSurgeon/08_isolate_subgraph.py` 能隔离子图，但没有提供这套「二分精度 bug」的工作流；
 它和 Polygraphy 的 `debug reduce` 材料（§3.3 的 L1）天然配对。
 
 ### C6 / C7 —— 两个模型形状的重写
@@ -153,7 +153,7 @@ constantCosTable, constantSinTable = gs.Constant(np.cos(valueTable)), gs.Constan
 constant0 = gs.Constant("constant0", np.ascontiguousarray(np.array([0], dtype=np.int64)))
 ```
 
-值得在 `07-Tool/OnnxGraphSurgeon` 里写一行注记 —— 一个非连续的数组会静默变成一个 rank-0 的常量。
+值得在 `05-Tool/OnnxGraphSurgeon` 里写一行注记 —— 一个非连续的数组会静默变成一个 rank-0 的常量。
 
 ---
 
@@ -178,20 +178,20 @@ constant0 = gs.Constant("constant0", np.ascontiguousarray(np.array([0], dtype=np
 
 ## 已覆盖 —— 不要再提
 
-timing cache 复用（`04-Feature/TimingCache`）、`hardware_compatibility_level = AMPERE_PLUS`
-（`04-Feature/HardwareCompatibility`）、`builder_optimization_level`
-（`04-Feature/BuilderOptimizationLevel`）、NVTX range（`07-Tool/nvtx`）、用 Polygraphy 做常量折叠
-（`07-Tool/OnnxGraphSurgeon/06_fold.py`）、基础的 PyTorch→ONNX→TRT
-（`03-Workflow/pyTorch-ONNX-TensorRT`）。
+timing cache 复用（`03-Feature/TimingCache`）、`hardware_compatibility_level = AMPERE_PLUS`
+（`03-Feature/HardwareCompatibility`）、`builder_optimization_level`
+（`03-Feature/BuilderOptimizationLevel`）、NVTX range（`05-Tool/nvtx`）、用 Polygraphy 做常量折叠
+（`05-Tool/OnnxGraphSurgeon/06_fold.py`）、基础的 PyTorch→ONNX→TRT
+（`06-Workflow/PyTorch-ONNX-TensorRT`）。
 
 ## 建议的吸纳形态
 
 不要做成一个大例子。分成两块：
 
-1. **`07-Tool/OnnxGraphSurgeon` 获得这套工具箱** —— C5（`markGraphOutput` 二分）、C6（主机侧常量表）、
+1. **`05-Tool/OnnxGraphSurgeon` 获得这套工具箱** —— C5（`markGraphOutput` 二分）、C6（主机侧常量表）、
    C8（把第二个 ONNX 折成 Constant）、C9（连续性陷阱）。全都很小、自足，而且可以在那个目录里已有的
    模型上测试。
-2. **新建一个 `03-Workflow` 叶子：「一个 decoder-only 模型，端到端」** —— 一个*玩具级*的 2 层
+2. **新建一个 `06-Workflow` 叶子：「一个 decoder-only 模型，端到端」** —— 一个*玩具级*的 2 层
    transformer 带 KV cache，承载 C1（打包的 cache I/O）、C2（原地 cache，并把双缓冲版本作为「之前」）、
    C3（在 engine 里采样）、C4（从真实的 forward 导出）、C10（prefill/decode profile），模型小到几秒就能
    构建完。**这正是 cookbook 真正缺的那一块：它完全没有自回归的工作流。**
@@ -294,7 +294,7 @@ Lp=12 token=   68 present (13,24,1,12,64) prefix-preserved=True
 
 在 gpt2-medium 上重写。C1 / C3 / C4 直接迁移而且变得更简单；C2 只有在序列优先的重打包之后才能迁移，
 值得单独一个 case。**失去的是 C5-C9** 那批 ONNX-GraphSurgeon 材料 —— 因为那个 wrapper 在 PyTorch 里
-做了 ChatGLM 不得不用图手术做的事。那些留作一次独立的 `07-Tool/OnnxGraphSurgeon` 吸纳（S6a），
+做了 ChatGLM 不得不用图手术做的事。那些留作一次独立的 `05-Tool/OnnxGraphSurgeon` 吸纳（S6a），
 源头仍是 ChatGLM 的代码；于是 S6 的两半变得真正互相独立。
 
 `transformers` 是 cookbook 的一个新依赖（用 `pip install --dry-run` 查过：它只会拉进 `typer`、

@@ -1,0 +1,11 @@
+version: 1
+name: 03-Feature/LeanAndDispatchRuntime
+enabled: true
+tags:
+  - optional-package   # needs `pip install tensorrt-lean tensorrt-dispatch`; skips cleanly without them
+  - feature
+  - leananddispatchruntime
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.trt *.log

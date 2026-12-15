@@ -28,7 +28,7 @@ repos:
     -   id: clang-format
         types_or: [c++, c, cuda]
         args: [--style=file, --verbose]
-        # exclude /07-Tool/NetworkSerialization/C++/json.hpp
+        # exclude /05-Tool/NetworkSerialization/C++/json.hpp
         exclude: |
             (?x)^.*json.hpp$
 -   repo: https://github.com/cheshirekow/cmake-format-precommit
@@ -42,4 +42,4 @@ repos:
         args:
         - --skip=.git,3rdparty,*.ipynb,*.txt  # No quotes: they would be taken as part of the patterns
         - --ignore-words-list=ot,wih,woh,padd,inout,nd,ned  # low-case here!
-        exclude: '07-Tool/'
+        exclude: '05-Tool/'

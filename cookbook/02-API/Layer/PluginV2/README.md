@@ -2,4 +2,4 @@
 
 + PluginV2 layer.
 
-+ Refer to `05-Plugin/BasicExample-V2-deprecated`.
++ Refer to `04-Plugin/BasicExample-V2-deprecated`.

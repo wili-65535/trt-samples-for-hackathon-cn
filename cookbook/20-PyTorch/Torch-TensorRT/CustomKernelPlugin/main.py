@@ -43,7 +43,6 @@ import torch_tensorrt
 import triton
 import triton.language as tl
 
-from tensorrt_cookbook import case_mark
 
 torch.manual_seed(31193)
 
@@ -113,7 +112,6 @@ def compile_and_check(tag: str):
     assert difference == 0.0, "the custom kernel changed the result"
     return compiled
 
-@case_mark
 def case_without_plugin() -> None:
     """No converter for the custom op, so the partitioner cuts around it.
 
@@ -125,7 +123,6 @@ def case_without_plugin() -> None:
     without_plugin = compile_and_check("no plugin")
     return
 
-@case_mark
 def case_with_plugin() -> None:
     """`generate_plugin` + `generate_plugin_converter` collapse it to one engine.
 
@@ -148,7 +145,6 @@ def case_with_plugin() -> None:
     print("    one engine: the Triton kernel is now a plugin layer inside it")
     return
 
-@case_mark
 def case_measure_the_tradeoff() -> None:
     """Fewer engines is not the same as faster.
 

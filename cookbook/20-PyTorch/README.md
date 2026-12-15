@@ -2,18 +2,15 @@
 
 本章以 PyTorch eager 为基线，比较图编译、部署、GPU 提交与 CPU 推理的开销。
 
-低层 CUDA Graph 用法见 [CUDA Graph](../08-Advance/CudaGraph/README.md)。
+低层 CUDA Graph 用法见 [CUDA Graph](../07-Advance/CudaGraph/README.md)。
 
 ## 示例
 
 | 目录                                                   | 内容                                                                           |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| [AOTInductor](AOTInductor/README.md)                   | 导出动态 batch 模型，由独立 Python 进程和 LibTorch C++ 加载同一个 `.pt2` 包。  |
 | [AttentionBackend](AttentionBackend/README.md)         | 比较不同序列长度与 causal mask 下的 Math 和 FlashAttention。                   |
 | [CompileCache](CompileCache/README.md)                 | 比较新进程从空缓存启动和恢复编译缓存后的首调用。                               |
 | [CompiledTraining](CompiledTraining/README.md)         | 对照 eager 和编译训练的 loss、梯度和参数更新。                                 |
-| [CpuInference](CpuInference/README.md)                 | 比较固定线程数下的 CPU eager 和 Inductor 推理。                                |
-| [CudaGraph](CudaGraph/README.md)                       | 手动 capture 和 replay，用同一静态输入缓冲区处理不同请求。                     |
 | [DataDependentCompute](DataDependentCompute/README.md) | 编译依赖张量内容的变长计算，并用固定容量与有效长度实现 CUDA Graph replay。     |
 | [Dynamo](Dynamo/README.md)                             | 捕获并检查 FX 图，对照编译 guard、symbolic trace 和 export。                   |
 | [InferenceComparison](InferenceComparison/README.md)   | 对照 eager、torch.compile、AOTI 及其 CUDA Graph 路线。                         |
@@ -21,10 +18,8 @@
 | [PrecisionAndLayout](PrecisionAndLayout/README.md)     | 比较 channels_last、TF32 和 FP16 autocast。                                    |
 | [Torch-TensorRT](Torch-TensorRT/README.md)             | 用 TensorRT 后端编译 PyTorch 模型，覆盖 Dynamo、动态形状、缓存和部署。         |
 | [TorchAO](TorchAO/README.md)                           | 对照 BF16 和 INT8 weight-only 的参数分配量、误差与耗时。                       |
-| [TorchCompile](TorchCompile/README.md)                 | 比较 eager 和三个 Inductor 模式，观察三种 `dynamic` 设置的重编译次数。         |
-| [TorchScript](TorchScript/README.md)                   | 从磁盘加载 trace 和 script 归档，对照数据依赖分支。                            |
-| [TritonKernel](TritonKernel/README.md)                 | 对照 ATen、Inductor 与手写 Triton，验证注册算子的全图编译。                    |
-| [WeightedCustomOps](WeightedCustomOps/README.md)       | 把带参数的 Triton 与纯 CUDA 算子嵌入模型，验证梯度、导出、AOTI 与 CUDA Graph。 |
+| [TorchCompile](TorchCompile/README.md)                 | 比较 GPU/CPU 编译推理、AOTI 部署和手动 CUDA Graph。附带兼容性用的 TorchScript（deprecated）分支演示。 |
+| [WeightedCustomOps](WeightedCustomOps/README.md)       | 对照 ATen、Inductor 与手写 Triton，再用带权重的 Triton 和 CUDA 算子验证梯度、导出、AOTI 与 CUDA Graph。 |
 
 可在各示例目录执行 `python3 main.py`。从 cookbook 根目录用下面的命令运行全章测试。
 
@@ -32,7 +27,7 @@
 python3 tests/run_tests.py --include '20-PyTorch/**'
 ```
 
-共享模型和计时工具见 [utils.py](utils.py)。`TorchCompile` 和 `AOTInductor` 使用与 [`build_mnist_network_trt`](../tensorrt_cookbook/utils_network.py) 同结构的 MNIST CNN。输入为 `N×1×28×28`，输出为 10 类概率和 Top-1 标签。六路推理使用门控残差分类器。
+共享模型和计时工具见 [utils.py](utils.py)。`TorchCompile` 和 `InferenceComparison` 共用 BF16 `MnistGatedGemm`，把 MNIST 卷积前端接到门控残差和稠密 FFN。输入为 `N×1×28×28`，输出为 10 类概率和 Top-1 标签。[TorchCompile 延迟表](TorchCompile/README.md#各-batch-的稳态延迟) · [InferenceComparison 六路对照](InferenceComparison/README.md)
 
 ## 工作流与测量
 
@@ -51,7 +46,7 @@ Graph break 会把执行切成编译区域和 Python 片段。Guard 失败会检
 
 2026-12-11，RTX PRO 5000（SM120）、AMD Ryzen 7 7800X3D、PyTorch `2.14.0a0+b2c75dd062.nv26.09`、CUDA 13.4。当时的 11 个 PyTorch 核心示例均通过统一回归，用时 278.30 秒。
 
-### 混合模型六路推理对照
+### FP32 门控残差模型六路推理（历史测量）
 
 六路推理使用带 `4096 → 512 → 4096` 稠密瓶颈的门控残差网络，batch 16、FP32 和两个交替的 GPU 输入。所有 Top-1 均一致，profiler 在每条 CUDA Graph 路线各观测到一次 graph launch。
 
@@ -90,7 +85,7 @@ CUDA Graph 降低 eager 和 AOTI 的请求延迟，torch.compile 开启后本轮
 
 固定 batch 和部署数据来自当时的 3 个用例，统一 runner 用时 72.11 秒。
 
-#### TorchCompile
+#### TorchCompile（原 FP32 MNIST CNN 的历史测量）
 
 固定 batch 16。首调用在 CUDA 上下文初始化并完成一次 eager 参考计算之后测量，每个模式使用独立进程和新建的本地编译缓存。
 
@@ -111,7 +106,7 @@ CUDA Graph 降低 eager 和 AOTI 的请求延迟，torch.compile 开启后本轮
 在上述 SM120 环境复验，三种配置分别编译 4、2、1 次，每次推理均通过 eager 对照。
 此前显式标记 batch 范围的测量保存在[历史日志](../tests/output-sm120/20-PyTorch/GraphBreakAndDynamicShape/log-main.py.mnist.log)。
 
-#### AOTInductor
+#### AOTInductor 部署（原 FP32 MNIST CNN 的历史测量）
 
 该阶段的历史部署记录覆盖 batch 2、7、16。
 

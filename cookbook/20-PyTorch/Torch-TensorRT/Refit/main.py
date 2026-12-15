@@ -31,7 +31,7 @@ weights in place. The rules that make it work, each measured below:
 + **It is much faster than recompiling** -- that is the entire point, and the number is worth
   knowing for a deployment that swaps adapters at run time.
 
-`04-Feature/Refit` covers the same feature at the TensorRT API level, where the weights are
+`03-Feature/Refit` covers the same feature at the TensorRT API level, where the weights are
 named individually. Here the unit is a whole `ExportedProgram`, which is the natural shape
 when the source of truth is a PyTorch module.
 """
@@ -44,7 +44,6 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-from tensorrt_cookbook import case_mark
 
 np.random.seed(31193)
 torch.manual_seed(31193)
@@ -84,7 +83,6 @@ def compile_module(model, example, *, b_refittable: bool):
 
 # ================================================================ Cases
 
-@case_mark
 def case_compile_refittable() -> None:
     """Compile once, with refit enabled, and record what it cost."""
     model = make_model(31193)
@@ -106,7 +104,6 @@ def case_compile_refittable() -> None:
     result["model_a"] = model
     return
 
-@case_mark
 def case_refit_with_new_weights() -> None:
     """Replace the weights with a different checkpoint and check the output follows."""
     example = result["example"]
@@ -134,7 +131,6 @@ def case_refit_with_new_weights() -> None:
     result["refitted"] = refitted
     return
 
-@case_mark
 def case_refit_vs_recompile() -> None:
     """The number that justifies the feature."""
     example = result["example"]
@@ -151,7 +147,6 @@ def case_refit_vs_recompile() -> None:
     result["recompile_second"] = recompile_second
     return
 
-@case_mark
 def case_immutable_engine_is_refused() -> None:
     """An engine compiled the default way cannot be refitted, and says so."""
     example = result["example"]
@@ -170,7 +165,6 @@ def case_immutable_engine_is_refused() -> None:
         result["immutable_refused"] = True
     return
 
-@case_mark
 def case_different_graph_is_accepted_and_wrong() -> None:
     """Refit with a **structurally different** model. This is the dangerous one.
 
@@ -228,7 +222,6 @@ def case_different_graph_is_accepted_and_wrong() -> None:
         result["graph_refused"] = True
     return
 
-@case_mark
 def case_summary() -> None:
     print("\n" + "    " + "=" * 66)
     print(f"    {'operation':<34}{'seconds':>12}{'vs recompile':>18}")

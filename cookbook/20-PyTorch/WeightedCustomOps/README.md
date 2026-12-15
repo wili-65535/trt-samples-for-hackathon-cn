@@ -1,6 +1,12 @@
-# 在 PyTorch 模型中使用带权重的自定义算子
+# 在 PyTorch 模型中使用自定义 Triton 与 CUDA 算子
 
 进入本目录运行 `python3 main.py`。CUDA 扩展在临时目录构建，需要 nvcc、Ninja 和与 PyTorch 兼容的 C++ 工具链。脚本默认使用当前 GPU 的 CUDA 架构，已经设置 `TORCH_CUDA_ARCH_LIST` 时沿用该值。
+
+## 从 ATen 到手写 Triton
+
+[Triton 内核](triton_kernel.py)实现 `x * sigmoid(gate) + residual`。先对照 eager ATen、Inductor 生成的融合内核和手写 Triton，再用 `fullgraph=True` 编译包含注册算子的函数，并与 eager 核对。输入使用长度为 1,000,003 的一维连续 FP32 张量，覆盖末尾不满一个 block 的掩码。日志记录各路线预热后 100 次调用的总耗时。[PyTorch 自定义 Triton 内核教程](https://docs.pytorch.org/tutorials/recipes/torch_compile_user_defined_triton_kernel_tutorial.html)
+
+## 在模型中使用带权重的算子
 
 模型先把输入投影到 67 个通道，再调用自定义算子计算 `y[n, c] = x[n, c] * weight[c] + bias[c]`，最后用 SiLU 和线性层产生 11 维输出。`weight` 和 `bias` 是模型上的 `nn.Parameter`，通过张量实参传给算子。三种实现共用同一份 `state_dict`。本例用通道仿射简化内核代码，实际模型可以用同样的注册方式传入矩阵权重或其他张量参数。
 
@@ -16,7 +22,7 @@
 
 `torch.compile(fullgraph=True)` 要求捕获期间无 graph break。编译 Triton 实现时，Inductor 可以看到 `wrap_triton` 的 kernel 调用。C++/CUDA 实现则通过 dispatcher 调用，Inductor 可继续编译前后的 PyTorch 运算。Fake 实现只提供 metadata，运行时仍执行 CUDA kernel。 [torch.library](https://docs.pytorch.org/docs/stable/library.html)
 
-`torch.export` 的测试打印 FX 图里的自定义算子目标，再把图和参数保存到文件并重新加载。导出的图仍需对应的算子注册。旧式 TorchScript 的 trace 和 script 也各自保存后加载，脚本的两条验证路线都在已经完成算子注册的进程里运行。 [TorchScript 范例](../TorchScript/README.md)
+`torch.export` 的测试打印 FX 图里的自定义算子目标，再把图和参数保存到文件并重新加载。导出的图仍需对应的算子注册。旧式 TorchScript 的 trace 和 script 也各自保存后加载，脚本的两条验证路线都在已经完成算子注册的进程里运行。 [TorchScript 兼容性范例](../TorchCompile/README.md#torchscriptdeprecated)
 
 AOTI 先导出、打包，再在一个新的 Python 进程从文件加载。Triton 路线测试只加载 AOTI 包，CUDA 路线先用 `torch.ops.load_library()` 加载本地算子的 `.so`，再打开包。需要一起部署该原生库，并匹配目标环境的 LibTorch、CUDA 和 GPU 架构。运行时只前向推理，因此不需要重新注册 Python fake 或 backward。 [AOTInductor 文档](https://docs.pytorch.org/docs/main/user_guide/torch_compiler/torch.compiler_aot_inductor.html)
 
@@ -40,7 +46,7 @@ RTX PRO 5000（SM120）、PyTorch `2.14.0a0+b2c75dd062.nv26.09`、CUDA 13.4。�
 | eager / torch.compile / AOTI + 手动 CUDA Graph | 三条都通过 | 三条都通过 |
 | torch.compile `reduce-overhead` | 通过，观测到 graph launch | 通过，观测到 graph launch |
 
-[SM120 测试日志](../../tests/output-sm120/20-PyTorch/WeightedCustomOps/log-main.py.log)
+[SM120 合并后的测试日志](../../tests/output-sm120/20-PyTorch/WeightedCustomOps/log-main.py.merged-triton.log)
 
 ## ONNX 与 Torch-TensorRT 补充检查
 

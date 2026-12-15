@@ -60,7 +60,7 @@ check_api_coverage(context, exclude_set={"device_memory"})
 
 print(f"\n{'=' * 64} Usage show")
 
-print(f"{context.error_recorder = }")  # 04-Feature/ErrorRecorder
+print(f"{context.error_recorder = }")  # 03-Feature/ErrorRecorder
 
 # Necessary when using trt.ExecutionContextAllocationStrategy.USER_MANAGED, set address of GPU buffer for activation tensors
 activation_memory_size = tw.engine.get_device_memory_size_for_profile_v2(0)
@@ -176,22 +176,22 @@ context.execute_async_v3(0)  # asynchonzied execution
 context.execute_v2([tw.buffer[name][1] for name in tw.tensor_name_list])  # synchonzied execution
 
 print(f"\n{'=' * 64} Debug / allocator / profiler related")
-# Debug-tensor APIs, full example in 04-Feature/DebugTensor
+# Debug-tensor APIs, full example in 03-Feature/DebugTensor
 print(f"{context.unfused_tensors_debug_state = }")  # Debug state of the unfused tensors
 context.set_all_tensors_debug_state(False)  # Turn the debug state of all tensors on / off
 context.set_tensor_debug_state("outputT0", False)  # Turn the debug state of one tensor on / off
 print(f"{context.get_debug_state('outputT0') = }")  # Query the debug state of one tensor
 context.set_debug_listener(None)  # Register an `trt.IDebugListener` callback
 # context.get_debug_listener()                      # Getter of the registered debug listener
-# Event APIs, full example in 04-Feature/Event
+# Event APIs, full example in 03-Feature/Event
 print(f"{context.get_input_consumed_event() = }")  # Event signaled when all input tensors are consumed
 # context.set_input_consumed_event(cuda_event)      # Register such a CUDA event
-# GPU-allocator API, full example in 04-Feature/GpuAllocator
+# GPU-allocator API, full example in 03-Feature/GpuAllocator
 print(f"{context.temporary_allocator = }")  # [Optional] Scratch GPU allocator (`trt.IGpuAllocator`)
-# Output-allocator APIs (for Data-Dependent-Shape outputs), full example in 04-Feature/OutputAllocator
+# Output-allocator APIs (for Data-Dependent-Shape outputs), full example in 03-Feature/OutputAllocator
 print(f"{context.get_output_allocator('outputT0') = }")  # Output allocator bound to a tensor
 # context.set_output_allocator("outputT0", allocator)    # Register a custom `trt.IOutputAllocator`
-# Profiler API, full example in 04-Feature/Profiler
+# Profiler API, full example in 03-Feature/Profiler
 print(f"{context.report_to_profiler() = }")  # Emit the last inference's layer timings to the profiler
 
 for _, device_buffer, _ in tw.buffer.values():

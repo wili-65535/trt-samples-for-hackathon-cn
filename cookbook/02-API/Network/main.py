@@ -73,7 +73,7 @@ print(f"{network.flags = }")
 print(f"{network.get_flag(trt.NetworkDefinitionCreationFlag.STRONGLY_TYPED) = }")
 print(f"{network.has_implicit_batch_dimension = }")  # deprecated
 
-# A simplified version of 07-Tool/NetworkPrinter
+# A simplified version of 05-Tool/NetworkPrinter
 print(f"{network.num_inputs = }")
 for i in range(network.num_inputs):
     print(f"    network.get_input({i}) = {network.get_input(i)}")

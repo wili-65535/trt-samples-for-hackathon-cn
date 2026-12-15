@@ -24,7 +24,7 @@ CUDA 13 is not currently supported for TRT-LLM plugins.
 Please install pytorch with CUDA 12.x support
 ```
 
-The TensorRT-level equivalent is **not** blocked — [`../../../08-Advance/ContextParallelism/`](../../../08-Advance/ContextParallelism/README.md)
+The TensorRT-level equivalent is **not** blocked — [`../../../07-Advance/ContextParallelism/`](../../../07-Advance/ContextParallelism/README.md)
 performs the same collectives through `IDistCollective` without going near TRT-LLM.
 
 Measured on 4x B200, TensorRT 11.1.0.106, `torch_tensorrt` 2.14.0a0, 16 × `Linear(4096, 4096)` FP16,
@@ -40,7 +40,7 @@ before any throughput number is quoted.
 
 ## Each GPU needs its own compilation
 
-An engine is device-specific — see [`../../../08-Advance/MultiDevice/`](../../../08-Advance/MultiDevice/README.md),
+An engine is device-specific — see [`../../../07-Advance/MultiDevice/`](../../../07-Advance/MultiDevice/README.md),
 where engine *bytes* move across devices but an `ICudaEngine` does not. So a module compiled on
 device 0 cannot simply be `.to("cuda:1")`; every replica compiles its own from the same weights.
 
@@ -52,7 +52,7 @@ This example got 3.11x only after the measurement was fixed. Two earlier version
 + The first synchronised the workers with two Python barriers **per iteration**. At 0.079 ms of GPU
   work per round, the barriers cost more than the inference, so the experiment measured threading.
 + Enlarging the model to 0.239 ms/round was not enough; the floor is roughly 0.4–0.5 ms
-  (measured directly in [`../../../08-Advance/MultiTask/`](../../../08-Advance/MultiTask/README.md)).
+  (measured directly in [`../../../07-Advance/MultiTask/`](../../../07-Advance/MultiTask/README.md)).
 
 The fix was to measure **throughput** rather than per-round latency: each worker runs all its
 iterations back to back, and the wall clock covers the whole run, so the barrier is paid once
@@ -64,10 +64,10 @@ orchestrate it, the benchmark stops being about the GPU.
 
 ## Related
 
-+ [`../../../08-Advance/ContextParallelism/`](../../../08-Advance/ContextParallelism/README.md) —
++ [`../../../07-Advance/ContextParallelism/`](../../../07-Advance/ContextParallelism/README.md) —
   tensor/context parallelism at the TensorRT level, which is what tensor-parallel Torch-TRT would
   have shown.
-+ [`../../../08-Advance/MultiTask/`](../../../08-Advance/MultiTask/README.md) — several *different*
++ [`../../../07-Advance/MultiTask/`](../../../07-Advance/MultiTask/README.md) — several *different*
   models at once, and the orchestration floor measured directly.
-+ [`../../../08-Advance/MultiDevice/`](../../../08-Advance/MultiDevice/README.md) — why each device
++ [`../../../07-Advance/MultiDevice/`](../../../07-Advance/MultiDevice/README.md) — why each device
   needs its own engine, and how fast they can be loaded in parallel.

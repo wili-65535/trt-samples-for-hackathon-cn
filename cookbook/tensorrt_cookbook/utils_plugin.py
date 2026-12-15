@@ -55,7 +55,7 @@ def load_plugin_files(plugin_file_list: list[Union[Path, str]] | None = None, lo
     for plugin_file in plugin_file_list:
         # Load each library at most once per process. The registry keeps the creators after the
         # first load, so a second `load_library` of the same path buys nothing - and it is not
-        # harmless: re-loading the deprecated V2 example plugin (`05-Plugin/BasicExample-V2-...`,
+        # harmless: re-loading the deprecated V2 example plugin (`04-Plugin/BasicExample-V2-...`,
         # which registers through `REGISTER_TENSORRT_PLUGIN`) **segfaults** TensorRT 11.3 on the
         # second call, while the V3 example is idempotent. Tests that build several networks from
         # one plugin library used to hit this.
@@ -93,7 +93,7 @@ def find_plugin_creator(name: str, version: str, namespace: str, plugin_api_vers
     **not** scan `plugin_registry.all_creators` for a better match: iterating that list segfaults
     on TensorRT 11.3 once the deprecated V2 example library is loaded, which is a worse failure
     than the one being diagnosed. Give the two plugins different namespaces instead - that is
-    what `05-Plugin/BasicExample-V2-deprecated` does.
+    what `04-Plugin/BasicExample-V2-deprecated` does.
     """
     plugin_creator = trt.get_plugin_registry().get_creator(name, version, namespace)
     if plugin_creator is None or plugin_api_version is None:

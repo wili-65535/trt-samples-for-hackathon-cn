@@ -62,9 +62,9 @@ stop at the first one that fails:
 | Stage | Question | Cookbook tool |
 | --- | --- | --- |
 | Input | Do both pipelines receive byte-identical input? | `check_array(a, b)` on the input arrays |
-| Export | Does the ONNX file already disagree with the framework? | `07-Tool/Onnxruntime/`, `07-Tool/CheckTorchOperator/` |
-| Build | Did the engine build in the precision you think? | `04-Feature/EngineInspector/`, `trtexec --exportLayerInfo` |
-| Run | Right profile, right shapes, right bindings? | `07-Tool/ContextPrinter/` |
+| Export | Does the ONNX file already disagree with the framework? | `05-Tool/Onnxruntime/`, `05-Tool/CheckTorchOperator/` |
+| Build | Did the engine build in the precision you think? | `03-Feature/EngineInspector/`, `trtexec --exportLayerInfo` |
+| Run | Right profile, right shapes, right bindings? | `05-Tool/ContextPrinter/` |
 
 Ordering is not optional. A preprocessing difference at stage 1 produces a
 plausible-looking layer-level divergence at stage 4 and sends you to the wrong
@@ -100,9 +100,9 @@ compared with an FP32 reference is measuring two things at once.
 Once you know the divergence is inside the engine:
 
 1. **Mark intermediate tensors as outputs** and compare them. When you do not own
-   the builder, `11-TensorRT-Model-Connect/GraphTransform/` adds an output without
+   the builder, `12-TensorRT-Model-Connect/GraphTransform/` adds an output without
    editing it.
-2. **Use debug tensors** (`04-Feature/DebugTensor/`) to dump values at run time
+2. **Use debug tensors** (`03-Feature/DebugTensor/`) to dump values at run time
    without changing the graph's outputs.
 3. **Walk forward, not backward.** Find the earliest tensor that disagrees. The
    last one always disagrees and tells you nothing.
@@ -120,7 +120,7 @@ Common causes, cheapest test first:
 | Suspected cause | Test |
 | --- | --- |
 | FP16 range overflow | Rebuild that region in FP32; if it fixes it, find the overflowing tensor rather than keeping the FP32 pin blindly |
-| Q/DQ placement | `07-Tool/QDQPlacementAutotune/`, `02-API/Layer/QDQStructure/` |
+| Q/DQ placement | `05-Tool/QDQPlacementAutotune/`, `02-API/Layer/QDQStructure/` |
 | Wrong weights / layout | Compare the weight tensor itself against the checkpoint, not the activation |
 | Plugin | Run the plugin's kernel standalone on the same input |
 | Dynamic shape | Does it reproduce at the profile's `opt` shape? Different shapes select different kernels |

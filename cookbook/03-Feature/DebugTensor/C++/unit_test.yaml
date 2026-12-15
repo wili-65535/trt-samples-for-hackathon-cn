@@ -1,0 +1,14 @@
+version: 1
+name: 03-Feature/DebugTensor/C++
+enabled: true
+tags:
+  - feature
+  - cpp
+pre:
+  - make clean
+run:
+  - make all
+  - ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
+clean:
+  - make clean
+  - rm -rf *.log *.npy

@@ -40,10 +40,11 @@ DEFAULT_SKIP_DIRS = {
     ".git",
     ".pytest_cache",
     ".venv",
-    "09-TensorRT-LLM",
+    "10-TensorRT-LLM",
     "91-OldStuff",
     "99-Todo",
     "dist",
+    "dependence_packages",
     "include",
     "tensorrt_cookbook.egg-info",
     "tensorrt_cookbook",
@@ -54,8 +55,8 @@ LOG_DIRECTORY_ENV = "TRT_COOKBOOK_TEST_LOG_DIR"
 LOG_ROOT_ENV = "TRT_COOKBOOK_TEST_LOG_ROOT"
 LOG_DIRECTORY_NAMES = {(10, 0): "output-sm100", (12, 0): "output-sm120"}
 LOG_ARCHIVE_PREFIXES = tuple(f"tests/{name}/" for name in LOG_DIRECTORY_NAMES.values()) + ("tests/output/",)
-NON_TEST_LOGS = {Path("07-Tool/EnginePrinter/log-main.py-internal.log")}
-NON_TEST_LOG_DIRS = {Path("07-Tool/ListAPIs/output")}
+NON_TEST_LOGS = {Path("05-Tool/EnginePrinter/log-main.py-internal.log")}
+NON_TEST_LOG_DIRS = {Path("05-Tool/ListAPIs/output")}
 
 #: Tags that mark an example as needing a deep-learning framework beyond pyTorch. These are
 #: skipped by default and run only when the matching `--framework` is passed, so the common case
@@ -66,6 +67,7 @@ FRAMEWORK_TAGS = {
     "tensorflow",
     "tensorflow1",
     "jax",
+    "mindspore",
     "paddlepaddle",
     "paddle",
 }
@@ -85,8 +87,9 @@ CHANGE_SHARED_FILES = {
     "build-Copyright-and-README.py",
     "pyproject.toml",
     "requirements.txt",
+    "requirements-dev.txt",
     "setup.py",
-    "setup_environment.sh",
+    "setup_environment.py",
 }
 
 #: A change to one of these cannot alter what an example does, so it selects nothing by itself.
@@ -459,7 +462,10 @@ def _filter_specs(specs: list[ExampleSpec], args: argparse.Namespace, change_sel
         # nothing else. That is the workflow it exists for -- finish a default sweep, install
         # TensorFlow by hand, then run only what that unlocked, without repeating 257 examples.
         # To get both, run the command twice.
-        if wanted_framework:
+        if args.all_frameworks:
+            if not spec.enabled:
+                continue
+        elif wanted_framework:
             if not (framework_tags and (run_every_framework or framework_tags & wanted_framework)):
                 continue
             # The `enabled` check is deliberately skipped for these. The framework examples carry
@@ -513,7 +519,9 @@ def main() -> int:
         "selects everything, on purpose.",
     )
     parser.add_argument("--explain-since", action="store_true", help="with --since, print why each changed file selected what it did")
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--all-frameworks", action="store_true", help="include all enabled framework examples in the standard sweep")
+    group.add_argument(
         "--framework",
         action="append",
         default=[],

@@ -10,7 +10,7 @@ first thing to do in a new session is put the environment back:
 
 ```bash
 cd cookbook/
-./setup_environment.sh
+python3 setup_environment.py
 ```
 
 That installs the apt packages, the pip packages and `tensorrt_cookbook` (editable), served from
@@ -35,8 +35,8 @@ The caches are **not** tracked by git — the whole `dependence_packages/` direc
 fresh clone downloads everything once, and only later setups on that machine are served from the
 cache.
 
-**Recommended environment:** NVIDIA Docker image `nvcr.io/nvidia/pytorch:26.07-py3` (Python 3.12,
-CUDA 13.3), with **TensorRT 11.3**. The image already provides torch, TensorRT, numpy and much else,
+**Recommended environment:** NVIDIA Docker image `nvcr.io/nvidia/pytorch:26.09-py3` (Python 3.12,
+CUDA 13.4.1), with **TensorRT 11.3**. The image already provides torch, TensorRT, numpy and much else,
 which is why a reinstall only fetches the ~25 packages that are actually missing rather than the
 whole dependency tree.
 
@@ -59,7 +59,7 @@ pip install -e .                  # Editable install for development
 python -m pip install -U build && python -m build && pip install dist/*.whl
 ```
 
-`setup_environment.sh` points `PIP_CACHE_DIR` at `dependence_packages/pip` and passes
+`setup_environment.py` points `PIP_CACHE_DIR` at `dependence_packages/pip` and passes
 `--no-build-isolation` on the editable install, which reuses the installed `setuptools` instead of
 fetching a fresh copy into a throwaway build environment (measured 2.9 s against 4.2 s).
 
@@ -122,7 +122,7 @@ All examples import from this package. Key modules:
   - `TRTWrapperDDS`, `TRTWrapperShapeInput`, `TRTWrapperV2Torch` — specialised variants
   - `CookbookLogger`, `CookbookProfiler`, `CookbookErrorRecorder` — diagnostic helpers
   - `CookbookGpuAllocator`, `CookbookOutputAllocator` — custom memory management
-  - `FP16Tuning` — per-layer FP16/FP32 precision search, driven by `07-Tool/FP16Tuning/`. Its
+  - `FP16Tuning` — per-layer FP16/FP32 precision search, driven by `05-Tool/FP16Tuning/`. Its
     `tabulate`, `tqdm` and `modelopt` imports are **inside the methods**, not at module scope: this
     module is the first one `__init__.py` imports, and `import modelopt.onnx.autocast` alone costs
     3.6 s against 3.3 s for the whole package
@@ -156,12 +156,11 @@ moving a function between these modules does not affect examples.
 | `00-Data/`           | Dataset and model preparation                               |
 | `01-SimpleDemo/`     | Minimal end-to-end TensorRT examples                        |
 | `02-API/`            | TensorRT API coverage (Builder, Network, Layers, etc.)      |
-| `03-Workflow/`       | Framework-to-TRT pipelines (PyTorch/TF/Paddle → ONNX → TRT) |
-| `04-Feature/`        | Advanced features: quantization, profiling, caching, safety |
-| `05-Plugin/`         | Custom plugin development and ONNX parser integration       |
-| `06-DLFrameworkTRT/` | Torch-TensorRT                                              |
-| `07-Tool/`           | External tools: trtexec, Polygraphy, Netron, ONNX utilities |
-| `08-Advance/`        | Advanced patterns: CUDA graphs, multi-device, multi-stream  |
+| `03-Feature/`        | Advanced features: quantization, profiling, caching, safety |
+| `04-Plugin/`         | Custom plugin development and ONNX parser integration       |
+| `05-Tool/`           | External tools: trtexec, Polygraphy, Netron, ONNX utilities |
+| `06-Workflow/`       | Framework-to-TRT pipelines (Torch-TensorRT, PyTorch/TF/Paddle → ONNX → TRT) |
+| `07-Advance/`        | Advanced patterns: CUDA graphs, multi-device, multi-stream  |
 | `90-Misc/`           | General utilities not specific to TensorRT                  |
 
 Each leaf directory is independently runnable. The standard entry point is `main.py`.

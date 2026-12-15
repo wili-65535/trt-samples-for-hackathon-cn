@@ -93,26 +93,26 @@ the last consumer, delete the model.
 | :------------------------------------------ | :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
 | `model/model-trained.pth`                   | the trained network as a pyTorch checkpoint                     | `20-PyTorch/Torch-TensorRT`                                                                        |
 | `model/model-trained.onnx`                  | the trained network exported to ONNX — the cookbook's workhorse | ~56 examples                                                                                              |
-| `model/model-trained.npz`                   | external weight file, as a numpy archive                        | `03-Workflow/pyTorch-TensorRT` (python and C++), `04-Feature/Refit`, `tensorrt_cookbook/utils_network.py` |
-| `model/model-untrained.onnx`                | the same graph with random weights                              | `04-Feature/Refit` (the engine that gets refitted)                                                        |
-| `model/model-trained-no-weight.onnx`        | `model-trained.onnx` with the weights stripped out              | `04-Feature/Refit`, `07-Tool/OnnxWeightProcess`                                                           |
+| `model/model-trained.npz`                   | external weight file, as a numpy archive                        | `06-Workflow/PyTorch-TensorRT` (python and C++), `03-Feature/Refit`, `tensorrt_cookbook/utils_network.py` |
+| `model/model-untrained.onnx`                | the same graph with random weights                              | `03-Feature/Refit` (the engine that gets refitted)                                                        |
+| `model/model-trained-no-weight.onnx`        | `model-trained.onnx` with the weights stripped out              | `03-Feature/Refit`, `05-Tool/OnnxWeightProcess`                                                           |
 | `model/model-trained-no-weight.onnx.weight` | its external weight file, in ONNX format                        | (loaded automatically with the file above)                                                                |
-| `model/model-trained-sparsity.onnx`         | the same network trained with 2:4 structured sparsity           | `04-Feature/Sparsity`, `07-Tool/Polygraphy/Inspect`                                                       |
-| `model/model-trained-int8-qat.onnx`         | the same network trained with INT8 QAT (carries Q/DQ pairs)     | `03-Workflow/pyTorch-ONNX-TensorRT`, `07-Tool/Polygraphy/More/06-Int8IsNowExplicit`, `07-Tool/trex`       |
+| `model/model-trained-sparsity.onnx`         | the same network trained with 2:4 structured sparsity           | `03-Feature/Sparsity`, `05-Tool/Polygraphy/Inspect`                                                       |
+| `model/model-trained-int8-qat.onnx`         | the same network trained with INT8 QAT (carries Q/DQ pairs)     | `06-Workflow/PyTorch-ONNX-TensorRT`, `05-Tool/Polygraphy/More/06-Int8IsNowExplicit`, `05-Tool/trex`       |
 | `model/model-for.onnx`                      | a `Loop` whose body contains an `If` — i.e. nested subgraphs    | `02-API/ONNXParser` (`case_subgraph`)                                                                     |
 
 + Output of `get-model-part2.py` (small hand-built graphs, created directly with ONNX / onnx-graphsurgeon):
 
 | File                          | Content                                         | Used by                                                                                  |
 | :---------------------------- | :---------------------------------------------- | :--------------------------------------------------------------------------------------- |
-| `model/model-addscalar.onnx`  | a single custom `AddScalar` operator            | `05-Plugin/ONNXParserWithPlugin`, `07-Tool/trtexec`, three `07-Tool/Polygraphy` examples |
-| `model/model-half-mnist.onnx` | the first half of `model-trained.onnx`          | `07-Tool/Polygraphy/Convert`                                                             |
-| `model/model-invalid.onnx`    | contains a divide-by-zero                       | `07-Tool/Polygraphy/Run`                                                                 |
-| `model/model-labeled.onnx`    | carries named (labelled) dimensions             | `04-Feature/LabeledDimension`                                                            |
-| `model/model-loop.onnx`       | a `Loop` and nothing else - no `If` in the body | `07-Tool/EnginePrinter` (the control-flow case `export_engine_as_onnx` rejects)           |
-| `model/model-redundant.onnx`  | redundant shape operators, for constant folding | `07-Tool/Polygraphy/Surgeon`, `07-Tool/Polygraphy/API`                                   |
-| `model/model-reshape.onnx`    | a custom `MyReshape` operator                   | `05-Plugin/ShapeInputTensor`                                                             |
-| `model/model-unknown.onnx`    | an operator TensorRT does not know              | `02-API/ONNXParser`, four `07-Tool/Polygraphy` examples                                  |
+| `model/model-addscalar.onnx`  | a single custom `AddScalar` operator            | `04-Plugin/ONNXParserWithPlugin`, `05-Tool/trtexec`, three `05-Tool/Polygraphy` examples |
+| `model/model-half-mnist.onnx` | the first half of `model-trained.onnx`          | `05-Tool/Polygraphy/Convert`                                                             |
+| `model/model-invalid.onnx`    | contains a divide-by-zero                       | `05-Tool/Polygraphy/Run`                                                                 |
+| `model/model-labeled.onnx`    | carries named (labelled) dimensions             | `03-Feature/LabeledDimension`                                                            |
+| `model/model-loop.onnx`       | a `Loop` and nothing else - no `If` in the body | `05-Tool/EnginePrinter` (the control-flow case `export_engine_as_onnx` rejects)           |
+| `model/model-redundant.onnx`  | redundant shape operators, for constant folding | `05-Tool/Polygraphy/Surgeon`, `05-Tool/Polygraphy/API`                                   |
+| `model/model-reshape.onnx`    | a custom `MyReshape` operator                   | `04-Plugin/ShapeInputTensor`                                                             |
+| `model/model-unknown.onnx`    | an operator TensorRT does not know              | `02-API/ONNXParser`, four `05-Tool/Polygraphy` examples                                  |
 
 ## Download models from HuggingFace
 
@@ -138,7 +138,7 @@ happily write a few kilobytes of HTML into a file named `.onnx` and every consum
 with a confusing parse error.
 
 + Output: `model/gpt2/` — `config.json`, `model.safetensors`, and the tokenizer files.
-+ Used by [`03-Workflow/pyTorch-KVCache-ONNX-TensorRT`](../03-Workflow/pyTorch-KVCache-ONNX-TensorRT/README.md),
++ Used by [`06-Workflow/PyTorch-KVCache-ONNX-TensorRT`](../06-Workflow/PyTorch-KVCache-ONNX-TensorRT/README.md),
   which prints this command and skips if the directory is absent.
 + Only the PyTorch weights are fetched. The upstream repository also carries TensorFlow, Flax, Rust
   and ONNX copies of the same parameters, which would roughly quadruple the download for nothing.

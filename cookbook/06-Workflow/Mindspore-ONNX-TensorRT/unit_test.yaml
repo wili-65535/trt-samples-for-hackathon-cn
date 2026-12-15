@@ -1,0 +1,13 @@
+version: 1
+name: 06-Workflow/Mindspore-ONNX-TensorRT
+# Selected for full-framework runs and explicit --framework runs.
+enabled: true
+tags:
+  - workflow
+  - mindspore
+env:
+  TRT_COOKBOOK_MINDSPORE_EPOCHS: "1"
+run:
+  - python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.log *.trt*

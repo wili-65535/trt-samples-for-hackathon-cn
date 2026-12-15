@@ -48,8 +48,8 @@ check_api_coverage(runtime)  # Sanity check, unnecessary in normal workflow
 
 print(f"\n{'=' * 64} Usage show")
 
-print(f"{runtime.error_recorder = }")  # Get/set error recorder, refer to 04-Feature/ErrorRecorder
-# print(f"{runtime.gpu_allocator = }")  # set GPU allocator, this member has no getter, refer to 04-Feature/GPUAllocator
+print(f"{runtime.error_recorder = }")  # Get/set error recorder, refer to 03-Feature/ErrorRecorder
+# print(f"{runtime.gpu_allocator = }")  # set GPU allocator, this member has no getter, refer to 03-Feature/GPUAllocator
 print(f"{runtime.logger = }")  # Get logger
 
 print(f"{'='*64} Runtime related")

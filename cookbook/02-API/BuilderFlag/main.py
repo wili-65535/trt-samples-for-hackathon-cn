@@ -48,23 +48,23 @@ n_conv_output = 32
 # Where each flag is really demonstrated. `here` means this file is the primary demonstration.
 # Keep this exhaustive: `case_coverage_map` asserts it covers `trt.BuilderFlag` completely.
 COVERAGE_MAP = {
-    "DEBUG": "listed only - build-time debug sync, no artifact to show; debug *tensors* are 04-Feature/DebugTensor",
-    "GPU_FALLBACK": "04-Feature/DLAStandalone - needs a DLA core, absent on this GPU",
-    "REFIT": "04-Feature/Refit",
-    "DISABLE_TIMING_CACHE": "here (case_cache_flags) + 04-Feature/TimingCache",
-    "EDITABLE_TIMING_CACHE": "04-Feature/TimingCache (queryKeys / query / update)",
-    "TF32": "07-Tool/Onnxruntime - clearing it moves TRT-vs-ORT agreement by 644x",
-    "SPARSE_WEIGHTS": "04-Feature/Sparsity",
-    "SAFETY_SCOPE": "04-Feature/Safety, 08-Advance/Safety - QNX / DRIVE only",
-    "DIRECT_IO": "04-Feature/DataFormat",
-    "VERSION_COMPATIBLE": "here (case_version_compatible_and_lean_runtime) + 04-Feature/VersionCompatibility",
-    "EXCLUDE_LEAN_RUNTIME": "here (case_version_compatible_and_lean_runtime) + 04-Feature/LeanAndDispatchRuntime",
-    "ERROR_ON_TIMING_CACHE_MISS": "07-Tool/Polygraphy/More/12-TacticsAndReproducibility",
+    "DEBUG": "listed only - build-time debug sync, no artifact to show; debug *tensors* are 03-Feature/DebugTensor",
+    "GPU_FALLBACK": "03-Feature/DLAStandalone - needs a DLA core, absent on this GPU",
+    "REFIT": "03-Feature/Refit",
+    "DISABLE_TIMING_CACHE": "here (case_cache_flags) + 03-Feature/TimingCache",
+    "EDITABLE_TIMING_CACHE": "03-Feature/TimingCache (queryKeys / query / update)",
+    "TF32": "05-Tool/Onnxruntime - clearing it moves TRT-vs-ORT agreement by 644x",
+    "SPARSE_WEIGHTS": "03-Feature/Sparsity",
+    "SAFETY_SCOPE": "03-Feature/Safety, 07-Advance/Safety - QNX / DRIVE only",
+    "DIRECT_IO": "03-Feature/DataFormat",
+    "VERSION_COMPATIBLE": "here (case_version_compatible_and_lean_runtime) + 03-Feature/VersionCompatibility",
+    "EXCLUDE_LEAN_RUNTIME": "here (case_version_compatible_and_lean_runtime) + 03-Feature/LeanAndDispatchRuntime",
+    "ERROR_ON_TIMING_CACHE_MISS": "05-Tool/Polygraphy/More/12-TacticsAndReproducibility",
     "DISABLE_COMPILATION_CACHE": "here (case_cache_flags)",
-    "STRIP_PLAN": "here (case_strip_plan) + 04-Feature/WeightStripping",
-    "REFIT_IDENTICAL": "04-Feature/WeightStripping",
-    "WEIGHT_STREAMING": "04-Feature/WeightStreaming",
-    "REFIT_INDIVIDUAL": "04-Feature/Refit",
+    "STRIP_PLAN": "here (case_strip_plan) + 03-Feature/WeightStripping",
+    "REFIT_IDENTICAL": "03-Feature/WeightStripping",
+    "WEIGHT_STREAMING": "03-Feature/WeightStreaming",
+    "REFIT_INDIVIDUAL": "03-Feature/Refit",
     "STRICT_NANS": "listed only - needs a NaN-producing graph; no dedicated example yet",
     "MONITOR_MEMORY": "here (case_monitor_memory)",
     "DISTRIBUTIVE_INDEPENDENCE": "listed only - needs a tensor-parallel group to mean anything",
@@ -190,7 +190,7 @@ def case_version_compatible_and_lean_runtime():
     assert difference * 100 < surcharge, f"Excluding the runtime left a {difference:,} B difference against a {surcharge:,} B surcharge"
     print(f"\n    the embedded lean runtime costs {surcharge / 2**20:.0f} MiB on a {baseline / 2**10:.0f} KiB engine")
     print(f"    excluding it leaves a {difference:,} B difference ({difference / surcharge:.3%} of the surcharge)")
-    print("    ship the compatible runtime separately (04-Feature/LeanAndDispatchRuntime).")
+    print("    ship the compatible runtime separately (03-Feature/LeanAndDispatchRuntime).")
 
     logger = trt.Logger(trt.Logger.Severity.ERROR)
     builder = trt.Builder(logger)
@@ -216,7 +216,7 @@ def case_strip_plan():
         print(f"    {tag:46s} {plain_size:>12,d} -> {stripped_size:>12,d} B  ({verdict})")
     print("    -> the flag is worth it exactly when weights dominate the plan, and counterproductive when")
     print("       they do not. Check the ratio before adopting it; and remember the weights have to come")
-    print("       back via a refit at load time (04-Feature/WeightStripping).")
+    print("       back via a refit at load time (03-Feature/WeightStripping).")
 
 @case_mark
 def case_cache_flags():
@@ -273,7 +273,7 @@ def case_cache_flags():
     print("       So the thing everyone calls `the timing cache` is overwhelmingly a *compilation* cache;")
     print("       the tactic timings it is named after are a rounding error. That is also why")
     print("       `DISABLE_COMPILATION_CACHE` shrinks a file that has `timing` in its name.")
-    print("    Turn either off to make a build reproducible (07-Tool/Polygraphy/More/12-TacticsAndReproducibility)")
+    print("    Turn either off to make a build reproducible (05-Tool/Polygraphy/More/12-TacticsAndReproducibility)")
     print("    or to prove a stale cache is the culprit. Build time is the cost, and on a real model it is minutes.")
 
 @case_mark

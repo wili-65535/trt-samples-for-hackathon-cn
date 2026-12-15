@@ -44,7 +44,6 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-from tensorrt_cookbook import case_mark
 
 np.random.seed(31193)
 torch.manual_seed(31193)
@@ -84,7 +83,6 @@ def measure(module, input_tensor) -> float:
 
 # ================================================================ Cases
 
-@case_mark
 def case_compile() -> None:
     """Compile twice: once ordinarily, once with weight streaming permitted."""
     model = WeightHeavy().half().eval().cuda()
@@ -105,7 +103,6 @@ def case_compile() -> None:
     print("    compiled both: enable_weight_streaming=False and True")
     return
 
-@case_mark
 def case_budget_range() -> None:
     """What budgets the engine will accept, and what they mean.
 
@@ -123,7 +120,6 @@ def case_budget_range() -> None:
         result["budget"] = (automatic, total, minimum)
     return
 
-@case_mark
 def case_budget_sweep() -> None:
     """Latency against budget: the trade this feature exists to let you make."""
     _, total, _ = result["budget"]
@@ -147,7 +143,6 @@ def case_budget_sweep() -> None:
     result["sweep"] = row_list
     return
 
-@case_mark
 def case_summary() -> None:
     """What the budget bought, and what it cost."""
     _, total, _ = result["budget"]

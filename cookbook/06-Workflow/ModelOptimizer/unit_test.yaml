@@ -1,0 +1,12 @@
+version: 1
+name: 06-Workflow/ModelOptimizer
+enabled: true
+tags:
+  - torch-tensorrt
+  - modelopt
+  - qdq
+timeout: 2400
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+clean:
+  - rm -rf *.log
