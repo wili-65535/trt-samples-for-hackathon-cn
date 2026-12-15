@@ -6,12 +6,10 @@ from collections.abc import Callable
 import torch
 from torch.fx import GraphModule, symbolic_trace
 
-
 class Pointwise(torch.nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return (x.sin() + x).relu()
-
 
 @torch.inference_mode()
 def main():
@@ -38,12 +36,11 @@ def main():
     print(fx_module.graph)
     torch.testing.assert_close(fx_module(x4), model(x4))
 
-    exported = torch.export.export(model, (x4,), strict=True)
+    exported = torch.export.export(model, (x4, ), strict=True)
     print("torch.export ATen-level FX graph")
     print(exported.graph_module.graph)
     torch.testing.assert_close(exported.module()(x4), model(x4))
     print("Finish")
-
 
 if __name__ == "__main__":
     main()

@@ -26,7 +26,6 @@ if __name__ == "__main__":
 import numpy as np
 import paddle
 import paddle.nn.functional as F
-import tensorrt as trt
 
 from tensorrt_cookbook import case_mark, cookbook_path, parse_onnx, TRTWrapperV1
 

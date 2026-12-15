@@ -9,9 +9,9 @@
 [12/10/2026-07:46:50] [TRT] [I] Opset version:    18
 [12/10/2026-07:46:50] [TRT] [I] Producer name:    pytorch
 [12/10/2026-07:46:50] [TRT] [I] Producer version: 2.13.0a0+8145d630e8.nv26.06
-[12/10/2026-07:46:50] [TRT] [I] Domain:           
+[12/10/2026-07:46:50] [TRT] [I] Domain:
 [12/10/2026-07:46:50] [TRT] [I] Model version:    0
-[12/10/2026-07:46:50] [TRT] [I] Doc string:       
+[12/10/2026-07:46:50] [TRT] [I] Doc string:
 [12/10/2026-07:46:50] [TRT] [I] ----------------------------------------------------------------
 [12/10/2026-07:46:50] [TRT] [V] Adding network input: x with dtype: float32, dimensions: (-1, 1, 28, 28)
 [12/10/2026-07:46:50] [TRT] [V] Registering tensor: x for ONNX tensor: x
@@ -29,68 +29,68 @@
 [12/10/2026-07:46:50] [TRT] [V] Searching for input: x
 [12/10/2026-07:46:50] [TRT] [V] Searching for input: conv1.weight
 [12/10/2026-07:46:50] [TRT] [V] Searching for input: conv1.bias
-[12/10/2026-07:46:50] [TRT] [V] node_conv2d [Conv] inputs: [x -> (-1, 1, 28, 28)[FLOAT]], [conv1.weight -> (32, 1, 5, 5)[FLOAT]], [conv1.bias -> (32)[FLOAT]], 
+[12/10/2026-07:46:50] [TRT] [V] node_conv2d [Conv] inputs: [x -> (-1, 1, 28, 28)[FLOAT]], [conv1.weight -> (32, 1, 5, 5)[FLOAT]], [conv1.bias -> (32)[FLOAT]],
 [12/10/2026-07:46:50] [TRT] [V] Convolution input dimensions: (-1, 1, 28, 28)
 [12/10/2026-07:46:50] [TRT] [V] Registering layer: node_conv2d for ONNX node: node_conv2d
 [12/10/2026-07:46:51] [TRT] [V] Using kernel: (5, 5), strides: (1, 1), prepadding: (2, 2), postpadding: (2, 2), dilations: (1, 1), numOutputs: 32, nbGroups: 1
 [12/10/2026-07:46:51] [TRT] [V] Convolution output dimensions: (-1, 32, 28, 28)
 [12/10/2026-07:46:51] [TRT] [V] Registering tensor: conv2d for ONNX tensor: conv2d
-[12/10/2026-07:46:51] [TRT] [V] node_conv2d [Conv] outputs: [conv2d -> (-1, 32, 28, 28)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_conv2d [Conv] outputs: [conv2d -> (-1, 32, 28, 28)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Static check for parsing node: node_relu [Relu]
 [12/10/2026-07:46:51] [TRT] [V] Parsing node: node_relu [Relu]
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: conv2d
-[12/10/2026-07:46:51] [TRT] [V] node_relu [Relu] inputs: [conv2d -> (-1, 32, 28, 28)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_relu [Relu] inputs: [conv2d -> (-1, 32, 28, 28)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Registering layer: node_relu for ONNX node: node_relu
 [12/10/2026-07:46:51] [TRT] [V] Registering tensor: relu for ONNX tensor: relu
-[12/10/2026-07:46:51] [TRT] [V] node_relu [Relu] outputs: [relu -> (-1, 32, 28, 28)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_relu [Relu] outputs: [relu -> (-1, 32, 28, 28)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Static check for parsing node: node_max_pool2d [MaxPool]
 [12/10/2026-07:46:51] [TRT] [V] Parsing node: node_max_pool2d [MaxPool]
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: relu
-[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d [MaxPool] inputs: [relu -> (-1, 32, 28, 28)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d [MaxPool] inputs: [relu -> (-1, 32, 28, 28)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Registering layer: node_max_pool2d for ONNX node: node_max_pool2d
 [12/10/2026-07:46:51] [TRT] [V] Registering tensor: max_pool2d for ONNX tensor: max_pool2d
-[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d [MaxPool] outputs: [max_pool2d -> (-1, 32, 14, 14)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d [MaxPool] outputs: [max_pool2d -> (-1, 32, 14, 14)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Static check for parsing node: node_conv2d_1 [Conv]
 [12/10/2026-07:46:51] [TRT] [V] Parsing node: node_conv2d_1 [Conv]
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: max_pool2d
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: conv2.weight
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: conv2.bias
-[12/10/2026-07:46:51] [TRT] [V] node_conv2d_1 [Conv] inputs: [max_pool2d -> (-1, 32, 14, 14)[FLOAT]], [conv2.weight -> (64, 32, 5, 5)[FLOAT]], [conv2.bias -> (64)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_conv2d_1 [Conv] inputs: [max_pool2d -> (-1, 32, 14, 14)[FLOAT]], [conv2.weight -> (64, 32, 5, 5)[FLOAT]], [conv2.bias -> (64)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Convolution input dimensions: (-1, 32, 14, 14)
 [12/10/2026-07:46:51] [TRT] [V] Registering layer: node_conv2d_1 for ONNX node: node_conv2d_1
 [12/10/2026-07:46:51] [TRT] [V] Using kernel: (5, 5), strides: (1, 1), prepadding: (2, 2), postpadding: (2, 2), dilations: (1, 1), numOutputs: 64, nbGroups: 1
 [12/10/2026-07:46:51] [TRT] [V] Convolution output dimensions: (-1, 64, 14, 14)
 [12/10/2026-07:46:51] [TRT] [V] Registering tensor: conv2d_1 for ONNX tensor: conv2d_1
-[12/10/2026-07:46:51] [TRT] [V] node_conv2d_1 [Conv] outputs: [conv2d_1 -> (-1, 64, 14, 14)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_conv2d_1 [Conv] outputs: [conv2d_1 -> (-1, 64, 14, 14)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Static check for parsing node: node_relu_1 [Relu]
 [12/10/2026-07:46:51] [TRT] [V] Parsing node: node_relu_1 [Relu]
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: conv2d_1
-[12/10/2026-07:46:51] [TRT] [V] node_relu_1 [Relu] inputs: [conv2d_1 -> (-1, 64, 14, 14)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_relu_1 [Relu] inputs: [conv2d_1 -> (-1, 64, 14, 14)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Registering layer: node_relu_1 for ONNX node: node_relu_1
 [12/10/2026-07:46:51] [TRT] [V] Registering tensor: relu_1 for ONNX tensor: relu_1
-[12/10/2026-07:46:51] [TRT] [V] node_relu_1 [Relu] outputs: [relu_1 -> (-1, 64, 14, 14)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_relu_1 [Relu] outputs: [relu_1 -> (-1, 64, 14, 14)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Static check for parsing node: node_max_pool2d_1 [MaxPool]
 [12/10/2026-07:46:51] [TRT] [V] Parsing node: node_max_pool2d_1 [MaxPool]
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: relu_1
-[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d_1 [MaxPool] inputs: [relu_1 -> (-1, 64, 14, 14)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d_1 [MaxPool] inputs: [relu_1 -> (-1, 64, 14, 14)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Registering layer: node_max_pool2d_1 for ONNX node: node_max_pool2d_1
 [12/10/2026-07:46:51] [TRT] [V] Registering tensor: max_pool2d_1 for ONNX tensor: max_pool2d_1
-[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d_1 [MaxPool] outputs: [max_pool2d_1 -> (-1, 64, 7, 7)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_max_pool2d_1 [MaxPool] outputs: [max_pool2d_1 -> (-1, 64, 7, 7)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Static check for parsing node: node_view [Reshape]
 [12/10/2026-07:46:51] [TRT] [V] Parsing node: node_view [Reshape]
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: max_pool2d_1
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: val_5
-[12/10/2026-07:46:51] [TRT] [V] node_view [Reshape] inputs: [max_pool2d_1 -> (-1, 64, 7, 7)[FLOAT]], [val_5 -> (2)[INT64]], 
+[12/10/2026-07:46:51] [TRT] [V] node_view [Reshape] inputs: [max_pool2d_1 -> (-1, 64, 7, 7)[FLOAT]], [val_5 -> (2)[INT64]],
 [12/10/2026-07:46:51] [TRT] [V] Registering layer: ONNXTRT_ShapeShuffle required by ONNX-TRT
 [12/10/2026-07:46:51] [TRT] [V] Registering layer: node_view for ONNX node: node_view
 [12/10/2026-07:46:51] [TRT] [V] Registering tensor: view for ONNX tensor: view
-[12/10/2026-07:46:51] [TRT] [V] node_view [Reshape] outputs: [view -> (-1, 3136)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_view [Reshape] outputs: [view -> (-1, 3136)[FLOAT]],
 [12/10/2026-07:46:51] [TRT] [V] Static check for parsing node: node_linear [Gemm]
 [12/10/2026-07:46:51] [TRT] [V] Parsing node: node_linear [Gemm]
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: view
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: gemm1.weight
 [12/10/2026-07:46:51] [TRT] [V] Searching for input: gemm1.bias
-[12/10/2026-07:46:51] [TRT] [V] node_linear [Gemm] inputs: [view -> (-1, 3136)[FLOAT]], [gemm1.weight -> (1024, 3136)[FLOAT]], [gemm1.bias -> (1024)[FLOAT]], 
+[12/10/2026-07:46:51] [TRT] [V] node_linear [Gemm] inputs: [view -> (-1, 3136)[FLOAT]], [gemm1.weight -> (1024, 3136)[FLOAT]], [gemm1.bias -> (1024)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: gemm1.weight required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Using opA: 0 opB: 1
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: node_linear for ONNX node: node_linear
@@ -99,20 +99,20 @@
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_Broadcast required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: node_linear_1 for ONNX node: node_linear
 [12/10/2026-07:46:52] [TRT] [V] Registering tensor: linear for ONNX tensor: linear
-[12/10/2026-07:46:52] [TRT] [V] node_linear [Gemm] outputs: [linear -> (-1, 1024)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_linear [Gemm] outputs: [linear -> (-1, 1024)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Static check for parsing node: node_relu_2 [Relu]
 [12/10/2026-07:46:52] [TRT] [V] Parsing node: node_relu_2 [Relu]
 [12/10/2026-07:46:52] [TRT] [V] Searching for input: linear
-[12/10/2026-07:46:52] [TRT] [V] node_relu_2 [Relu] inputs: [linear -> (-1, 1024)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_relu_2 [Relu] inputs: [linear -> (-1, 1024)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: node_relu_2 for ONNX node: node_relu_2
 [12/10/2026-07:46:52] [TRT] [V] Registering tensor: relu_2 for ONNX tensor: relu_2
-[12/10/2026-07:46:52] [TRT] [V] node_relu_2 [Relu] outputs: [relu_2 -> (-1, 1024)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_relu_2 [Relu] outputs: [relu_2 -> (-1, 1024)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Static check for parsing node: node_linear_1 [Gemm]
 [12/10/2026-07:46:52] [TRT] [V] Parsing node: node_linear_1 [Gemm]
 [12/10/2026-07:46:52] [TRT] [V] Searching for input: relu_2
 [12/10/2026-07:46:52] [TRT] [V] Searching for input: gemm2.weight
 [12/10/2026-07:46:52] [TRT] [V] Searching for input: gemm2.bias
-[12/10/2026-07:46:52] [TRT] [V] node_linear_1 [Gemm] inputs: [relu_2 -> (-1, 1024)[FLOAT]], [gemm2.weight -> (10, 1024)[FLOAT]], [gemm2.bias -> (10)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_linear_1 [Gemm] inputs: [relu_2 -> (-1, 1024)[FLOAT]], [gemm2.weight -> (10, 1024)[FLOAT]], [gemm2.bias -> (10)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: gemm2.weight required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Using opA: 0 opB: 1
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: node_linear_1_2 for ONNX node: node_linear_1
@@ -121,28 +121,28 @@
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_Broadcast_4 required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: node_linear_1_5 for ONNX node: node_linear_1
 [12/10/2026-07:46:52] [TRT] [V] Registering tensor: y_6 for ONNX tensor: y
-[12/10/2026-07:46:52] [TRT] [V] node_linear_1 [Gemm] outputs: [y -> (-1, 10)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_linear_1 [Gemm] outputs: [y -> (-1, 10)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Static check for parsing node: node_softmax [Softmax]
 [12/10/2026-07:46:52] [TRT] [V] Parsing node: node_softmax [Softmax]
 [12/10/2026-07:46:52] [TRT] [V] Searching for input: y
-[12/10/2026-07:46:52] [TRT] [V] node_softmax [Softmax] inputs: [y -> (-1, 10)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_softmax [Softmax] inputs: [y -> (-1, 10)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: node_softmax for ONNX node: node_softmax
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_ShapeTensor required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_castHelper required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_ShapeShuffle_7 required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Registering tensor: softmax for ONNX tensor: softmax
-[12/10/2026-07:46:52] [TRT] [V] node_softmax [Softmax] outputs: [softmax -> (-1, 10)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_softmax [Softmax] outputs: [softmax -> (-1, 10)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Static check for parsing node: node_argmax [ArgMax]
 [12/10/2026-07:46:52] [TRT] [V] Parsing node: node_argmax [ArgMax]
 [12/10/2026-07:46:52] [TRT] [V] Searching for input: softmax
-[12/10/2026-07:46:52] [TRT] [V] node_argmax [ArgMax] inputs: [softmax -> (-1, 10)[FLOAT]], 
+[12/10/2026-07:46:52] [TRT] [V] node_argmax [ArgMax] inputs: [softmax -> (-1, 10)[FLOAT]],
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: node_argmax for ONNX node: node_argmax
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_castHelper_8 required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Original shape: (_, 1), squeezing to: (_,)
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_squeezeTensor required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Registering layer: ONNXTRT_castHelper_9 required by ONNX-TRT
 [12/10/2026-07:46:52] [TRT] [V] Registering tensor: z_10 for ONNX tensor: z
-[12/10/2026-07:46:52] [TRT] [V] node_argmax [ArgMax] outputs: [z -> (-1)[INT64]], 
+[12/10/2026-07:46:52] [TRT] [V] node_argmax [ArgMax] outputs: [z -> (-1)[INT64]],
 [12/10/2026-07:46:52] [TRT] [V] Marking y_6 as output: y
 [12/10/2026-07:46:52] [TRT] [V] Marking z_10 as output: z
 [12/10/2026-07:46:52] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
@@ -442,29 +442,29 @@
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Autotuning op node_max_pool2d: [ONNX Layer: node_max_pool2d]
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Sorted table of all evaluated tactics:
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) tactic_id, cost(in ms), cost/fastest_cost, prediction_correlation, kernel_name, tactic_hash, tunable_parameter
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   21, 0.0018432, 1.00000, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_3D, 0x5f6ef706a7d48, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   18, 0.0019456, 1.05556, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_2D, 0x3ea57a4823c16, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   22, 0.0020480, 1.11111, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NHWC_Max_CAlign4, 0x43ba9dabdf34a, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   19, 0.0021504, 1.16667, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_2D, 0x5914f00bac43d, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    3, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll5_tThreads256, 0x64133401b7661, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    5, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll2_tThreads256, 0x3125f8c13a9d2, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    6, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll4_tThreads128, 0x2b972e93e988c, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    7, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll1_tThreads256, 0x64442bb905df7, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    8, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll3_tThreads256, 0x55f94868fec17, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   12, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll1_tThreads128, 0x583fed2d953ce, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   13, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll2_tThreads128, 0x2bf45d2716a13, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   14, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll3_tThreads128, 0x30155589e9e55, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   15, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll5_tThreads128, 0x54142aab23da0, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   16, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll6_tThreads128, 0x333c1acc675f0, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   17, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll7_tThreads128, 0x5eca1335acc0f, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   20, 0.0023520, 1.27604, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_3D, 0x417b0a9684bce, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    2, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll8_tThreads128, 0x5294701e65a66, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    4, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll6_tThreads256, 0x3ea857c248ca8, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    9, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll4_tThreads256, 0x38045e9a41a05, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   10, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll7_tThreads256, 0x67337ba2c9574, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   11, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll8_tThreads256, 0x2d029e3b7d3f6, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    1, 0.0029184, 1.58333, 0.00000, sm50_xmma_pooling_nd_NCDHW_kMAX_kGENERIC_3D_POOLING_MODE_kFLOAT_0, 0x4fe9b6f87bdcf, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    0, 0.0032256, 1.75000, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Max, 0x2a5c87ca5f512, 
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   21, 0.0018432, 1.00000, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_3D, 0x5f6ef706a7d48,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   18, 0.0019456, 1.05556, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_2D, 0x3ea57a4823c16,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   22, 0.0020480, 1.11111, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NHWC_Max_CAlign4, 0x43ba9dabdf34a,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   19, 0.0021504, 1.16667, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_2D, 0x5914f00bac43d,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    3, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll5_tThreads256, 0x64133401b7661,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    5, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll2_tThreads256, 0x3125f8c13a9d2,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    6, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll4_tThreads128, 0x2b972e93e988c,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    7, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll1_tThreads256, 0x64442bb905df7,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    8, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll3_tThreads256, 0x55f94868fec17,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   12, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll1_tThreads128, 0x583fed2d953ce,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   13, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll2_tThreads128, 0x2bf45d2716a13,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   14, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll3_tThreads128, 0x30155589e9e55,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   15, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll5_tThreads128, 0x54142aab23da0,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   16, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll6_tThreads128, 0x333c1acc675f0,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   17, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll7_tThreads128, 0x5eca1335acc0f,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   20, 0.0023520, 1.27604, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_3D, 0x417b0a9684bce,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    2, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll8_tThreads128, 0x5294701e65a66,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    4, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll6_tThreads256, 0x3ea857c248ca8,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    9, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll4_tThreads256, 0x38045e9a41a05,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   10, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll7_tThreads256, 0x67337ba2c9574,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   11, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll8_tThreads256, 0x2d029e3b7d3f6,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    1, 0.0029184, 1.58333, 0.00000, sm50_xmma_pooling_nd_NCDHW_kMAX_kGENERIC_3D_POOLING_MODE_kFLOAT_0, 0x4fe9b6f87bdcf,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    0, 0.0032256, 1.75000, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Max, 0x2a5c87ca5f512,
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Autotuning op node_conv2d_1: [ONNX Layer: node_conv2d_1][ONNX Layer: node_relu_1]
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Sorted table of all evaluated tactics:
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) tactic_id, cost(in ms), cost/fastest_cost, prediction_correlation, kernel_name, tactic_hash, tunable_parameter, conv_w2c_input_fold
@@ -531,92 +531,92 @@
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Autotuning op node_max_pool2d_1: [ONNX Layer: node_max_pool2d_1]
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Sorted table of all evaluated tactics:
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) tactic_id, cost(in ms), cost/fastest_cost, prediction_correlation, kernel_name, tactic_hash, tunable_parameter
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   21, 0.0018432, 1.00000, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_3D, 0x34b4be4590e22, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   18, 0.0019456, 1.05556, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_2D, 0x492597e01a7b1, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   22, 0.0020480, 1.11111, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NHWC_Max_CAlign4, 0x3b134e221d14a, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   19, 0.0021472, 1.16493, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_2D, 0x4b2ac6ecc9fb5, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    8, 0.0021504, 1.16667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll3_tThreads256, 0x5df44d2649478, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   20, 0.0021504, 1.16667, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_3D, 0x51c720d52c859, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   13, 0.0022992, 1.24740, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll2_tThreads128, 0x2e7f8fa45dfa1, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    3, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll5_tThreads256, 0x374460b27348a, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    5, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll2_tThreads256, 0x603b07fb1a870, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    6, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll4_tThreads128, 0x5d499f0b1a180, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    9, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll4_tThreads256, 0x47d646c64b179, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   14, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll3_tThreads128, 0x3cfb4c1cd2382, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   15, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll5_tThreads128, 0x6367aaa295356, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    4, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll6_tThreads256, 0x2ab7ad26d1a7a, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    7, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll1_tThreads256, 0x63f9a7811f146, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   11, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll8_tThreads256, 0x3d2df32088d2e, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   12, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll1_tThreads128, 0x3b5bd48cd7244, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   16, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll6_tThreads128, 0x40be3ca411667, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   17, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll7_tThreads128, 0x2a24619b830de, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    2, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll8_tThreads128, 0x57b495166bb0d, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   10, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll7_tThreads256, 0x50434c7e754cf, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    1, 0.0029184, 1.58333, 0.00000, sm50_xmma_pooling_nd_NCDHW_kMAX_kGENERIC_3D_POOLING_MODE_kFLOAT_0, 0x32ba8b5d676f3, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    0, 0.0032256, 1.75000, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Max, 0x4deb8bfdd8c0b, 
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   21, 0.0018432, 1.00000, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_3D, 0x34b4be4590e22,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   18, 0.0019456, 1.05556, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_PROPAGATE_NAN_2D, 0x492597e01a7b1,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   22, 0.0020480, 1.11111, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NHWC_Max_CAlign4, 0x3b134e221d14a,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   19, 0.0021472, 1.16493, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_2D, 0x4b2ac6ecc9fb5,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    8, 0.0021504, 1.16667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll3_tThreads256, 0x5df44d2649478,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   20, 0.0021504, 1.16667, 0.00000, sm50_xmma_pooling_max_nhwc_FP32FP32_WINDOWSIZE_0_NOT_PROPAGATE_NAN_3D, 0x51c720d52c859,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   13, 0.0022992, 1.24740, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll2_tThreads128, 0x2e7f8fa45dfa1,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    3, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll5_tThreads256, 0x374460b27348a,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    5, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll2_tThreads256, 0x603b07fb1a870,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    6, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll4_tThreads128, 0x5d499f0b1a180,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    9, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll4_tThreads256, 0x47d646c64b179,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   14, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll3_tThreads128, 0x3cfb4c1cd2382,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   15, 0.0023040, 1.25000, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll5_tThreads128, 0x6367aaa295356,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    4, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll6_tThreads256, 0x2ab7ad26d1a7a,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    7, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll1_tThreads256, 0x63f9a7811f146,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   11, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll8_tThreads256, 0x3d2df32088d2e,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   12, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll1_tThreads128, 0x3b5bd48cd7244,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   16, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll6_tThreads128, 0x40be3ca411667,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   17, 0.0024576, 1.33333, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll7_tThreads128, 0x2a24619b830de,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    2, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ16_tR2_tS2_tU2_tV2_tUnroll8_tThreads128, 0x57b495166bb0d,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   10, 0.0026112, 1.41667, 0.00000, sm50_xmma_pooling_tiled_FP32NCHW_kMAX_tP2_tQ32_tR2_tS2_tU2_tV2_tUnroll7_tThreads256, 0x50434c7e754cf,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    1, 0.0029184, 1.58333, 0.00000, sm50_xmma_pooling_nd_NCDHW_kMAX_kGENERIC_3D_POOLING_MODE_kFLOAT_0, 0x32ba8b5d676f3,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    0, 0.0032256, 1.75000, 0.00000, sm50_xmma_pooling_fw_4d_FP32FP32NCHW_Max, 0x4deb8bfdd8c0b,
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Autotuning op node_linear: [ONNX Layer: node_linear][ONNX Layer: node_relu_2]
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) Sorted table of all evaluated tactics:
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) tactic_id, cost(in ms), cost/fastest_cost, prediction_correlation, kernel_name, tactic_hash, tunable_parameter
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    8, 0.0052224, 1.00000, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param4x32x32_strided_unit_stride, 0x4b9ef35ad8721, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    0, 0.0058368, 1.11765, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x32x32_strided_unit_stride, 0x5c6c62dcbe95d, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    7, 0.0074752, 1.43137, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param8x32x32_strided_unit_stride, 0x38ea0fde9bb4e, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    5, 0.0079872, 1.52941, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x8x8_strided_unit_stride, 0x4090907df7451, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   30, 0.0089088, 1.70588, 1.44033, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x40c75f4db4558, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   51, 0.0089088, 1.70588, 1.54271, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x2e07f9c91191d, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   54, 0.0093184, 1.78431, 1.50778, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x5bf564b5d147a, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   42, 0.0097280, 1.86275, 1.39285, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4270ca2b1b249, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   49, 0.0101376, 1.94118, 1.35311, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4ef74b9027e04, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   34, 0.0103424, 1.98039, 1.25639, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x5f7000614035e, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   29, 0.0104448, 2.00000, 1.22733, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x44646b7f27b4f, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   41, 0.0104448, 2.00000, 1.29603, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4336ba3393b55, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   50, 0.0104448, 2.00000, 1.31465, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3e452ee032199, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   21, 0.0111616, 2.13725, 1.07611, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3c6faa5b59163, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   43, 0.0121856, 2.33333, 1.11697, sm86_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x8, 0x2cd241d5839a3, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   33, 0.0124928, 2.39216, 1.03913, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x54d7dc7948946, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   47, 0.0124928, 2.39216, 1.09698, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x6836ebc937ef4, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   36, 0.0125952, 2.41177, 1.04667, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x2c37b9f92f122, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   53, 0.0125952, 2.41177, 1.10455, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x360bbea8a365f, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   27, 0.0128000, 2.45098, 0.99237, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3fcf42f45052e, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    2, 0.0138240, 2.64706, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param32x4x4_strided_unit_stride, 0x38d3caf276b8c, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   13, 0.0152576, 2.92157, 0.71141, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x42aa5eddc361d, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   19, 0.0152576, 2.92157, 0.76607, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4ff532ba45f59, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   32, 0.0152576, 2.92157, 0.84838, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2ff939ea4d97c, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   22, 0.0156704, 3.00061, 0.76652, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5fdda9aad7793, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   28, 0.0162816, 3.11765, 0.78325, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x530b0b6f47bdf, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   57, 0.0164864, 3.15686, 0.85768, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5559f71f22e3c, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   48, 0.0173056, 3.31373, 0.79207, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x2dcb0fbde2387, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   59, 0.0180224, 3.45098, 0.78537, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x47ff83ee66600, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   15, 0.0181248, 3.47059, 0.61780, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4953098015a9d, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   38, 0.0181248, 3.47059, 0.74220, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x48e90d7ac6e8b, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   35, 0.0188416, 3.60784, 0.69901, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4847028860d32, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   24, 0.0190464, 3.64706, 0.65079, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x40dfa7d1bacc1, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   52, 0.0194560, 3.72549, 0.71439, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3bf2318ff42c8, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    1, 0.0206848, 3.96078, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param64x8x8_strided_unit_stride, 0x43f5eb20a0910, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   18, 0.0206848, 3.96078, 0.56497, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x49c1a20478f8c, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   31, 0.0206848, 3.96078, 0.62567, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x29c35a1161fd3, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   37, 0.0206848, 3.96078, 0.65024, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4d924ea4265e3, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   45, 0.0224224, 4.29351, 0.60813, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x62918994d0241, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   40, 0.0232448, 4.45098, 0.57897, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x51a47ddd8913f, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   56, 0.0232448, 4.45098, 0.60741, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2bd874d11d3bc, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   20, 0.0247776, 4.74449, 0.48468, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5700defbe7e6f, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   12, 0.0247808, 4.74510, 0.43793, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4301dc68397a0, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   39, 0.0247808, 4.74510, 0.54297, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x47ef6f0e42a35, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   55, 0.0247808, 4.74510, 0.56964, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2e2f1403a93ac, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    6, 0.0267264, 5.11765, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x8x1_strided_unit_stride, 0x43d46362191d0, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   58, 0.0272384, 5.21569, 0.51954, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x39e7be54a3295, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   17, 0.0287744, 5.50980, 0.39376, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5df7d104ad832, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   26, 0.0293888, 5.62745, 0.42682, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x441989b51c634, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   16, 0.0294912, 5.64706, 0.38412, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x52028da565e8f, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   25, 0.0307200, 5.88235, 0.40824, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2f343a8ba473c, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   11, 0.0320512, 6.13725, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param4x32x1_strided_unit_stride, 0x4dfcc20b2d409, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   46, 0.0329728, 6.31373, 0.41534, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x56f9b0adaeac2, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   44, 0.0411648, 7.88235, 0.33118, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5348639693b90, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   10, 0.0420864, 8.05882, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param8x32x1_strided_unit_stride, 0x560ff2b4f7eff, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   14, 0.0456704, 8.74510, 0.24513, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x345a069f22656, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    3, 0.0458752, 8.78431, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param32x4x1_strided_unit_stride, 0x649a649a21d26, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   23, 0.0473088, 9.05882, 0.26195, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4fb78a2f81ab4, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    9, 0.0846848, 16.21569, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param64x2x1_strided_unit_stride, 0x3ce727d562647, 
-[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    4, 0.1044480, 20.00000, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param64x8x1_strided_unit_stride, 0x614b07179dddb, 
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    8, 0.0052224, 1.00000, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param4x32x32_strided_unit_stride, 0x4b9ef35ad8721,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    0, 0.0058368, 1.11765, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x32x32_strided_unit_stride, 0x5c6c62dcbe95d,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    7, 0.0074752, 1.43137, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param8x32x32_strided_unit_stride, 0x38ea0fde9bb4e,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    5, 0.0079872, 1.52941, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x8x8_strided_unit_stride, 0x4090907df7451,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   30, 0.0089088, 1.70588, 1.44033, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x40c75f4db4558,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   51, 0.0089088, 1.70588, 1.54271, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x2e07f9c91191d,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   54, 0.0093184, 1.78431, 1.50778, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x5bf564b5d147a,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   42, 0.0097280, 1.86275, 1.39285, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4270ca2b1b249,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   49, 0.0101376, 1.94118, 1.35311, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4ef74b9027e04,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   34, 0.0103424, 1.98039, 1.25639, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x5f7000614035e,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   29, 0.0104448, 2.00000, 1.22733, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x44646b7f27b4f,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   41, 0.0104448, 2.00000, 1.29603, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4336ba3393b55,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   50, 0.0104448, 2.00000, 1.31465, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3e452ee032199,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   21, 0.0111616, 2.13725, 1.07611, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3c6faa5b59163,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   43, 0.0121856, 2.33333, 1.11697, sm86_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x8, 0x2cd241d5839a3,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   33, 0.0124928, 2.39216, 1.03913, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x54d7dc7948946,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   47, 0.0124928, 2.39216, 1.09698, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x6836ebc937ef4,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   36, 0.0125952, 2.41177, 1.04667, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x2c37b9f92f122,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   53, 0.0125952, 2.41177, 1.10455, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x360bbea8a365f,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   27, 0.0128000, 2.45098, 0.99237, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3fcf42f45052e,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    2, 0.0138240, 2.64706, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param32x4x4_strided_unit_stride, 0x38d3caf276b8c,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   13, 0.0152576, 2.92157, 0.71141, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x42aa5eddc361d,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   19, 0.0152576, 2.92157, 0.76607, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4ff532ba45f59,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   32, 0.0152576, 2.92157, 0.84838, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2ff939ea4d97c,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   22, 0.0156704, 3.00061, 0.76652, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5fdda9aad7793,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   28, 0.0162816, 3.11765, 0.78325, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x530b0b6f47bdf,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   57, 0.0164864, 3.15686, 0.85768, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5559f71f22e3c,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   48, 0.0173056, 3.31373, 0.79207, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x2dcb0fbde2387,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   59, 0.0180224, 3.45098, 0.78537, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x47ff83ee66600,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   15, 0.0181248, 3.47059, 0.61780, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4953098015a9d,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   38, 0.0181248, 3.47059, 0.74220, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x48e90d7ac6e8b,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   35, 0.0188416, 3.60784, 0.69901, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x4847028860d32,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   24, 0.0190464, 3.64706, 0.65079, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x40dfa7d1bacc1,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   52, 0.0194560, 3.72549, 0.71439, sm80_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x3bf2318ff42c8,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    1, 0.0206848, 3.96078, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param64x8x8_strided_unit_stride, 0x43f5eb20a0910,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   18, 0.0206848, 3.96078, 0.56497, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x49c1a20478f8c,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   31, 0.0206848, 3.96078, 0.62567, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x29c35a1161fd3,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   37, 0.0206848, 3.96078, 0.65024, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4d924ea4265e3,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   45, 0.0224224, 4.29351, 0.60813, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x62918994d0241,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   40, 0.0232448, 4.45098, 0.57897, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x51a47ddd8913f,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   56, 0.0232448, 4.45098, 0.60741, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2bd874d11d3bc,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   20, 0.0247776, 4.74449, 0.48468, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5700defbe7e6f,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   12, 0.0247808, 4.74510, 0.43793, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4301dc68397a0,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   39, 0.0247808, 4.74510, 0.54297, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x47ef6f0e42a35,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   55, 0.0247808, 4.74510, 0.56964, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2e2f1403a93ac,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    6, 0.0267264, 5.11765, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param16x8x1_strided_unit_stride, 0x43d46362191d0,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   58, 0.0272384, 5.21569, 0.51954, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x39e7be54a3295,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   17, 0.0287744, 5.50980, 0.39376, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5df7d104ad832,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   26, 0.0293888, 5.62745, 0.42682, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x441989b51c634,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   16, 0.0294912, 5.64706, 0.38412, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x52028da565e8f,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   25, 0.0307200, 5.88235, 0.40824, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x2f343a8ba473c,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   11, 0.0320512, 6.13725, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param4x32x1_strided_unit_stride, 0x4dfcc20b2d409,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   46, 0.0329728, 6.31373, 0.41534, sm80_xmma_gemm_f32f32_tf32f32_f32_tn_n_tilesize32x32x64_stage3_warpsize2x1x2_tensor16x8x8, 0x56f9b0adaeac2,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   44, 0.0411648, 7.88235, 0.33118, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x64x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x5348639693b90,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   10, 0.0420864, 8.05882, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param8x32x1_strided_unit_stride, 0x560ff2b4f7eff,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   14, 0.0456704, 8.74510, 0.24513, sm80_xmma_gemm_f32f32_f32f32_f32_nn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x345a069f22656,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    3, 0.0458752, 8.78431, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param32x4x1_strided_unit_stride, 0x649a649a21d26,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)   23, 0.0473088, 9.05882, 0.26195, sm80_xmma_gemm_f32f32_f32f32_f32_tn_n_tilesize32x32x8_stage3_warpsize1x2x1_ffma_aligna4_alignc4, 0x4fb78a2f81ab4,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    9, 0.0846848, 16.21569, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param64x2x1_strided_unit_stride, 0x3ce727d562647,
+[12/10/2026-07:46:56] [TRT] [V]  (foreignNode)    4, 0.1044480, 20.00000, 0.00000, sm50_xmma_cublas_gemvx_f32f32_f32_f32_tn_n_int32_unit_n_launch_param64x8x1_strided_unit_stride, 0x614b07179dddb,
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) (Sparsity) Found 0 layer(s) eligible to use sparse tactics:
 [12/10/2026-07:46:56] [TRT] [V]  (foreignNode) (Sparsity) Chose 0 layer(s) using sparse tactics:
 [12/10/2026-07:46:56] [TRT] [V] Subgraph compilation completed in 3.354 seconds.

@@ -44,26 +44,26 @@ W1210 08:05:53.128000 138467 torch/fx/experimental/symbolic_shapes.py:9273] Unab
 def forward(self, arg0_1: "f32[64, 64]", arg1_1: "f32[64]", arg2_1: "f32[8, 64]"):
     # File: /usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py:134 in forward, code: return F.linear(input, self.weight, self.bias)
     linear: "f32[8, 64]" = torch.ops.aten.linear.default(arg2_1, arg0_1, arg1_1);  arg2_1 = arg0_1 = arg1_1 = None
-    
+
     # File: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/06-DLFrameworkTRT/Torch-TensorRT/TorchCompileBackend/main.py:77 in forward, code: if y.sum() > 0:
     sum_1: "f32[]" = torch.ops.aten.sum.default(linear);  linear = None
     gt: "b8[]" = torch.ops.aten.gt.Scalar(sum_1, 0);  sum_1 = None
     ne: "b8[]" = torch.ops.aten.ne.Scalar(gt, 0);  gt = None
     item: "Sym(Eq(u0, 1))" = torch.ops.aten.item.default(ne);  ne = item = None
-    
+
 
 
 
 def forward(self, arg0_1: "f32[64, 64]", arg1_1: "f32[64]", arg2_1: "f32[8, 64]"):
     # File: /usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py:134 in forward, code: return F.linear(input, self.weight, self.bias)
     linear: "f32[8, 64]" = torch.ops.aten.linear.default(arg2_1, arg0_1, arg1_1);  arg2_1 = arg0_1 = arg1_1 = None
-    
+
     # File: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/06-DLFrameworkTRT/Torch-TensorRT/TorchCompileBackend/main.py:77 in forward, code: if y.sum() > 0:
     sum_1: "f32[]" = torch.ops.aten.sum.default(linear);  linear = None
     gt: "b8[]" = torch.ops.aten.gt.Scalar(sum_1, 0);  sum_1 = None
     ne: "b8[]" = torch.ops.aten.ne.Scalar(gt, 0);  gt = None
     item: "Sym(Eq(u0, 1))" = torch.ops.aten.item.default(ne);  ne = item = None
-    
+
 WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
 WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
 WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.

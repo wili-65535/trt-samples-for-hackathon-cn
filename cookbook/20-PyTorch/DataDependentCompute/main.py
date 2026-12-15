@@ -2,22 +2,21 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import sys
-import tempfile
+import os
 from pathlib import Path
 
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from utils import print_environment
+from utils import print_environment, compiler_cache_environment, reset_output_directory
 
 CAPACITY = 4
 
-
 class CompactRows(torch.nn.Module):
+
     def forward(self, x):
         indices = torch.nonzero(x[:, 0] > 0).squeeze(1)
         return x.index_select(0, indices).square()
-
 
 def compact_padded(x):
     mask = x[:, 0] > 0
@@ -26,7 +25,6 @@ def compact_padded(x):
     buffer = torch.where(indices[:, None] >= 0, rows, 0)
     return buffer, mask.sum()
 
-
 def check_variable_output(name, run, inputs, references):
     shapes = []
     for x, expected in zip(inputs, references):
@@ -34,7 +32,6 @@ def check_variable_output(name, run, inputs, references):
         torch.testing.assert_close(output, expected, rtol=0, atol=0)
         shapes.append(tuple(output.shape))
     print(f"{name}: output shapes={shapes}, parity=PASS")
-
 
 def check_cuda_graph(model, inputs, references):
     static_input = inputs[0].clone()
@@ -68,9 +65,10 @@ def check_cuda_graph(model, inputs, references):
         torch.testing.assert_close(result, expected, rtol=0, atol=0)
         print(f"CUDA Graph: buffer shape={tuple(buffer.shape)}, count={total}, result={route}, parity=PASS")
 
-
 @torch.inference_mode()
 def main():
+    output_dir = reset_output_directory(Path(__file__).resolve().parent / "output")
+    os.environ.update(compiler_cache_environment(output_dir))
     print_environment()
     selected_rows = ((), (1, 4), (0, 2, 3, 5), (0, 1, 2, 3, 4, 5))
     scores = torch.tensor(
@@ -88,18 +86,17 @@ def main():
     compiled = torch.compile(model, fullgraph=True, dynamic=False)
     check_variable_output("torch.compile", compiled, inputs, references)
 
-    exported = torch.export.export(model, (inputs[1],))
+    exported = torch.export.export(model, (inputs[1], ))
     print(f"torch.export range constraints: {exported.range_constraints}")
     check_variable_output("ExportedProgram", exported.module(), inputs, references)
-    with tempfile.TemporaryDirectory(prefix="aoti-data-dependent-") as directory:
-        package = Path(directory) / "model.pt2"
-        torch._inductor.aoti_compile_and_package(exported, package_path=str(package))
-        loaded = torch._inductor.aoti_load_package(str(package))
-        check_variable_output("AOTInductor", loaded, inputs, references)
+
+    package = output_dir / "model.pt2"
+    torch._inductor.aoti_compile_and_package(exported, package_path=str(package))
+    loaded = torch._inductor.aoti_load_package(str(package))
+    check_variable_output("AOTInductor", loaded, inputs, references)
 
     check_cuda_graph(model, inputs, references)
     print("Finish")
-
 
 if __name__ == "__main__":
     main()

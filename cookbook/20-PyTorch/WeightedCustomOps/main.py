@@ -1,24 +1,23 @@
 # Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES.
 # SPDX-License-Identifier: Apache-2.0
 
+import os
 import sys
 from multiprocessing import get_context
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import torch
 from torch import nn
 from torch.profiler import ProfilerActivity, profile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from utils import GraphReplay, print_environment, time_block
+from utils import GraphReplay, print_environment, time_block, compiler_cache_environment, reset_output_directory
 
 BATCH = 13
 INPUT_SIZE = 19
 CHANNELS = 67
 OUTPUT_SIZE = 11
 KINDS = ("triton", "cuda")
-
 
 class WeightedModel(nn.Module):
 
@@ -40,19 +39,16 @@ class WeightedModel(nn.Module):
             hidden = hidden * self.weight + self.bias
         return self.head(torch.nn.functional.silu(hidden))
 
-
 def verify(label, run, inputs, expected):
     for x, reference in zip(inputs, expected):
         torch.testing.assert_close(run(x), reference, rtol=1e-5, atol=1e-6)
     print(f"{label}: both inputs passed")
-
 
 def train_gradients(model, run, example):
     model.zero_grad(set_to_none=True)
     x = example.detach().clone().requires_grad_()
     run(x).square().mean().backward()
     return (x.grad, *(parameter.grad for parameter in model.parameters()))
-
 
 def verify_gradients(kind, model, baseline, example):
     reference = train_gradients(baseline, baseline, example)
@@ -62,7 +58,6 @@ def verify_gradients(kind, model, baseline, example):
         assert all(grad is not None for grad in result)
         torch.testing.assert_close(result, reference, rtol=1e-5, atol=1e-6)
         print(f"{kind} {label} backward: input and all parameters passed")
-
 
 def verify_auto_graph(kind, model, inputs, expected):
     compiled = torch.compile(model, fullgraph=True, dynamic=False, mode="reduce-overhead")
@@ -77,7 +72,6 @@ def verify_auto_graph(kind, model, inputs, expected):
         torch.cuda.synchronize()
     launches = sum("cudagraphlaunch" in event.name.lower() for event in profiler.events())
     print(f"{kind} reduce-overhead: both inputs passed, CUDA Graph launches={launches}")
-
 
 @torch.inference_mode()
 def verify_inference(kind, model, inputs, expected, directory):
@@ -102,7 +96,6 @@ def verify_inference(kind, model, inputs, expected, directory):
     with time_block(f"{kind} AOTI compile and package"):
         torch._inductor.aoti_compile_and_package(exported, package_path=str(directory / f"{kind}-aoti.pt2"))
 
-
 @torch.inference_mode()
 def run_packages(directory, library_path):
     data = torch.load(directory / "requests.pt", map_location="cuda", weights_only=True)
@@ -115,8 +108,10 @@ def run_packages(directory, library_path):
         verify(f"{kind} AOTI in fresh process", package, data["inputs"], data["expected"])
         verify(f"{kind} AOTI + manual CUDA Graph", GraphReplay(package, data["inputs"][0]), data["inputs"], data["expected"])
 
-
 def main():
+    directory = reset_output_directory(Path(__file__).resolve().parent / "output")
+    os.environ.update(compiler_cache_environment(directory))
+
     from operators import build_cuda_operator
     from triton_kernel import demonstrate_triton_kernel
 
@@ -130,24 +125,22 @@ def main():
     inputs = [torch.randn(BATCH, INPUT_SIZE, device="cuda") for _ in range(2)]
     with torch.no_grad():
         expected = [baseline(x) for x in inputs]
-    with TemporaryDirectory(prefix="cookbook-weighted-custom-ops-") as temporary:
-        directory = Path(temporary)
-        with time_block("Build and register CUDA extension"):
-            library_path = build_cuda_operator(directory)
-        for kind in KINDS:
-            model = WeightedModel(kind).eval().cuda()
-            model.load_state_dict(baseline.state_dict())
-            verify_gradients(kind, model, baseline, inputs[0])
-            verify_inference(kind, model, inputs, expected, directory)
 
-        torch.save({"inputs": inputs, "expected": expected}, directory / "requests.pt")
-        process = get_context("spawn").Process(target=run_packages, args=(directory, library_path))
-        process.start()
-        process.join()
-        if process.exitcode != 0:
-            raise RuntimeError(f"AOTI validation exited with code {process.exitcode}")
+    with time_block("Build and register CUDA extension"):
+        library_path = build_cuda_operator(directory)
+    for kind in KINDS:
+        model = WeightedModel(kind).eval().cuda()
+        model.load_state_dict(baseline.state_dict())
+        verify_gradients(kind, model, baseline, inputs[0])
+        verify_inference(kind, model, inputs, expected, directory)
+
+    torch.save({"inputs": inputs, "expected": expected}, directory / "requests.pt")
+    process = get_context("spawn").Process(target=run_packages, args=(directory, library_path))
+    process.start()
+    process.join()
+    if process.exitcode != 0:
+        raise RuntimeError(f"AOTI validation exited with code {process.exitcode}")
     print("Finish")
-
 
 if __name__ == "__main__":
     main()

@@ -1,66 +1,57 @@
-# 用 CUDA stream 并行计算图的独立分支
+# 用 CUDA stream 并行计算双塔模型
 
-下面五个例子使用同一个合成模型。输入是 `[batch, 512]` 的 FP16 张量，两路使用独立的随机权重。每路串联四个残差 GEMM，通过 `torch.addmm(x, x, W)` 在一次调用中完成矩阵乘法和残差加法，最后沿特征维拼接为 `[batch, 1024]`。模型有约 210 万个参数，FP16 权重约 4 MiB，运行时现场生成。
+两个 `MnistGatedGemm` 塔读取同一个 BF16 MNIST 图像批次，分别使用独立权重。每塔都有卷积前端、门控残差块、FFN 和额外的 GEMM，输出 10 类概率。最后沿类别维拼接，得到 `[batch, 20]`。选用拼接可以分别核对两个塔的结果。默认测试 batch 1 和 16。
 
-```mermaid
-flowchart LR
-    X["输入 x"] --> L["分支 A · 4 层残差线性变换"]
-    X --> R["分支 B · 4 层残差线性变换"]
-    L --> J["torch.cat"]
-    R --> J
-```
-
-| 独立示例 | 对照 |
-| --- | --- |
-| [Eager](Eager/README.md) | Python 外层用 event 分流，与 eager 单流比较。 |
-| [TorchCompile](TorchCompile/README.md) | 编译完整的 `forward`，比较默认单流和模型内显式双流。 |
-| [AOTIFullGraph](AOTIFullGraph/README.md) | 完整图导出一个包，在调用方 stream 上运行，并比较单流 CUDA Graph replay。 |
-| [AOTIExplicitStreams](AOTIExplicitStreams/README.md) | 显式 stream 和 event 随图编进一个 AOTI 包。 |
-| [AOTISubgraphs](AOTISubgraphs/README.md) | 两路分别导出，外层管理 stream 和 event。比较相同分区串行、并行，以及各自的 CUDA Graph replay。 |
-
-在任一示例目录运行 `python3 main.py`。也可以从 cookbook 根目录用统一 runner 运行这五个例子。
+运行 `python3 main.py` 即可执行全部路线。也可以在 cookbook 根目录运行统一测试。
 
 ```bash
-python3 tests/run_tests.py --include '20-PyTorch/MultiStream/**'
+python3 tests/run_tests.py --case 20-PyTorch/MultiStream
 ```
 
-## 自动分流与显式分流
+| 路线            | 单流对照                       | 双流实现                                               |
+| --------------- | ------------------------------ | ------------------------------------------------------ |
+| Eager           | 在调用方 stream 依次调用两个塔 | Python 外层用两个 CUDA event 分流和汇合                |
+| `torch.compile` | 用 Inductor 编译完整 `forward` | 在模型内显式指定 stream 和 event，再编译完整 `forward` |
+| 整图 AOTI       | 一个包在调用方 stream 运行     | 把显式 stream 和 event 随图编进同一个包，先验证数值    |
+| 拆包 AOTI       | 同一 stream 依次调用两个独立包 | 由 Python 外层将两个包提交到不同 stream                |
+| 手工 CUDA Graph | 捕获整图 AOTI 或拆包单流       | 捕获拆包双流，连同两个 event 一起 replay               |
 
-普通单 GPU 图默认在调用方 stream 上提交。TorchInductor 有编译用户指定的 CUDA stream 和 event 的能力，目前没有公开通用开关，能为任意独立计算分支自动选择 stream 并插入同步。上游仍在讨论这种调度。分布式 collective 与计算重叠是面向通信的优化。 [PyTorch 多 stream 编译介绍](https://www.youtube.com/watch?v=IojVo90wG7o) · [自动调度提案](https://github.com/pytorch/pytorch/issues/189521) · [PyTorch 2.14 发布记录](https://pytorch.org/blog/pytorch-2-14-release-blog/)
+## 分流、同步与抓图
 
-显式双流有两个依赖。调用方 stream 在输入准备好后记录 `ready`，辅助流等待后运行分支 A。调用方同时运行分支 B，之后等辅助流的 `done`，再做拼接或归约。两次等待都只约束相应的 GPU stream，CPU 仍可继续提交。外层调度还用 `record_stream()` 告知 CUDA allocator，辅助流读取了输入，调用方流读取了分支 A 的输出。 [CUDA stream 及张量生命周期](https://docs.pytorch.org/docs/stable/notes/cuda.html#cuda-streams)
+两塔共用输入，调用方在输入就绪后记录 `ready`，辅助流等待后运行左塔。同时，调用方运行右塔，等辅助流记录 `done` 后拼接。外层分流用 `record_stream()` 向 CUDA allocator 标记跨流使用的张量。双流 CUDA Graph 捕获复用相同的 fork/join，replay 在固定地址运行，每次把请求复制到静态输入。每种 replay 都使用独立的 AOTI loader。 [CUDA stream 与捕获语义](https://docs.pytorch.org/docs/2.15/notes/cuda.html#usage-with-multiple-streams)
 
-单包 AOTI 对 stream API 的支持取决于 PyTorch 构建。本机的 AOTI C++ wrapper 拒绝图内的 `wait_stream()`。示例改用显式 `record_event()` 和 `wait_event()`，并在 `forward` 中先创建辅助流，再创建 event。此前在本机把这些对象存成模块成员的探针里，生成代码将分支和 event 放到不同的辅助流。检查生成代码或 GPU trace 可以发现这种同步错误，即使一次小输入对照碰巧通过。 [AOTI C++ wrapper 源码](https://github.com/pytorch/pytorch/blob/main/torch/_inductor/codegen/cpp_wrapper_gpu.py)
+普通单 GPU 编译图默认在调用方 stream 提交。例子的双流路线显式指定了分支位置和依赖。两条流都提交了 kernel 时，可以用 GPU trace 验证实际重叠。
 
-本机首版的单包 AOTI 多层残差图还暴露了两处问题。入口等待被重排到部分辅助流 kernel 之后，且辅助流分支的 Triton 逐元素 kernel 仍收到调用方流。最终示例采用由 ATen 提交的残差 GEMM，并仅在单包对照里把 `reorder_for_locality` 和 `reorder_for_peak_memory` 都设为 `False`。这些是针对已测构建的限制，遇到不同算子或编译器版本时仍要核对 event 与 kernel 的顺序。
+单包 AOTI 在 `forward` 内先创建辅助流，再创建 event，并关闭 `reorder_for_locality` 和 `reorder_for_peak_memory`。NGC 26.09 的 C++ wrapper 将左塔的 ATen 调用放进辅助流，却仍把调用方的 stream 传给左塔的 Triton launcher。示例仅在编译显式双流包时修正该启动参数，编译结束后恢复原代码生成器。两塔继续使用相同模型、精度和 event 依赖。双流 CUDA Graph replay 由拆包路径演示。 [AOTI C++ wrapper 源码](https://github.com/pytorch/pytorch/blob/main/torch/_inductor/codegen/cpp_wrapper_gpu.py)
 
-拆包路径在 Python 外层管理 fork/join。两个包里的计算各自在调用它们的 stream 上执行，因此可以由同一个外层 CUDA Graph 捕获。Replay 使用固定地址，例子每次把请求复制到静态输入并持续持有 AOTI loader。各路 replay 都用独立的 loader 实例。单包 AOTI 的内部辅助流在本机构建中禁止 capture，上游的 AOTI lazy CUDA Graph 模式也列出了 side stream 限制。 [CUDA Graph 多 stream 语义](https://docs.pytorch.org/docs/stable/notes/cuda.html#usage-with-multiple-streams) · [AOTInductor CUDA Graph 限制](https://docs.pytorch.org/docs/main/user_guide/torch_compiler/torch.compiler_aot_inductor.html#running-as-cuda-graphs)
+## Runner pool
 
-## 如何读延迟
+Batch 16 另外验证两个宿主线程分别从自己的 CUDA stream 提交完整请求。程序对比共享的 `num_runners=1` 和 `num_runners=2`，并在加载 API 支持时验证 `use_stream_affinity=True`。这里每次请求仍在一条流上运行。Runner pool 管理同时到达的多个请求，拆包双流降低的是一个请求内部两塔的串行依赖。
 
-每个路线分别验证两个输入的完整输出，随后交替提交这两个请求。程序报告 60 次稳态请求的墙钟 p50 和 p95，计时在调用方 stream 完成时结束，包含 CPU 提交开销以及 replay 的输入拷贝。导出、编译、加载和 capture 在计时窗口之外。默认测试 batch 16 和 1024，用来观察提交开销、event 开销和 GPU 资源争用的影响。
+## 延迟和输出文件
 
-在拆包示例中，比较 `split serial` 和 `split parallel` 可以隔离分流本身的影响。对 replay 再做同样的比较，可以查看减少主机提交之后还剩多少收益。整图与拆包之间还可能出现融合、内存布局和拼接开销的变化。两路确实在不同 stream 上提交，也可能因占用相同的 SM 或带宽而重叠有限。需要确认并发机制时，查看 GPU trace 上两个分支的 kernel 是否在时间上重叠。
+每条路线先验证两个输入的完整输出，再分别预热。正式测量交替提交两个输入，每路记录 60 次请求的墙钟 p50 和 p95。计时结束前同步调用方 stream，包含主机提交、event、拼接及 replay 的输入拷贝。导出、编译、加载、预热和 CUDA Graph 捕获均在计时之前。各 batch 使用各自的 AOTI 包和 CUDA Graph。
+
+比较拆包单流和双流可以隔离分流的影响。再比较两者的 replay，可以观察降低主机提交开销后的变化。整图和拆包之间还会受到算子融合与布局的影响。
+
+中间产物统一写入 `output/`。AOTI 包和 PyTorch profiler trace 按 batch 存放在 `output/batch-*/`，编译缓存分别放在 `output/inductor/` 和 `output/triton/`。在 Perfetto 打开 `streams.json`，可以在对应的 CPU 标记下检查 GPU kernel 所在的 stream 和时间重叠。重跑前重建 `output/`。
 
 ## SM120 实测
 
-RTX PRO 5000（SM120）、PyTorch `2.14.0a0+b2c75dd062.nv26.09`、CUDA 13.4。下表为稳态请求 p50，单位 ms。
+RTX PRO 5000（SM120），PyTorch `2.14.0a0+b2c75dd062.nv26.09`，CUDA 13.4。表中为 p50，单位 ms。完整日志同时记录了 p95 和数值误差。 [测试日志](../../tests/output-sm120/20-PyTorch/MultiStream/log-main.py.two-towers-fixed.log)
 
-| 路线 | Batch 16 | Batch 1024 |
-| --- | ---: | ---: |
-| Eager 单流 | 0.073 | 0.078 |
-| Eager 双流 | 0.091 | 0.096 |
-| torch.compile 单流 | 0.118 | 0.123 |
-| torch.compile 双流 | 0.167 | 0.176 |
-| 同编译配置下的 AOTI 单流 | 0.059 | 0.065 |
-| 单包 AOTI 显式双流 | 0.061 | 0.069 |
-| 默认整图 AOTI | 0.070 | 0.077 |
-| 拆包 AOTI 单流 | 0.076 | 0.082 |
-| 拆包 AOTI 双流 | 0.107 | 0.114 |
-| 默认整图 AOTI replay | 0.037 | 0.055 |
-| 拆包 AOTI 单流 replay | 0.031 | 0.051 |
-| 拆包 AOTI 双流 replay | **0.022** | 0.052 |
+| 路线                     |      Batch 1 |     Batch 16 |
+| ------------------------ | -----------: | -----------: |
+| Eager 单流               |        1.076 |        1.444 |
+| Eager 双流               |        1.093 |        1.465 |
+| `torch.compile` 单流     |        0.412 |        0.474 |
+| `torch.compile` 显式双流 |        0.494 |        0.565 |
+| 整图 AOTI 单流           |        0.245 |        0.319 |
+| 整图 AOTI 显式双流       |        0.254 |        0.335 |
+| 拆包 AOTI 单流           |        0.267 |        0.334 |
+| 拆包 AOTI 双流           |        0.320 |        0.391 |
+| 整图 AOTI replay         |        0.140 |        0.252 |
+| 拆包 AOTI 单流 replay    |        0.130 |        0.242 |
+| 拆包 AOTI 双流 replay    |    **0.093** |    **0.196** |
 
-Batch 16 时，同样两个 AOTI 包做双流 replay，p50 从 0.031 ms 降到 0.022 ms，低约 29%。Batch 1024 时两种拆包 replay 的结果接近。直接双流调用在这组模型上更慢，单包显式双流最接近它自己的单流对照。表格最后六行来自同一次拆包对照运行。 [SM120 测试日志](../../tests/output-sm120/20-PyTorch/MultiStream/)
-
-另外用 PyTorch profiler 记录两档 batch 各一次请求。整图 AOTI 的 kernel 落在一条流，单包显式双流和拆包双流各落在两条流。在这组采样中，只有拆包双流 replay 观测到两条流上的 kernel 同时运行，分别重叠约 5.3 µs 和 23.9 µs。Batch 1024 有重叠仍未降低端到端延迟，说明还需要计入 event、拼接和输入拷贝。 [GPU stream trace 摘要](../../tests/output-sm120/20-PyTorch/MultiStream/log-stream-profile.log)
+整图 AOTI 显式双流通过两档数值校验，最大绝对概率误差分别为 0.0002597 和 0.0003107。Profiler 确认两档均在两条 CUDA stream 上提交 kernel。它的 p50 略高于整图单流。使用相同的两个 AOTI 子包时，双流 replay 相较单流 replay 将 batch 1 和 16 的 p50 分别降低约 28% 和 19%。Runner pool 的 1 和 2 runner 均验证通过。 [GPU trace 摘要](../../tests/output-sm120/20-PyTorch/MultiStream/log-stream-profile.two-towers-fixed.log)

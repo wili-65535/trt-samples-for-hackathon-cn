@@ -70,72 +70,72 @@
 [I] Loading model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/MultiDevice/model-CP.onnx
 [I] ==== ONNX Model ====
     Name: toy_transformer_block | ONNX Opset: 17
-    
+
     ---- 3 Graph Input(s) ----
     {q [dtype=float32, shape=(1, 4, 8)],
      k [dtype=float32, shape=(1, 8, 4)],
      v [dtype=float32, shape=(1, 4, 8)]}
-    
+
     ---- 1 Graph Output(s) ----
     {shard_10 [dtype=float32, shape=()]}
-    
+
     ---- 4 Initializer(s) ----
     {w_o [dtype=float32, shape=(8, 8)],
      w_gate [dtype=float32, shape=(8, 16)],
      w_up [dtype=float32, shape=(8, 16)],
      w_down [dtype=float32, shape=(16, 8)]}
-    
+
     ---- 16 Node(s) ----
     Node 0    | node_qk [Op: MatMul]
         {shard_0 [dtype=float32, shape=()],
          shard_6 [dtype=float32, shape=()]}
          -> {qk}
-    
+
     Node 1    | node_softmax [Op: Softmax]
         {qk}
          -> {attention_weight}
         ---- Attributes ----
         node_softmax.axis = -1
-    
+
     Node 2    | node_context [Op: MatMul]
         {attention_weight,
          shard_8 [dtype=float32, shape=()]}
          -> {context}
-    
+
     Node 3    | node_o_projection [Op: MatMul]
         {context,
          Initializer | w_o [dtype=float32, shape=(8, 8)]}
          -> {attention_out}
-    
+
     Node 4    | node_gate_projection [Op: MatMul]
         {attention_out,
          Initializer | w_gate [dtype=float32, shape=(8, 16)]}
          -> {gate}
-    
+
     Node 5    | node_sigmoid [Op: Sigmoid]
         {gate}
          -> {gate_sigmoid}
-    
+
     Node 6    | node_silu [Op: Mul]
         {gate,
          gate_sigmoid}
          -> {silu}
-    
+
     Node 7    | node_up_projection [Op: MatMul]
         {attention_out,
          Initializer | w_up [dtype=float32, shape=(8, 16)]}
          -> {up}
-    
+
     Node 8    | node_gating [Op: Mul]
         {silu,
          up}
          -> {hidden}
-    
+
     Node 9    | node_down_projection [Op: MatMul]
         {hidden,
          Initializer | w_down [dtype=float32, shape=(16, 8)]}
          -> {y [dtype=float32, shape=(1, 4, 8)]}
-    
+
     Node 10   | shard_1 [Op: DistCollective]
         {q [dtype=float32, shape=(1, 4, 8)]}
          -> {shard_0 [dtype=float32, shape=()]}
@@ -146,7 +146,7 @@
         shard_1.reduce_op = max
         shard_1.collective_operation = reduce_scatter
         shard_1.groups = []
-    
+
     Node 11   | shard_3 [Op: DistCollective]
         {k [dtype=float32, shape=(1, 8, 4)]}
          -> {shard_2 [dtype=float32, shape=()]}
@@ -157,7 +157,7 @@
         shard_3.reduce_op = max
         shard_3.collective_operation = reduce_scatter
         shard_3.groups = []
-    
+
     Node 12   | shard_5 [Op: DistCollective]
         {v [dtype=float32, shape=(1, 4, 8)]}
          -> {shard_4 [dtype=float32, shape=()]}
@@ -168,7 +168,7 @@
         shard_5.reduce_op = max
         shard_5.collective_operation = reduce_scatter
         shard_5.groups = []
-    
+
     Node 13   | shard_7 [Op: DistCollective]
         {shard_2 [dtype=float32, shape=()]}
          -> {shard_6 [dtype=float32, shape=()]}
@@ -179,7 +179,7 @@
         shard_7.reduce_op = none
         shard_7.collective_operation = all_gather
         shard_7.groups = []
-    
+
     Node 14   | shard_9 [Op: DistCollective]
         {shard_4 [dtype=float32, shape=()]}
          -> {shard_8 [dtype=float32, shape=()]}
@@ -190,7 +190,7 @@
         shard_9.reduce_op = none
         shard_9.collective_operation = all_gather
         shard_9.groups = []
-    
+
     Node 15   | shard_11 [Op: DistCollective]
         {y [dtype=float32, shape=(1, 4, 8)]}
          -> {shard_10 [dtype=float32, shape=()]}

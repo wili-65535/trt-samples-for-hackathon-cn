@@ -4,7 +4,6 @@
 import os
 import statistics
 import sys
-import tempfile
 from multiprocessing import get_context
 from pathlib import Path
 from time import perf_counter
@@ -13,7 +12,7 @@ import torch
 from torch.profiler import ProfilerActivity, profile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from utils import MnistGatedGemm, make_input, print_environment, time_block
+from utils import MnistGatedGemm, make_input, print_environment, time_block, compiler_cache_environment, reset_output_directory
 
 BATCH = 16
 SAMPLES = 50
@@ -21,25 +20,21 @@ PACKAGE = "model.pt2"
 PROBABILITY_RTOL = 0.03
 PROBABILITY_ATOL = 0.005
 
-
 def make_workload():
     torch.manual_seed(0)
     model = MnistGatedGemm().eval().cuda().bfloat16()
     x = make_input(BATCH).bfloat16()
     return model, (x, x.neg())
 
-
 @torch.inference_mode()
 def build_package(directory):
-    os.environ["TORCHINDUCTOR_CACHE_DIR"] = str(directory / "aoti-inductor")
-    os.environ["TRITON_CACHE_DIR"] = str(directory / "aoti-triton")
+    os.environ.update(compiler_cache_environment(directory / "aoti"))
     model, inputs = make_workload()
     torch.cuda.synchronize()
     with time_block("AOTI export"):
-        exported = torch.export.export(model, (inputs[0],))
+        exported = torch.export.export(model, (inputs[0], ))
     with time_block("AOTI compile and package"):
         torch._inductor.aoti_compile_and_package(exported, package_path=str(directory / PACKAGE))
-
 
 def capture(model, static_input, label):
     stream = torch.cuda.Stream()
@@ -62,7 +57,6 @@ def capture(model, static_input, label):
 
     return run
 
-
 def measure(run, inputs):
     durations = []
     for index in range(SAMPLES):
@@ -73,13 +67,11 @@ def measure(run, inputs):
         durations.append((perf_counter() - start) * 1000)
     return statistics.median(durations), sorted(durations)[(95 * SAMPLES + 99) // 100 - 1]
 
-
 @torch.inference_mode()
 def benchmark(kind, use_graph, directory):
     label = f"{kind}+CUDA Graph" if use_graph else kind
     cache_dir = directory / (kind + ("-graph" if use_graph else "-direct"))
-    os.environ["TORCHINDUCTOR_CACHE_DIR"] = str(cache_dir / "inductor")
-    os.environ["TRITON_CACHE_DIR"] = str(cache_dir / "triton")
+    os.environ.update(compiler_cache_environment(cache_dir))
     model, inputs = make_workload()
     references = [model(x) for x in inputs]
     assert not torch.equal(references[0][0], references[1][0]), "Use two requests with different probabilities"
@@ -136,22 +128,19 @@ def benchmark(kind, use_graph, directory):
     print(f"{label}: prepared p50/p95={prepared[0]:.3f}/{prepared[1]:.3f} ms, "
           f"request p50/p95={requests[0]:.3f}/{requests[1]:.3f} ms, CUDA Graph launches={launches}, probabilities and Top-1 parity=PASS")
 
-
 def main():
     print_environment()
     context = get_context("spawn")
-    with tempfile.TemporaryDirectory(prefix="pytorch-inference-comparison-") as temporary:
-        directory = Path(temporary)
-        jobs = [(build_package, (directory,))]
-        jobs += [(benchmark, (kind, use_graph, directory)) for kind in ("eager", "compile", "aoti") for use_graph in (False, True)]
-        for target, args in jobs:
-            process = context.Process(target=target, args=args)
-            process.start()
-            process.join()
-            if process.exitcode != 0:
-                raise RuntimeError(f"{target.__name__}{args[:-1]} exited with code {process.exitcode}")
+    directory = reset_output_directory(Path(__file__).resolve().parent / "output")
+    jobs = [(build_package, (directory, ))]
+    jobs += [(benchmark, (kind, use_graph, directory)) for kind in ("eager", "compile", "aoti") for use_graph in (False, True)]
+    for target, args in jobs:
+        process = context.Process(target=target, args=args)
+        process.start()
+        process.join()
+        if process.exitcode != 0:
+            raise RuntimeError(f"{target.__name__}{args[:-1]} exited with code {process.exitcode}")
     print("Finish")
-
 
 if __name__ == "__main__":
     main()

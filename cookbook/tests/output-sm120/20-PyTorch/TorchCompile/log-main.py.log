@@ -16,7 +16,7 @@ Autotune Choices Stats:
 AUTOTUNE mm(16x128, 128x256)
 strides: [128, 1], [1, 128]
 dtypes: torch.float32, torch.float32
-  mm 0.0056 ms 100.0% 
+  mm 0.0056 ms 100.0%
   triton_mm_3 0.0058 ms 95.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
   triton_mm_4 0.0077 ms 72.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
   triton_mm_13 0.0077 ms 72.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
@@ -32,7 +32,7 @@ Autotune Choices Stats:
 AUTOTUNE mm(16x256, 256x64)
 strides: [256, 1], [1, 256]
 dtypes: torch.float32, torch.float32
-  mm 0.0061 ms 100.0% 
+  mm 0.0061 ms 100.0%
   triton_mm_23 0.0085 ms 72.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
   triton_mm_20 0.0096 ms 63.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=2
   triton_mm_22 0.0098 ms 63.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2

@@ -8,16 +8,15 @@
 
 | 目录                                                   | 内容                                                                           |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| [AttentionBackend](AttentionBackend/README.md)         | 比较不同序列长度与 causal mask 下的 Math 和 FlashAttention。                   |
+| [AttentionBackend](AttentionBackend/README.md)         | 比较不同序列长度与 causal mask 下的 Math、FlashAttention、Memory-Efficient Attention 和 cuDNN Attention。 |
 | [CompileCache](CompileCache/README.md)                 | 比较新进程从空缓存启动和恢复编译缓存后的首调用。                               |
 | [CompiledTraining](CompiledTraining/README.md)         | 对照 eager 和编译训练的 loss、梯度和参数更新。                                 |
 | [DataDependentCompute](DataDependentCompute/README.md) | 编译依赖张量内容的变长计算，并用固定容量与有效长度实现 CUDA Graph replay。     |
 | [Dynamo](Dynamo/README.md)                             | 捕获并检查 FX 图，对照编译 guard、symbolic trace 和 export。                   |
 | [InferenceComparison](InferenceComparison/README.md)   | 对照 eager、torch.compile、AOTI 及其 CUDA Graph 路线。                         |
-| [MultiStream](MultiStream/README.md)                   | 比较显式双流、单包和拆包 AOTI，以及外层 CUDA Graph 的延迟。                    |
-| [PrecisionAndLayout](PrecisionAndLayout/README.md)     | 比较 channels_last、TF32 和 FP16 autocast。                                    |
+| [MultiStream](MultiStream/README.md)                   | 用两个 MnistGatedGemm 塔比较 Eager、Inductor、AOTI 和 CUDA Graph 的单流与双流延迟。                    |
 | [Torch-TensorRT](Torch-TensorRT/README.md)             | 用 TensorRT 后端编译 PyTorch 模型，覆盖 Dynamo、动态形状、缓存和部署。         |
-| [TorchAO](TorchAO/README.md)                           | 对照 BF16 和 INT8 weight-only 的参数分配量、误差与耗时。                       |
+| [TorchAO](TorchAO/README.md)                           | 用同一 Linear 对照 AMP、TF32、BF16 存储、INT8 权重量化与 FP8 动态量化。         |
 | [TorchCompile](TorchCompile/README.md)                 | 比较 GPU/CPU 编译推理、AOTI 部署和手动 CUDA Graph。附带兼容性用的 TorchScript（deprecated）分支演示。 |
 | [WeightedCustomOps](WeightedCustomOps/README.md)       | 对照 ATen、Inductor 与手写 Triton，再用带权重的 Triton 和 CUDA 算子验证梯度、导出、AOTI 与 CUDA Graph。 |
 
@@ -27,7 +26,11 @@
 python3 tests/run_tests.py --include '20-PyTorch/**'
 ```
 
-共享模型和计时工具见 [utils.py](utils.py)。`TorchCompile` 和 `InferenceComparison` 共用 BF16 `MnistGatedGemm`，把 MNIST 卷积前端接到门控残差和稠密 FFN。输入为 `N×1×28×28`，输出为 10 类概率和 Top-1 标签。[TorchCompile 延迟表](TorchCompile/README.md#各-batch-的稳态延迟) · [InferenceComparison 六路对照](InferenceComparison/README.md)
+共享模型和计时工具见 [utils.py](utils.py)。`TorchCompile`、`InferenceComparison` 和 `CompileCache` 共用 `MnistGatedGemm`，把 MNIST 卷积前端接到门控残差和稠密 FFN。前两个范例使用 BF16，`CompileCache` 使用 FP32。输入为 `N×1×28×28`，输出为 10 类概率和 Top-1 标签。[TorchCompile 延迟表](TorchCompile/README.md#各-batch-的稳态延迟) · [InferenceComparison 六路对照](InferenceComparison/README.md)
+
+## 本地产物
+
+使用 `output/` 的范例会在该目录保留编译包、缓存和中间文件。每次从 `main.py` 重跑前会清理这个目录。Git 忽略 `output/`，测试 runner 也跳过其中的缓存和构建文件。
 
 ## 工作流与测量
 

@@ -12,7 +12,6 @@ ELEMENTS = 1_000_003
 REPEATS = 100
 BLOCK_SIZE = 256
 
-
 @triton.jit
 def gated_add_kernel(x, gate, residual, out, n, block_size: tl.constexpr):
     indices = tl.program_id(0) * block_size + tl.arange(0, block_size)
@@ -22,18 +21,15 @@ def gated_add_kernel(x, gate, residual, out, n, block_size: tl.constexpr):
     skip = tl.load(residual + indices, valid, other=0.0)
     tl.store(out + indices, values * tl.sigmoid(gates) + skip, valid)
 
-
 @triton_op("cookbook::gated_add", mutates_args={})
 def gated_add_triton(x: torch.Tensor, gate: torch.Tensor, residual: torch.Tensor) -> torch.Tensor:
     out = torch.empty_like(x)
     n = x.numel()
-    wrap_triton(gated_add_kernel)[(triton.cdiv(n, BLOCK_SIZE),)](x, gate, residual, out, n, BLOCK_SIZE)
+    wrap_triton(gated_add_kernel)[(triton.cdiv(n, BLOCK_SIZE), )](x, gate, residual, out, n, BLOCK_SIZE)
     return out
-
 
 def gated_add(x, gate, residual):
     return x * gate.sigmoid() + residual
-
 
 def benchmark(name, function, inputs):
     for _ in range(5):
@@ -44,7 +40,6 @@ def benchmark(name, function, inputs):
             output = function(*inputs)
         torch.cuda.synchronize()
     return output
-
 
 @torch.inference_mode()
 def demonstrate_triton_kernel():

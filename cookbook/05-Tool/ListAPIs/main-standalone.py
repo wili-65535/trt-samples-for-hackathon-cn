@@ -174,4 +174,3 @@ if __name__ == "__main__":
     module_name = "tensorrt"
     list_api(module_name, output_path="output/")
     print("Finish")
-

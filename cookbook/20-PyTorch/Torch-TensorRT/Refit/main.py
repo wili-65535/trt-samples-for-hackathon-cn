@@ -44,7 +44,6 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-
 np.random.seed(31193)
 torch.manual_seed(31193)
 

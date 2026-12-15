@@ -978,21 +978,21 @@ $ ./main.sh
 [I] Finished reducing model inputs
 [I] Marking model inputs: [Variable (x): (shape=['nBS', 1, 28, 28], dtype=float32)]
 [W] It looks like this model could potentially be reduced further.
-    You may want to reduce model-trained-reduce.onnx again using --mode=linear. 
+    You may want to reduce model-trained-reduce.onnx again using --mode=linear.
 [I] Minimum Bad Model:
     Name: main_graph | ONNX Opset: 18
-    
+
     ---- 1 Graph Input(s) ----
     {x [dtype=float32, shape=('nBS', 1, 28, 28)]}
-    
+
     ---- 2 Graph Output(s) ----
     {y [dtype=float32, shape=('nBS', 10)],
      z [dtype=int64, shape=('nBS',)]}
-    
+
     ---- 9 Initializer(s) ----
-    
+
     ---- 12 Node(s) ----
-    
+
 [I] Saving ONNX model to: model-trained-reduce.onnx
 [I] PASSED | Runtime: 44.362s | Command: /usr/local/bin/polygraphy debug reduce /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --mode bisect -o model-trained-reduce.onnx --load-inputs model-trained-io.json --check polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 + polygraphy debug reduce /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --mode bisect --fail-regex 'Op: Gemm' -o model-trained-reduce-gemm.onnx --check polygraphy inspect model polygraphy_debug.onnx --show layers
@@ -1282,13 +1282,13 @@ main.cpp:103:68: warning: ‘nvinfer1::IPluginV2Layer* nvinfer1::INetworkDefinit
       |                                    ^~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~   
+      |                                                     ^~~~~
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~   
+      |                                                     ^~~~~
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~
@@ -1384,7 +1384,7 @@ $ ./main.sh
 + cat result-04.log
 + grep pruning
 [I] Found: 3 weight tensor(s) eligible for pruning.
-[I] Finished pruning 3 tensors. 
+[I] Finished pruning 3 tensors.
 + polygraphy run model-trained-PR.onnx --trt --sparse-weights --verbose
 + grep Sparsity
 + polygraphy surgeon weight-strip /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx -o model-trained-WS.onnx
@@ -1608,13 +1608,13 @@ main.cpp:103:68: warning: ‘nvinfer1::IPluginV2Layer* nvinfer1::INetworkDefinit
       |                                    ^~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~   
+      |                                                     ^~~~~
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~   
+      |                                                     ^~~~~
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~

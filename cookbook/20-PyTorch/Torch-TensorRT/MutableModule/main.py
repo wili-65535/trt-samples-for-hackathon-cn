@@ -29,7 +29,7 @@ Only the self-contained half of the upstream example is covered here; the Stable
 Diffusion / LoRA pipeline needs `diffusers` and gated downloads.
 """
 
-import tempfile
+import sys
 import time
 from pathlib import Path
 
@@ -37,11 +37,13 @@ import torch
 import torch_tensorrt as torch_trt
 import torchvision.models as models
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from utils import reset_output_directory
 
 torch.manual_seed(31193)
 
 SHAPE = (1, 3, 224, 224)
-work_path = Path(tempfile.mkdtemp(prefix="torch-trt-mutable-"))
+work_path = Path(__file__).resolve().parent / "output"
 data = (torch.rand(*SHAPE).cuda(), )
 
 def build_model(b_randomize: bool = False):
@@ -132,6 +134,7 @@ def case_save_and_load() -> None:
     return
 
 if __name__ == "__main__":
+    reset_output_directory(work_path)
     case_plain_module_goes_stale()
     case_mutable_refits()
     case_save_and_load()

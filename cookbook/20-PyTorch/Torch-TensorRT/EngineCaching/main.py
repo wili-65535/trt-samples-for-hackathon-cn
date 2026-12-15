@@ -47,7 +47,6 @@ import torchvision.models as models
 from torch_tensorrt.dynamo._defaults import TIMING_CACHE_PATH
 from torch_tensorrt.dynamo._engine_cache import BaseEngineCache
 
-
 torch.manual_seed(31193)
 
 output_path = Path(__file__).parent

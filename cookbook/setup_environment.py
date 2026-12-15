@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES.
 # SPDX-License-Identifier: Apache-2.0
-
 """Install the Cookbook, using the shared pip and Debian download caches."""
 
 import argparse
@@ -42,14 +41,11 @@ DEV_MODULES = {
 }
 OPTIONAL_MODULES = {"cupy": "CuPy", "oneflow": "OneFlow (legacy workflow)"}
 
-
 def heading(message):
     print(f"\n== {message}", flush=True)
 
-
 def download_debs(cache, packages):
-    result = subprocess.run(["apt-get", "install", "--print-uris", "-y", "--reinstall", *packages],
-                            check=True, capture_output=True, text=True, cwd=cache)
+    result = subprocess.run(["apt-get", "install", "--print-uris", "-y", "--reinstall", *packages], check=True, capture_output=True, text=True, cwd=cache)
     for line in result.stdout.splitlines():
         if not line.startswith("'"):
             continue
@@ -64,7 +60,6 @@ def download_debs(cache, packages):
                 partial.replace(package)
             finally:
                 partial.unlink(missing_ok=True)
-
 
 def install_system_tools(cache):
     missing = [package for package, binary in SYSTEM_TOOLS.items() if shutil.which(binary) is None]
@@ -95,7 +90,6 @@ def install_system_tools(cache):
     except (OSError, subprocess.CalledProcessError) as error:
         print(f"System package installation did not finish ({error}). Python installation will continue.")
 
-
 def install_workflow_exporters(requirements_file, cache, env):
     lines = requirements_file.read_text().splitlines()
     exporters = {}
@@ -115,15 +109,12 @@ def install_workflow_exporters(requirements_file, cache, env):
         # A venv inherits the system interpreter, even if this installer runs
         # in another venv. Make that installer's packages visible after the
         # exporter environment's own packages.
-        site_packages = subprocess.check_output(
-            [str(python), "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"], text=True, env=env
-        ).strip()
+        site_packages = subprocess.check_output([str(python), "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"], text=True, env=env).strip()
         parent_site = Path(site_packages) / "cookbook-parent.pth"
         if sys.prefix == sys.base_prefix:
             parent_site.unlink(missing_ok=True)
         else:
-            inherited = "".join(f"import site; site.addsitedir({path!r})\n" for path in site.getsitepackages()
-                                if Path(path).is_relative_to(sys.prefix))
+            inherited = "".join(f"import site; site.addsitedir({path!r})\n" for path in site.getsitepackages() if Path(path).is_relative_to(sys.prefix))
             parent_site.write_text(inherited)
         # Carry shared development pins into both exporter environments.
         # The base -r include is kept out of the constraints because its ONNX
@@ -137,7 +128,6 @@ def install_workflow_exporters(requirements_file, cache, env):
             subprocess.run([str(python), "-m", "pip", "install", "-c", constraints.name, *requirements], check=True, env=env)
         print(f"  [OK      ] {', '.join(requirements)}", flush=True)
 
-
 def report(dev):
     heading("Checking")
     modules = BASE_MODULES | (DEV_MODULES | OPTIONAL_MODULES if dev else {"cupy": OPTIONAL_MODULES["cupy"]})
@@ -150,7 +140,6 @@ def report(dev):
         print(f"  [{status:8}] {label}")
     for package, binary in SYSTEM_TOOLS.items():
         print(f"  [{'OK' if shutil.which(binary) else 'OPTIONAL':8}] {package} ({binary})")
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -173,7 +162,6 @@ def main():
     if args.dev:
         install_workflow_exporters(requirements, cache, env)
     report(args.dev)
-
 
 if __name__ == "__main__":
     main()

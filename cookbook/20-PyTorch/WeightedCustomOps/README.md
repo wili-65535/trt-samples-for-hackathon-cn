@@ -1,6 +1,6 @@
 # 在 PyTorch 模型中使用自定义 Triton 与 CUDA 算子
 
-进入本目录运行 `python3 main.py`。CUDA 扩展在临时目录构建，需要 nvcc、Ninja 和与 PyTorch 兼容的 C++ 工具链。脚本默认使用当前 GPU 的 CUDA 架构，已经设置 `TORCH_CUDA_ARCH_LIST` 时沿用该值。
+进入本目录运行 `python3 main.py`。`output/` 保留 CUDA 扩展的构建文件和 `.so`、编译缓存、导出归档、AOTI 包以及用于加载验证的数据。重跑前清理该目录。构建扩展需要 nvcc、Ninja 和与 PyTorch 兼容的 C++ 工具链。脚本默认使用当前 GPU 的 CUDA 架构，已经设置 `TORCH_CUDA_ARCH_LIST` 时沿用该值。
 
 ## 从 ATen 到手写 Triton
 

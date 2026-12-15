@@ -3,15 +3,46 @@
 
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import tensorrt as trt
 import torch
 import torch_tensorrt
+from torch import nn
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "MultiStream"))
-from common import BATCH_SIZES, benchmark, make_workload, print_environment, print_workload, time_block
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from MultiStream.main import benchmark
+from utils import print_environment, reset_output_directory, time_block
 
+BATCH_SIZES = (16, 1024)
+WIDTH = 512
+DTYPE = torch.float16
+
+class Branch(nn.Module):
+
+    def __init__(self):
+        super().__init__()
+        self.layers = nn.ModuleList(nn.Linear(WIDTH, WIDTH, bias=False) for _ in range(4))
+
+    def forward(self, x):
+        for layer in self.layers:
+            x = torch.addmm(x, x, layer.weight.t())
+        return x
+
+class ForkJoin(nn.Module):
+
+    def __init__(self):
+        super().__init__()
+        self.left = Branch()
+        self.right = Branch()
+
+    def forward(self, x):
+        return torch.cat((self.left(x), self.right(x)), dim=-1)
+
+def make_workload(batch):
+    torch.manual_seed(0)
+    baseline = ForkJoin().eval().to(device="cuda", dtype=DTYPE)
+    inputs = [torch.randn(batch, WIDTH, device="cuda", dtype=DTYPE) for _ in range(2)]
+    return baseline, inputs
 
 class Engine:
 
@@ -35,39 +66,37 @@ class Engine:
             raise RuntimeError("TensorRT enqueue failed")
         return self.output
 
-
 @torch.inference_mode()
 def main():
     print_environment()
     print(f"Torch-TensorRT {torch_tensorrt.__version__}, TensorRT {trt.__version__}")
     logger = trt.Logger(trt.Logger.ERROR)
     runtime = trt.Runtime(logger)
-    with TemporaryDirectory(prefix="cookbook-torchtrt-aux-streams-") as directory:
-        for batch in BATCH_SIZES:
-            print_workload(batch)
-            model, inputs = make_workload(batch)
-            exported = torch.export.export(model, (inputs[0], ), strict=True)
-            variants = {}
-            for limit in (0, 2):
-                label = f"Torch-TensorRT max_aux_streams={limit}"
-                with time_block(f"Build {label}"):
-                    serialized = torch_tensorrt.dynamo.convert_exported_program_to_serialized_trt_engine(
-                        exported,
-                        arg_inputs=[inputs[0]],
-                        max_aux_streams=limit,
-                        require_full_compilation=True,
-                        min_block_size=1,
-                        timing_cache_path=str(Path(directory) / f"timing-{batch}-{limit}.bin"),
-                    )
-                run = Engine(runtime, serialized, inputs[0])
-                actual = run.engine.num_aux_streams
-                assert 0 <= actual <= limit
-                print(f"{label}: actual_aux_streams={actual}, context_device_memory={run.engine.device_memory_size_v2} bytes")
-                variants[label] = run
-            # TensorRT may fuse the residual add into the GEMM epilogue and round FP16 differently.
-            benchmark(model, inputs, variants, "Torch-TensorRT max_aux_streams=0", atol=1e-2)
+    directory = reset_output_directory(Path(__file__).resolve().parent / "output")
+    for batch in BATCH_SIZES:
+        print(f"\nBatch {batch}, width {WIDTH}, {DTYPE}, four residual GEMMs per branch", flush=True)
+        model, inputs = make_workload(batch)
+        exported = torch.export.export(model, (inputs[0], ), strict=True)
+        variants = {}
+        for limit in (0, 2):
+            label = f"Torch-TensorRT max_aux_streams={limit}"
+            with time_block(f"Build {label}"):
+                serialized = torch_tensorrt.dynamo.convert_exported_program_to_serialized_trt_engine(
+                    exported,
+                    arg_inputs=[inputs[0]],
+                    max_aux_streams=limit,
+                    require_full_compilation=True,
+                    min_block_size=1,
+                    timing_cache_path=str(directory / f"timing-{batch}-{limit}.bin"),
+                )
+            run = Engine(runtime, serialized, inputs[0])
+            actual = run.engine.num_aux_streams
+            assert 0 <= actual <= limit
+            print(f"{label}: actual_aux_streams={actual}, context_device_memory={run.engine.device_memory_size_v2} bytes")
+            variants[label] = run
+        # TensorRT may fuse the residual add into the GEMM epilogue and round FP16 differently.
+        benchmark(model, inputs, variants, "Torch-TensorRT max_aux_streams=0", atol=1e-2)
     print("Finish")
-
 
 if __name__ == "__main__":
     main()

@@ -2489,9 +2489,9 @@ W1210 08:05:27.801000 138301 torch/export/pt2_archive/_package.py:1123] Unable t
 ============================== Start [case_what_preserves_dynamism,(),{}]
     before saving      : batches ok ['1', '4', '8', '32']
       tensor, no spec, retrace=True : batches ok ['1(x)', '4', '8(x)', '32(x)']  <- the default call, and it is wrong
-      tensor, dynamic_shapes=       : batches ok ['1', '4', '8', '32']  
-      tensor, retrace=False         : batches ok ['1', '4', '8', '32']  
-      Input(min/opt/max), inferred  : batches ok ['1', '4', '8', '32']  
+      tensor, dynamic_shapes=       : batches ok ['1', '4', '8', '32']
+      tensor, retrace=False         : batches ok ['1', '4', '8', '32']
+      Input(min/opt/max), inferred  : batches ok ['1', '4', '8', '32']
     `(x)` means the guard rejected it, e.g. `Guard failed: x.size()[0] == 4`
 ============================== End   [case_what_preserves_dynamism]
 ============================== Start [case_multiple_dynamic_dimension,(),{}]

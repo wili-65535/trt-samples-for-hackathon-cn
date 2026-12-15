@@ -1,5 +1,5 @@
-# Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. SPDX-License-Identifier:
+# Apache-2.0
 
 cmake_minimum_required(VERSION 3.18)
 project(aoti_inference LANGUAGES CXX)

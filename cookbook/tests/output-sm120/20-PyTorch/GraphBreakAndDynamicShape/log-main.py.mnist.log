@@ -1,17 +1,17 @@
 PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] Graph break in user code at /tmp/cookbook-pytorch-mnist.yX8lSxMx/20-PyTorch/GraphBreakAndDynamicShape/main.py:42
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] Graph Break Reason: Encountered graph break when attempting to trace CALL: a function call, e.g. f(x, y):
-V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] 
+V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] Failed to trace builtin operator
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]   Explanation: Dynamo does not know how to trace builtin operator `print` with argument types ['str'] (has_kwargs False)
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]   Hint: Avoid calling builtin `print` with argument types ['str']. Consider using an equivalent alternative function/method to `print`.
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]   Hint: If you are attempting to call a logging function (e.g. `print`), you can try adding it to `torch._dynamo.config.reorderable_logging_functions`.
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]   Hint: Please report an issue to PyTorch.
-V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] 
+V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]   Developer debug context: builtin print [<class 'torch._dynamo.variables.constant.ConstantVariable'>] False
-V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] 
+V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]  For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0059.html
-V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] 
+V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] User code traceback:
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]   File "/tmp/cookbook-pytorch-mnist.yX8lSxMx/20-PyTorch/GraphBreakAndDynamicShape/main.py", line 102, in <module>
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]     main()
@@ -25,7 +25,7 @@ V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__gr
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]   File "/tmp/cookbook-pytorch-mnist.yX8lSxMx/20-PyTorch/GraphBreakAndDynamicShape/main.py", line 42, in with_print
 V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]     print("Python logging between tensor operations")
-V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks] 
+V1211 00:59:28.496000 266271 torch/_dynamo/symbolic_convert.py:5378] [0/0] [__graph_breaks]
 Python logging between tensor operations
 Logging inside the compiled region produced 2 graphs
 V1211 00:59:31.484000 266271 torch/_dynamo/guards.py:5621] [0/1] [__recompiles] Recompiling function with_print in /tmp/cookbook-pytorch-mnist.yX8lSxMx/20-PyTorch/GraphBreakAndDynamicShape/main.py:40

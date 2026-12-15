@@ -1,0 +1,128 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+
+Batch 1, two BF16 MnistGatedGemm towers
+Export full: 925.538 ms
+Compile and package full: 11935.710 ms
+Export explicit-streams: 458.721 ms
+Compile and package explicit-streams: 5053.510 ms
+Export left: 275.051 ms
+Compile and package left: 3584.910 ms
+Export right: 271.726 ms
+Compile and package right: 3600.546 ms
+Load full: 13.937 ms
+Load left: 7.634 ms
+Load right: 7.295 ms
+Load left: 7.387 ms
+Load right: 7.351 ms
+Load explicit-streams: 13.148 ms
+AOTI full explicit streams: SKIP (incorrect output from this compiler build)
+Tensor-likes are not close!
+
+Mismatched elements: 8 / 20 (40.0%)
+Greatest absolute difference: 0.024332746863365173 at index (0, 7) (up to 0.002 allowed)
+Greatest relative difference: 0.19200555980205536 at index (0, 7) (up to 0.005 allowed)
+Load full: 12.955 ms
+Load left: 7.343 ms
+Load right: 7.256 ms
+Load left: 7.419 ms
+Load right: 7.454 ms
+Capture AOTI CUDA Graphs: 56.298 ms
+Eager serial first call: 1.036 ms
+Eager serial: both inputs verified, max absolute error=0
+Eager two streams first call: 1.433 ms
+Eager two streams: both inputs verified, max absolute error=0
+Compile serial first call: 1819.966 ms
+Compile serial: both inputs verified, max absolute error=0.0002196
+Compile explicit streams first call: 2009.096 ms
+Compile explicit streams: both inputs verified, max absolute error=0.0002597
+AOTI full serial first call: 1.168 ms
+AOTI full serial: both inputs verified, max absolute error=0.0002196
+AOTI split serial first call: 2.010 ms
+AOTI split serial: both inputs verified, max absolute error=0.0002196
+AOTI split two streams first call: 2.454 ms
+AOTI split two streams: both inputs verified, max absolute error=0.0002196
+AOTI full replay first call: 0.183 ms
+AOTI full replay: both inputs verified, max absolute error=0.0002196
+AOTI split serial replay first call: 0.167 ms
+AOTI split serial replay: both inputs verified, max absolute error=0.0002196
+AOTI split two streams replay first call: 0.124 ms
+AOTI split two streams replay: both inputs verified, max absolute error=0.0002196
+Eager serial: p50=1.107 ms, p95=1.159 ms, vs AOTI full serial=0.225x
+Eager two streams: p50=1.117 ms, p95=1.158 ms, vs AOTI full serial=0.223x
+Compile serial: p50=0.414 ms, p95=0.436 ms, vs AOTI full serial=0.601x
+Compile explicit streams: p50=0.498 ms, p95=0.724 ms, vs AOTI full serial=0.499x
+AOTI full serial: p50=0.249 ms, p95=0.278 ms, vs AOTI full serial=1.000x
+AOTI split serial: p50=0.273 ms, p95=0.296 ms, vs AOTI full serial=0.913x
+AOTI split two streams: p50=0.328 ms, p95=0.351 ms, vs AOTI full serial=0.758x
+AOTI full replay: p50=0.139 ms, p95=0.140 ms, vs AOTI full serial=1.794x
+AOTI split serial replay: p50=0.129 ms, p95=0.135 ms, vs AOTI full serial=1.935x
+AOTI split two streams replay: p50=0.093 ms, p95=0.095 ms, vs AOTI full serial=2.668x
+USDT:2026-12-15 03:35:58 724265:724265 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-15 03:35:58 724265:724265 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Stream trace saved to /tmp/trt-multistream.6lK85G/MultiStream/output/batch-1/streams.json
+
+Batch 16, two BF16 MnistGatedGemm towers
+Export full: 461.327 ms
+Compile and package full: 4942.444 ms
+Export explicit-streams: 465.987 ms
+Compile and package explicit-streams: 5022.410 ms
+Export left: 278.608 ms
+Compile and package left: 3988.963 ms
+Export right: 274.407 ms
+Compile and package right: 3642.332 ms
+Load full: 13.931 ms
+Load left: 7.769 ms
+Load right: 7.346 ms
+Load left: 7.374 ms
+Load right: 7.682 ms
+Load explicit-streams: 13.263 ms
+AOTI full explicit streams: SKIP (incorrect output from this compiler build)
+Tensor-likes are not close!
+
+Mismatched elements: 147 / 320 (45.9%)
+Greatest absolute difference: 0.10036244988441467 at index (10, 9) (up to 0.002 allowed)
+Greatest relative difference: 1.4999405145645142 at index (10, 9) (up to 0.005 allowed)
+Load full: 13.422 ms
+Load left: 7.502 ms
+Load right: 7.656 ms
+Load left: 7.479 ms
+Load right: 7.541 ms
+Capture AOTI CUDA Graphs: 58.880 ms
+Eager serial first call: 1.423 ms
+Eager serial: both inputs verified, max absolute error=0
+Eager two streams first call: 1.675 ms
+Eager two streams: both inputs verified, max absolute error=0
+Compile serial first call: 1866.462 ms
+Compile serial: both inputs verified, max absolute error=0.0003311
+Compile explicit streams first call: 2398.580 ms
+Compile explicit streams: both inputs verified, max absolute error=0.0003107
+AOTI full serial first call: 1.465 ms
+AOTI full serial: both inputs verified, max absolute error=0.0003311
+AOTI split serial first call: 2.205 ms
+AOTI split serial: both inputs verified, max absolute error=0.0003311
+AOTI split two streams first call: 2.546 ms
+AOTI split two streams: both inputs verified, max absolute error=0.0003311
+AOTI full replay first call: 0.305 ms
+AOTI full replay: both inputs verified, max absolute error=0.0003311
+AOTI split serial replay first call: 0.287 ms
+AOTI split serial replay: both inputs verified, max absolute error=0.0003311
+AOTI split two streams replay first call: 0.239 ms
+AOTI split two streams replay: both inputs verified, max absolute error=0.0003311
+Eager serial: p50=1.484 ms, p95=1.540 ms, vs AOTI full serial=0.221x
+Eager two streams: p50=1.502 ms, p95=1.558 ms, vs AOTI full serial=0.219x
+Compile serial: p50=0.480 ms, p95=0.505 ms, vs AOTI full serial=0.684x
+Compile explicit streams: p50=0.578 ms, p95=0.780 ms, vs AOTI full serial=0.568x
+AOTI full serial: p50=0.328 ms, p95=0.352 ms, vs AOTI full serial=1.000x
+AOTI split serial: p50=0.339 ms, p95=0.371 ms, vs AOTI full serial=0.967x
+AOTI split two streams: p50=0.402 ms, p95=0.423 ms, vs AOTI full serial=0.816x
+AOTI full replay: p50=0.252 ms, p95=0.258 ms, vs AOTI full serial=1.300x
+AOTI split serial replay: p50=0.245 ms, p95=0.252 ms, vs AOTI full serial=1.342x
+AOTI split two streams replay: p50=0.196 ms, p95=0.207 ms, vs AOTI full serial=1.679x
+USDT:2026-12-15 03:36:22 724265:724265 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-15 03:36:22 724265:724265 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Stream trace saved to /tmp/trt-multistream.6lK85G/MultiStream/output/batch-16/streams.json
+AOTI runner pool: each caller submits a complete two-tower request
+num_runners=1: 2 caller streams, 8 requests verified
+num_runners=2: 2 caller streams, 8 requests verified
+use_stream_affinity=True: SKIP (unavailable in this PyTorch build)
+Finish

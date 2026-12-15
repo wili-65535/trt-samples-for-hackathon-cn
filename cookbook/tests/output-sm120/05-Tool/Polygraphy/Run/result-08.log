@@ -14,7 +14,7 @@
     {x [dtype=float32, shape=(1, 1, 28, 28)]}
 [V] onnxrt-runner-N0-12/10/26-08:38:30  | Input metadata is: {x [dtype=float32, shape=('nBS', 1, 28, 28)]}
 [V] Loaded Module: torch | Version: 2.14.0a0+b2c75dd062.nv26.09 | Path: ['/usr/local/lib/python3.12/dist-packages/torch']
-[I] onnxrt-runner-N0-12/10/26-08:38:30 
+[I] onnxrt-runner-N0-12/10/26-08:38:30
     ---- Inference Output(s) ----
     {y [dtype=float32, shape=(1, 10)],
      z [dtype=int64, shape=(1,)]}
@@ -26,14 +26,14 @@
 [V]         ---- Histogram ----
             Bin Range              |  Num Elems | Visualization
             (-0.0616  , -0.0513  ) |          1 | ##########
-            (-0.0513  , -0.0411  ) |          0 | 
+            (-0.0513  , -0.0411  ) |          0 |
             (-0.0411  , -0.0308  ) |          1 | ##########
             (-0.0308  , -0.0206  ) |          1 | ##########
-            (-0.0206  , -0.0104  ) |          0 | 
+            (-0.0206  , -0.0104  ) |          0 |
             (-0.0104  , -0.000109) |          2 | ####################
-            (-0.000109, 0.0101   ) |          0 | 
+            (-0.000109, 0.0101   ) |          0 |
             (0.0101   , 0.0204   ) |          4 | ########################################
-            (0.0204   , 0.0306   ) |          0 | 
+            (0.0204   , 0.0306   ) |          0 |
             (0.0306   , 0.0409   ) |          1 | ##########
 [I]     PASSED | Output: y is valid
 [I] onnxrt-runner-N0-12/10/26-08:38:30  | Iteration 0 | Validating output: z (check_inf=True, check_nan=True)
@@ -42,16 +42,16 @@
                 [3]
 [V]         ---- Histogram ----
             Bin Range  |  Num Elems | Visualization
-            (2.5, 2.6) |          0 | 
-            (2.6, 2.7) |          0 | 
-            (2.7, 2.8) |          0 | 
-            (2.8, 2.9) |          0 | 
-            (2.9, 3  ) |          0 | 
+            (2.5, 2.6) |          0 |
+            (2.6, 2.7) |          0 |
+            (2.7, 2.8) |          0 |
+            (2.8, 2.9) |          0 |
+            (2.9, 3  ) |          0 |
             (3  , 3.1) |          1 | ########################################
-            (3.1, 3.2) |          0 | 
-            (3.2, 3.3) |          0 | 
-            (3.3, 3.4) |          0 | 
-            (3.4, 3.5) |          0 | 
+            (3.1, 3.2) |          0 |
+            (3.2, 3.3) |          0 |
+            (3.3, 3.4) |          0 |
+            (3.4, 3.5) |          0 |
 [I]     PASSED | Output: z is valid
 [I] Iteration: 0
 [I] PASSED | Runtime: 1.316s | Command: /usr/local/bin/polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --validate --fail-fast --verbose
@@ -76,7 +76,7 @@
     {inputT0 [dtype=float32, shape=(1,)]}
 [V] onnxrt-runner-N0-12/10/26-08:38:32  | Input metadata is: {inputT0 [dtype=float32, shape=('nBS',)]}
 [V] Loaded Module: torch | Version: 2.14.0a0+b2c75dd062.nv26.09 | Path: ['/usr/local/lib/python3.12/dist-packages/torch']
-[I] onnxrt-runner-N0-12/10/26-08:38:32 
+[I] onnxrt-runner-N0-12/10/26-08:38:32
     ---- Inference Output(s) ----
     {InvalidModel-V-0-Div-0 [dtype=float32, shape=(1,)]}
 [I] onnxrt-runner-N0-12/10/26-08:38:32  | Iteration 0 | Validating output: InvalidModel-V-0-Div-0 (check_inf=True, check_nan=True)
@@ -84,7 +84,7 @@
 [V]         ---- Values ----
                 [inf]
 [V]         Could not generate histogram. Note: Error was: autodetected range of [inf, inf] is not finite
-[V]         
+[V]
 [E]     Inf Detected | One or more non-finite values were encountered in this output
 [I]     Note: Use -vv or set logging verbosity to EXTRA_VERBOSE to display non-finite values
 [E]     FAILED | Errors detected in output: InvalidModel-V-0-Div-0

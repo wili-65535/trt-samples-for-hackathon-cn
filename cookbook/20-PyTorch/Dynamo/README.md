@@ -1,6 +1,6 @@
 # TorchDynamo 和 FX 图
 
-在本目录运行 `python3 main.py`。例子把自己的 backend 传给 `torch.compile`。TorchDynamo 根据 Python 字节码捕获一段张量计算，把 `torch.fx.GraphModule` 和输入交给 backend。这个 backend 打印图并返回 `graph.forward`，让 FX 图继续用 PyTorch 运算执行，便于单独观察捕获与 guard。批次顺序为 `4 → 7 → 4`，固定形状特化产生两次捕获，第三次复用第一份图。 [Dynamo 概览](https://docs.pytorch.org/docs/stable/torch.compiler_dynamo_overview.html) · [自定义 backend](https://docs.pytorch.org/docs/stable/torch.compiler_custom_backends.html)
++ 例子把自己的 backend 传给 `torch.compile`。TorchDynamo 根据 Python 字节码捕获一段张量计算，把 `torch.fx.GraphModule` 和输入交给 backend。这个 backend 打印图并返回 `graph.forward`，让 FX 图继续用 PyTorch 运算执行，便于单独观察捕获与 guard。批次顺序为 `4 → 7 → 4`，固定形状特化产生两次捕获，第三次复用第一份图
 
 ## FX 图是什么
 

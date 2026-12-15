@@ -1,0 +1,27 @@
+One warmed request per route. Overlap is elapsed time with GPU kernels active on at least two streams.
+
+Batch 1
+Eager serial: streams={7: 189}, overlap=0.00 us
+Eager two streams: streams={13: 94, 7: 95}, overlap=0.00 us
+Compile serial: streams={7: 46}, overlap=0.00 us
+Compile explicit streams: streams={121: 24, 7: 24}, overlap=0.00 us
+AOTI full serial: streams={7: 46}, overlap=0.00 us
+AOTI full explicit streams: streams={161: 24, 7: 24}, overlap=0.00 us
+AOTI split serial: streams={7: 47}, overlap=0.00 us
+AOTI split two streams: streams={21: 23, 7: 24}, overlap=0.00 us
+AOTI full replay: streams={7: 46}, overlap=0.00 us
+AOTI split serial replay: streams={7: 47}, overlap=0.00 us
+AOTI split two streams replay: streams={7: 23, 160: 24}, overlap=24.16 us
+
+Batch 16
+Eager serial: streams={7: 185}, overlap=0.00 us
+Eager two streams: streams={125: 92, 7: 93}, overlap=0.00 us
+Compile serial: streams={7: 42}, overlap=0.00 us
+Compile explicit streams: streams={105: 22, 7: 22}, overlap=0.00 us
+AOTI full serial: streams={7: 42}, overlap=0.00 us
+AOTI full explicit streams: streams={166: 22, 7: 22}, overlap=0.00 us
+AOTI split serial: streams={7: 43}, overlap=0.00 us
+AOTI split two streams: streams={133: 21, 7: 22}, overlap=0.00 us
+AOTI full replay: streams={7: 42}, overlap=0.00 us
+AOTI split serial replay: streams={7: 43}, overlap=0.00 us
+AOTI split two streams replay: streams={7: 21, 165: 22}, overlap=112.35 us

@@ -43,7 +43,6 @@ import torch_tensorrt
 import triton
 import triton.language as tl
 
-
 torch.manual_seed(31193)
 
 SHAPE = (64, 64)

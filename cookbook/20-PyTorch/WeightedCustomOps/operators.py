@@ -14,7 +14,6 @@ from torch.utils.cpp_extension import load
 BLOCK_SIZE = 256
 SOURCES = Path(__file__).resolve().parent
 
-
 def check_inputs(x, weight, bias):
     torch._check(x.ndim == 2)
     torch._check(weight.ndim == 1 and bias.ndim == 1)
@@ -23,7 +22,6 @@ def check_inputs(x, weight, bias):
     torch._check(x.dtype == weight.dtype == bias.dtype == torch.float32)
     torch._check(x.is_cuda and x.device == weight.device == bias.device)
     torch._check(x.is_contiguous() and weight.is_contiguous() and bias.is_contiguous())
-
 
 @triton.jit
 def affine_kernel(x, weight, bias, output, count, width, block_size: tl.constexpr):
@@ -35,28 +33,23 @@ def affine_kernel(x, weight, bias, output, count, width, block_size: tl.constexp
     shift = tl.load(bias + channel, valid, other=0)
     tl.store(output + index, value * scale + shift, valid)
 
-
 @triton_op("cookbook_weighted_triton::affine", mutates_args={})
 def triton_affine(x: torch.Tensor, weight: torch.Tensor, bias: torch.Tensor) -> torch.Tensor:
     check_inputs(x, weight, bias)
     output = torch.empty_like(x)
     if x.numel() != 0:
-        wrap_triton(affine_kernel)[(triton.cdiv(x.numel(), BLOCK_SIZE),)](x, weight, bias, output, x.numel(), x.shape[1], BLOCK_SIZE)
+        wrap_triton(affine_kernel)[(triton.cdiv(x.numel(), BLOCK_SIZE), )](x, weight, bias, output, x.numel(), x.shape[1], BLOCK_SIZE)
     return output
-
 
 def setup_context(ctx, inputs, output):
     x, weight, _ = inputs
     ctx.save_for_backward(x, weight)
 
-
 def backward(ctx, grad_output):
     x, weight = ctx.saved_tensors
     return grad_output * weight, (grad_output * x).sum(dim=0), grad_output.sum(dim=0)
 
-
 register_autograd("cookbook_weighted_triton::affine", backward, setup_context=setup_context)
-
 
 def build_cuda_operator(directory):
     major, minor = torch.cuda.get_device_capability()

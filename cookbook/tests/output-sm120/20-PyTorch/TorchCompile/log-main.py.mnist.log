@@ -16,7 +16,7 @@ Autotune Choices Stats:
 AUTOTUNE convolution(16x1x28x28, 32x1x5x5)
 strides: [784, 784, 28, 1], [25, 25, 5, 1]
 dtypes: torch.float32, torch.float32
-  convolution 0.0082 ms 100.0% 
+  convolution 0.0082 ms 100.0%
   triton_convolution2d_7 0.0180 ms 45.4% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=64, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4
   triton_convolution2d_8 0.0181 ms 45.2% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=128, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4
   triton_convolution2d_6 0.0199 ms 41.2% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=128, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=3, num_warps=4
@@ -32,7 +32,7 @@ Autotune Choices Stats:
 AUTOTUNE mm(16x3136, 3136x1024)
 strides: [3136, 1], [1, 3136]
 dtypes: torch.float32, torch.float32
-  mm 0.0451 ms 100.0% 
+  mm 0.0451 ms 100.0%
   triton_mm_22 0.0649 ms 69.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
   triton_mm_23 0.0713 ms 63.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
   triton_mm_20 0.0846 ms 53.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=False, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=2
@@ -48,7 +48,7 @@ Autotune Choices Stats:
 AUTOTUNE addmm(16x10, 16x1024, 1024x10)
 strides: [0, 1], [1024, 1], [1, 1024]
 dtypes: torch.float32, torch.float32, torch.float32
-  addmm 0.0123 ms 100.0% 
+  addmm 0.0123 ms 100.0%
   triton_mm_41 0.0216 ms 56.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=1
   triton_mm_47 0.0220 ms 56.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=1
   triton_mm_40 0.0222 ms 55.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=1
@@ -65,7 +65,7 @@ AUTOTUNE convolution(16x32x14x14, 64x32x5x5)
 strides: [6272, 1, 448, 32], [800, 1, 160, 32]
 dtypes: torch.float32, torch.float32
   triton_convolution2d_17 0.0589 ms 100.0% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4
-  convolution 0.0679 ms 86.7% 
+  convolution 0.0679 ms 86.7%
   triton_convolution2d_14 0.0690 ms 85.3% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
   triton_convolution2d_13 0.0691 ms 85.2% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
   triton_convolution2d_18 0.0775 ms 76.0% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4

@@ -35,7 +35,7 @@ model: if `torch.export` cannot export it, AOT is not an option at all.
 `torch.compile` call, see `case_two_spellings`.
 """
 
-import tempfile
+import sys
 import time
 from pathlib import Path
 
@@ -43,12 +43,14 @@ import torch
 import torch_tensorrt
 from torch._dynamo.utils import counters
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from utils import reset_output_directory
 
 torch.manual_seed(31193)
 
 N_FEATURE = 64
 BATCH = 8
-work_path = Path(tempfile.mkdtemp(prefix="torch-trt-frontend-"))
+work_path = Path(__file__).resolve().parent / "output"
 
 class Simple(torch.nn.Module):
     """Exportable by anything, used wherever the model is not the point."""
@@ -211,6 +213,7 @@ def case_backend_options() -> None:
     return
 
 if __name__ == "__main__":
+    reset_output_directory(work_path)
     case_two_spellings()
     case_when_is_the_engine_built()
     case_data_dependent_control_flow()

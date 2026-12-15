@@ -37,7 +37,6 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
-
 torch.manual_seed(31193)
 
 N_FEATURE, N_DEPTH, BATCH = 1024, 8, 64

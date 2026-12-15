@@ -35,7 +35,6 @@ import torch
 import torch_tensorrt
 import torchvision.models as models
 
-
 torch.manual_seed(31193)
 
 N_WARMUP, N_TEST = 50, 300

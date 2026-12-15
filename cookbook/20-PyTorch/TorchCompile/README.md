@@ -75,7 +75,7 @@ python3 main.py
 2. 用 `spawn` 启动独立 Python 进程，从文件加载 `model.pt2`，依次验证 batch `1, 2, 4, 8, 16`。
 3. 用 CMake 和当前 PyTorch 的 LibTorch 编译 `inference.cpp`。独立的 C++ 进程加载同一个包，逐一核对分类概率和 Top-1。
 
-运行目录会生成 `model.pt2`、BF16 输入和参考输出 `batch-*.bin`，以及 `build/aoti_inference`。
+`output/aoti/` 保留 `model.pt2`、BF16 输入和参考输出 `batch-*.bin`、编译缓存、CMake 构建文件和 `aoti_inference`。`output/` 下还保留各 JIT 模式、动态形状和 CPU 的缓存，以及 `torchscript/` 中的 `trace.pt` 和 `script.pt`。重跑前清理整个 `output/`。
 AOTI 单独报告导出、打包、加载和逐 batch 调用时间。表中的稳态数据使用与 JIT 相同的预热和采样次数。
 
 ## 手动 CUDA Graph
@@ -104,10 +104,10 @@ AMD Ryzen 7 7800X3D 上的实测稳态 P50，单位为 ms/次。
 PyTorch 已弃用 TorchScript。这段保留 CPU 上带 `if x.sum() > 0` 的小模型，用相同形状、内容符号相反
 的输入，对比 `torch.jit.trace` 和 `torch.jit.script`。两份模型分别写入 `.pt` 后再加载。
 
-| 方式 | 本例行为 |
-| --- | --- |
-| `trace` | 记录正输入实际走过的分支。换成负输入后，加载的归档仍执行加法。 |
-| `script` | 在 IR 中保留 `prim::If`。同一个归档可正确处理正、负输入。 |
+| 方式     | 本例行为                                                       |
+| -------- | -------------------------------------------------------------- |
+| `trace`  | 记录正输入实际走过的分支。换成负输入后，加载的归档仍执行加法。 |
+| `script` | 在 IR 中保留 `prim::If`。同一个归档可正确处理正、负输入。      |
 
 Trace 的检查只覆盖提供的输入。Script 需要访问源码，并受 TorchScript 支持的 Python 子集和算子限制。
 [TorchScript 文档](https://docs.pytorch.org/docs/2.15/jit.html) · [trace 文档](https://docs.pytorch.org/docs/2.15/generated/torch.jit.trace.html) · [script 文档](https://docs.pytorch.org/docs/2.15/generated/torch.jit.script.html)

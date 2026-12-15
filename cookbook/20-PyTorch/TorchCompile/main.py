@@ -21,7 +21,6 @@ import platform
 import statistics
 import subprocess
 import sys
-import tempfile
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -29,11 +28,12 @@ import torch
 from torch.profiler import ProfilerActivity, profile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from utils import INPUT_SHAPE, NUM_CLASSES, MnistGatedGemm, make_input, print_environment, time_block
-from torchscript_legacy import demonstrate_torchscript
+from utils import INPUT_SHAPE, NUM_CLASSES, MnistGatedGemm, make_input, print_environment, time_block, compiler_cache_environment, reset_output_directory
 
 SOURCE_DIR = Path(__file__).resolve().parent
-PACKAGE_PATH = SOURCE_DIR / "model.pt2"
+OUTPUT_DIR = SOURCE_DIR / "output"
+AOTI_DIR = OUTPUT_DIR / "aoti"
+PACKAGE_PATH = AOTI_DIR / "model.pt2"
 MODES = ("eager", "default", "reduce-overhead", "max-autotune")
 BATCHES = (1, 2, 4, 8, 16)
 BATCH_TRACE = (4, 8, 4, 12, 8, 16)
@@ -43,25 +43,29 @@ CUDA_GRAPH_REPLAYS = 100
 PROBABILITY_RTOL = 0.03
 PROBABILITY_ATOL = 0.005
 
+class DataBranchModel(torch.nn.Module):
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if x.sum() > 0:
+            return x + 2
+        return x - 2
 
 def make_model(device="cuda"):
     torch.manual_seed(0)
     return MnistGatedGemm().eval().to(device).bfloat16()
 
-
 def check_outputs(actual, expected):
     torch.testing.assert_close(actual[0], expected[0], rtol=PROBABILITY_RTOL, atol=PROBABILITY_ATOL)
     torch.testing.assert_close(actual[1], expected[1], rtol=0, atol=0)
 
-
 class CountingInductor:
+
     def __init__(self):
         self.graph_count = 0
 
     def __call__(self, graph, example_inputs):
         self.graph_count += 1
         return torch._inductor.compile(graph, example_inputs)
-
 
 def time_call(model, x):
     torch.cuda.synchronize()
@@ -70,21 +74,17 @@ def time_call(model, x):
         torch.cuda.synchronize()
     return output, timing.elapsed_ms
 
-
 def steady_p50(model, x):
     for _ in range(WARMUP):
         model(x)
     return statistics.median(time_call(model, x)[1] for _ in range(SAMPLES))
-
 
 def count_kernels(model, x):
     # Profile an already warmed call so compiler activity does not enter the count.
     with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as profiler:
         model(x)
         torch.cuda.synchronize()
-    return sum(event.device_type == torch.autograd.DeviceType.CUDA and not event.name.lower().startswith(
-        ("memcpy", "memset")) for event in profiler.events())
-
+    return sum(event.device_type == torch.autograd.DeviceType.CUDA and not event.name.lower().startswith(("memcpy", "memset")) for event in profiler.events())
 
 @torch.inference_mode()
 def benchmark(mode):
@@ -107,11 +107,10 @@ def benchmark(mode):
         p50_ms = steady_p50(candidate, x)
         if counters["stats"]["unique_graphs"] != graphs_after_first:
             raise RuntimeError(f"Unexpected recompilation after the first call for {mode}, batch={batch}")
-        peak_mib = torch.cuda.max_memory_allocated() / (1024**2)
+        peak_mib = torch.cuda.max_memory_allocated() / (1024 ** 2)
         kernels = count_kernels(candidate, x)
         print(f"batch={batch}, mode={mode}, first={first_ms:.3f} ms, steady_p50={p50_ms:.3f} ms, "
               f"new_graphs={graphs_after_first - graphs_before}, peak_allocated={peak_mib:.2f} MiB, CUDA kernels={kernels}, parity=PASS")
-
 
 @torch.inference_mode()
 def demonstrate_dynamic_shapes():
@@ -130,7 +129,6 @@ def demonstrate_dynamic_shapes():
         if dynamic is False:
             assert counts[-1] == len(set(BATCH_TRACE)), counts
         print(f"dynamic={str(dynamic):5s}, batches={BATCH_TRACE}, cumulative compiles={tuple(counts)}, parity=PASS")
-
 
 @torch.inference_mode()
 def demonstrate_cuda_graph():
@@ -169,7 +167,6 @@ def demonstrate_cuda_graph():
             graph.replay()
         torch.cuda.synchronize()
 
-
 @torch.inference_mode()
 def benchmark_cpu(threads):
     from torch.utils.benchmark import Timer
@@ -186,32 +183,28 @@ def benchmark_cpu(threads):
     for mode, candidate in (("eager", model), ("inductor", compiled)):
         for _ in range(WARMUP):
             candidate(x)
-        measurement = Timer("candidate(x)", globals={"candidate": candidate, "x": x},
-                            num_threads=threads).blocked_autorange(min_run_time=0.3)
+        measurement = Timer("candidate(x)", globals={"candidate": candidate, "x": x}, num_threads=threads).blocked_autorange(min_run_time=0.3)
         print(f"CPU batch={batch}, threads={threads}, mode={mode}, steady_p50={measurement.median * 1000:.3f} ms, parity=PASS")
-
 
 def run_cpu_benchmarks():
     available_cpus = os.process_cpu_count() if hasattr(os, "process_cpu_count") else os.cpu_count()
     cpu_info = Path("/proc/cpuinfo")
     cpu_name = platform.processor() or platform.machine()
     if cpu_info.is_file():
-        cpu_name = next((line.partition(":")[2].strip() for line in cpu_info.read_text().splitlines()
-                         if line.startswith("model name")), cpu_name)
+        cpu_name = next((line.partition(":")[2].strip() for line in cpu_info.read_text().splitlines() if line.startswith("model name")), cpu_name)
     print(f"PyTorch {torch.__version__}, CPU {cpu_name}", flush=True)
     for threads in sorted({1, min(4, available_cpus or 1)}):
-        with tempfile.TemporaryDirectory(prefix=f"pytorch-cpu-{threads}-") as cache:
-            env = dict(os.environ, TORCHINDUCTOR_CACHE_DIR=cache)
-            subprocess.run([sys.executable, "-u", "-c", "from main import benchmark_cpu; import sys; benchmark_cpu(int(sys.argv[1]))",
-                            str(threads)], cwd=SOURCE_DIR, env=env, check=True)
-
+        cache = OUTPUT_DIR / f"cpu-{threads}"
+        env = dict(os.environ, **compiler_cache_environment(cache))
+        subprocess.run([sys.executable, "-u", "-c", "from main import benchmark_cpu; import sys; benchmark_cpu(int(sys.argv[1]))", str(threads)], cwd=SOURCE_DIR, env=env, check=True)
 
 @torch.inference_mode()
 def export_model():
+    AOTI_DIR.mkdir(parents=True, exist_ok=True)
     model = make_model()
     x = make_input(8).bfloat16()
     with time_block("Export graph"):
-        exported_model = torch.export.export(model, (x,), dynamic_shapes=({0: torch.export.Dim("batch", min=1, max=16)},))
+        exported_model = torch.export.export(model, (x, ), dynamic_shapes=({0: torch.export.Dim("batch", min=1, max=16)}, ))
     print(f"Input constraints {exported_model.range_constraints}")
 
     export_module = exported_model.module()
@@ -220,41 +213,39 @@ def export_model():
         prob, label = model(x)
         check_outputs(export_module(x), (prob, label))
         # NumPy writes the raw BF16 bits through a uint16 view.
-        x.cpu().view(torch.uint16).numpy().tofile(SOURCE_DIR / f"batch-{batch}-x.bin")
-        prob.cpu().numpy().tofile(SOURCE_DIR / f"batch-{batch}-prob.bin")
-        label.cpu().numpy().tofile(SOURCE_DIR / f"batch-{batch}-label.bin")
+        x.cpu().view(torch.uint16).numpy().tofile(AOTI_DIR / f"batch-{batch}-x.bin")
+        prob.cpu().numpy().tofile(AOTI_DIR / f"batch-{batch}-prob.bin")
+        label.cpu().numpy().tofile(AOTI_DIR / f"batch-{batch}-label.bin")
 
     with time_block("Compile and package (freezing + max_autotune)"):
-        torch._inductor.aoti_compile_and_package(exported_model, package_path=str(PACKAGE_PATH),
-                                                 inductor_configs={"max_autotune": True})
+        torch._inductor.aoti_compile_and_package(exported_model, package_path=str(PACKAGE_PATH), inductor_configs={"max_autotune": True})
     print(f"AOTI package {PACKAGE_PATH.stat().st_size / 1024:.1f} KiB")
-
 
 @torch.inference_mode()
 def run_in_python():
     torch.cuda.synchronize()
     with time_block("Python package load"):
+        # device_index=-1 uses the current CUDA device. An explicit index such as 1
+        # loads on cuda:1, so inference inputs must also be on cuda:1.
         model = torch._inductor.aoti_load_package(str(PACKAGE_PATH), run_single_threaded=True)
         torch.cuda.synchronize()
     for batch in BATCHES:
-        x = torch.from_file(str(SOURCE_DIR / f"batch-{batch}-x.bin"), size=batch * math.prod(INPUT_SHAPE), dtype=torch.bfloat16).reshape(batch, *INPUT_SHAPE).cuda()
-        prob = torch.from_file(str(SOURCE_DIR / f"batch-{batch}-prob.bin"), size=batch * NUM_CLASSES, dtype=torch.float32).reshape(batch, NUM_CLASSES)
-        label = torch.from_file(str(SOURCE_DIR / f"batch-{batch}-label.bin"), size=batch, dtype=torch.int32).reshape(batch, 1)
+        x = torch.from_file(str(AOTI_DIR / f"batch-{batch}-x.bin"), size=batch * math.prod(INPUT_SHAPE), dtype=torch.bfloat16).reshape(batch, *INPUT_SHAPE).cuda()
+        prob = torch.from_file(str(AOTI_DIR / f"batch-{batch}-prob.bin"), size=batch * NUM_CLASSES, dtype=torch.float32).reshape(batch, NUM_CLASSES)
+        label = torch.from_file(str(AOTI_DIR / f"batch-{batch}-label.bin"), size=batch, dtype=torch.int32).reshape(batch, 1)
         output, first_ms = time_call(model, x)
         check_outputs(tuple(tensor.cpu() for tensor in output), (prob, label))
         del output
         p50_ms = steady_p50(model, x)
         print(f"batch={batch}, mode=aoti-python, first={first_ms:.3f} ms, steady_p50={p50_ms:.3f} ms, parity=PASS")
 
-
 def run_aoti():
     print_environment()
 
     # Inductor reads this flag at import time. Set it in a fresh compiler process
     # so AOTI can fold weight-dependent constants without affecting JIT benchmarks.
-    compile_env = dict(os.environ, TORCHINDUCTOR_FREEZING="1")
-    subprocess.run([sys.executable, "-u", "-c", "from main import export_model; export_model()"],
-                   cwd=SOURCE_DIR, env=compile_env, check=True)
+    compile_env = dict(os.environ, TORCHINDUCTOR_FREEZING="1", **compiler_cache_environment(AOTI_DIR))
+    subprocess.run([sys.executable, "-u", "-c", "from main import export_model; export_model()"], cwd=SOURCE_DIR, env=compile_env, check=True)
 
     # Python workflow, run inference in a new process to avoid using initialized CUDA
     python_runner = get_context("spawn").Process(target=run_in_python)
@@ -264,27 +255,52 @@ def run_aoti():
         raise RuntimeError(f"Python package runner exited with code {python_runner.exitcode}")
 
     # C++ workflow, run inference in a new process, both subprocess or multiprocessing are OK
-    build_dir = SOURCE_DIR / "build"
+    # Keep CMake products beside the package and reference tensors.
     major, minor = torch.cuda.get_device_capability()
-    command = ["cmake", "-S", str(SOURCE_DIR), "-B", str(build_dir), "-DCMAKE_BUILD_TYPE=Release",
-               f"-DCMAKE_PREFIX_PATH={torch.utils.cmake_prefix_path}", f"-DTORCH_CUDA_ARCH_LIST={major}.{minor}"]
+    command = ["cmake", "-S", str(SOURCE_DIR), "-B", str(AOTI_DIR), "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_PREFIX_PATH={torch.utils.cmake_prefix_path}", f"-DTORCH_CUDA_ARCH_LIST={major}.{minor}"]
     subprocess.run(command, check=True)
-    subprocess.run(["cmake", "--build", str(build_dir), "--parallel", "2"], check=True)
-    subprocess.run([str(build_dir / "aoti_inference"), str(PACKAGE_PATH), str(WARMUP), str(SAMPLES), *(str(batch) for batch in BATCHES)], check=True)
+    subprocess.run(["cmake", "--build", str(AOTI_DIR), "--parallel", "2"], check=True)
+    subprocess.run([str(AOTI_DIR / "aoti_inference"), str(PACKAGE_PATH), str(WARMUP), str(SAMPLES), *(str(batch) for batch in BATCHES)], check=True)
 
+@torch.inference_mode()
+def demonstrate_torchscript():
+    print(f"PyTorch {torch.__version__}")
+    model = DataBranchModel().eval()
+    positive = torch.ones(4)
+    negative = -positive
+    directory = OUTPUT_DIR / "torchscript"
+    directory.mkdir(parents=True, exist_ok=True)
+    trace_path = str(directory / "trace.pt")
+    script_path = str(directory / "script.pt")
+    torch.jit.save(torch.jit.trace(model, (positive, )), trace_path)
+    torch.jit.save(torch.jit.script(model), script_path)
+    traced = torch.jit.load(trace_path, map_location="cpu")
+    scripted = torch.jit.load(script_path, map_location="cpu")
+
+    print("Loaded trace graph")
+    print(traced.graph)
+    print("Loaded script graph")
+    print(scripted.graph)
+    for x in (positive, negative):
+        torch.testing.assert_close(scripted(x), model(x), rtol=0, atol=0)
+    torch.testing.assert_close(traced(positive), model(positive), rtol=0, atol=0)
+    trace_negative = traced(negative)
+    torch.testing.assert_close(trace_negative, negative + 2, rtol=0, atol=0)
+    assert not torch.equal(trace_negative, model(negative))
+    print(f"Negative input, traced output {trace_negative.tolist()}, eager and scripted output {scripted(negative).tolist()}")
+    print("Trace branch specialization and script correctness verified")
 
 def main():
+    reset_output_directory(OUTPUT_DIR)
     print("torch.compile modes", flush=True)
     for mode in MODES:
         # Separate processes keep each first-call measurement independent of Dynamo's in-memory cache.
-        with tempfile.TemporaryDirectory(prefix=f"pytorch-{mode}-") as directory:
-            cache = Path(directory)
-            env = dict(os.environ, TORCHINDUCTOR_CACHE_DIR=str(cache / "inductor"), TRITON_CACHE_DIR=str(cache / "triton"))
-            subprocess.run([sys.executable, "-u", "-c",
-                            "from main import benchmark; import sys; benchmark(sys.argv[1])",
-                            mode], cwd=SOURCE_DIR, env=env, check=True)
+        cache = OUTPUT_DIR / f"jit-{mode}"
+        env = dict(os.environ, **compiler_cache_environment(cache))
+        subprocess.run([sys.executable, "-u", "-c", "from main import benchmark; import sys; benchmark(sys.argv[1])", mode], cwd=SOURCE_DIR, env=env, check=True)
 
     print("\ntorch.compile dynamic shapes", flush=True)
+    os.environ.update(compiler_cache_environment(OUTPUT_DIR / "dynamic-shapes"))
     demonstrate_dynamic_shapes()
 
     print("\nAOTInductor export and deployment", flush=True)
@@ -298,8 +314,8 @@ def main():
 
     print("\nTorchScript (deprecated)", flush=True)
     demonstrate_torchscript()
-    print("Finish")
 
+    print("Finish")
 
 if __name__ == "__main__":
     main()

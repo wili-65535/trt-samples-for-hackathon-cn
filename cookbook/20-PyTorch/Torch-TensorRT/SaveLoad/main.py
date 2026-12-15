@@ -28,7 +28,7 @@ See `../DynamicShapes/` for how the dynamic dimension is declared in the first
 place; this example is only about surviving save and load.
 """
 
-import tempfile
+import sys
 import time
 from pathlib import Path
 
@@ -36,6 +36,8 @@ import torch
 import torch.nn as nn
 import torch_tensorrt
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from utils import reset_output_directory
 
 torch.manual_seed(31193)
 
@@ -43,7 +45,7 @@ N_FEATURE_IN, N_FEATURE_OUT = 10, 5
 BATCH_MIN, BATCH_OPT, BATCH_MAX = 1, 8, 32
 BATCH_EXAMPLE = 4  # Deliberately not `opt`, so a wrong specialization is obvious
 
-work_path = Path(tempfile.mkdtemp(prefix="torch-trt-saveload-"))
+work_path = Path(__file__).resolve().parent / "output"
 
 class SimpleModel(nn.Module):
     """One `Linear`, enough to own an engine and nothing more."""
@@ -177,6 +179,7 @@ def case_multiple_dynamic_dimension() -> None:
     return
 
 if __name__ == "__main__":
+    reset_output_directory(work_path)
     case_roundtrip()
     case_what_preserves_dynamism()
     case_multiple_dynamic_dimension()

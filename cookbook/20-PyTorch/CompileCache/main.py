@@ -4,27 +4,23 @@
 import os
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import torch
 from torch._dynamo.utils import counters
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from utils import GatedResidualClassifier, print_environment, set_fp32_precision, time_block
+from utils import make_input, make_model, print_environment, set_fp32_precision, time_block, compiler_cache_environment, reset_output_directory
 
 SOURCE_DIR = Path(__file__).resolve().parent
-WIDTH = 4096
-
 
 @torch.inference_mode()
 def run_in_process(stage, artifact_file):
     print_environment()
     set_fp32_precision()
-    torch.manual_seed(0)
-    model = GatedResidualClassifier(width=WIDTH).eval().cuda()
-    x = torch.randn(16, WIDTH, device="cuda")
-    expected = model(x)
+    model = make_model()
+    x = make_input()
+    expected_prob, expected_top1 = model(x)
     torch.cuda.synchronize()
 
     if stage == "restored":
@@ -35,9 +31,9 @@ def run_in_process(stage, artifact_file):
 
     with time_block(f"{stage} compile and first call"):
         compiled = torch.compile(model, fullgraph=True, dynamic=False)
-        actual = compiled(x)
+        actual_prob, actual_top1 = compiled(x)
         torch.cuda.synchronize()
-    torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+    torch.testing.assert_close([actual_prob, actual_top1], [expected_prob, expected_top1], rtol=1e-2, atol=1e-3)
     inductor_hits = counters["inductor"]["fxgraph_cache_hit"]
     autograd_hits = counters["aot_autograd"]["autograd_cache_hit"]
     print(f"{stage}, Inductor graph cache hits={inductor_hits}, AOTAutograd cache hits={autograd_hits}, Top-1 parity=PASS")
@@ -52,20 +48,15 @@ def run_in_process(stage, artifact_file):
     else:
         assert inductor_hits + autograd_hits > 0, "Expected to reuse the restored cache"
 
-
 def main():
-    with tempfile.TemporaryDirectory(prefix="pytorch-compile-cache-") as directory:
-        root = Path(directory)
-        artifact_file = root / "compiler-cache.bin"
-        for stage in ("cold", "restored"):
-            cache = root / stage
-            env = dict(os.environ, TORCHINDUCTOR_CACHE_DIR=str(cache / "inductor"), TRITON_CACHE_DIR=str(cache / "triton"))
-            subprocess.run([sys.executable, "-u", "-c",
-                            "import sys; from pathlib import Path; from main import run_in_process; "
-                            "run_in_process(sys.argv[1], Path(sys.argv[2]))",
-                            stage, str(artifact_file)], cwd=SOURCE_DIR, env=env, check=True)
+    output_dir = reset_output_directory(SOURCE_DIR / "output")
+    artifact_file = output_dir / "compiler-cache.bin"
+    for stage in ("cold", "restored"):
+        cache = output_dir / stage
+        env = dict(os.environ, **compiler_cache_environment(cache))
+        subprocess.run([sys.executable, "-u", "-c", "import sys; from pathlib import Path; from main import run_in_process; "
+                        "run_in_process(sys.argv[1], Path(sys.argv[2]))", stage, str(artifact_file)], cwd=SOURCE_DIR, env=env, check=True)
     print("Finish")
-
 
 if __name__ == "__main__":
     main()

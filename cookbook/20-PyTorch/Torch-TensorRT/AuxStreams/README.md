@@ -4,7 +4,7 @@ Torch-TensorRT 可以在构建时把 `max_aux_streams` 传给 TensorRT 的 `IBui
 
 `0` 强制引擎单流。正值是每个引擎允许的辅助流上限，主流单独计算。默认 `None` 沿用 TensorRT 自身的策略。TensorRT builder 按层依赖和性能估算决定实际使用多少条，可能低于设定值。有多条流时，TensorRT 会在 enqueue 的入口和出口安排辅助流与主流的同步，使用者仍在主流等待整次推理。辅助流可能限制激活内存复用。它的调度范围是单个 TensorRT 引擎，Torch-TensorRT 把模型分成多个引擎或回退段时，应分别检查各引擎。 [TensorRT 单次推理多流](https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/optimization.html#within-inference-multi-streaming)
 
-在本目录执行 `python3 main.py`。程序使用 [MultiStream](../../MultiStream/README.md) 的合成双分支模型，以 FP16 强类型输入从同一导出图分别构建上限为 0 和 2 的 TensorRT 引擎。使用公开的 `convert_exported_program_to_serialized_trt_engine` 获取 engine bytes，反序列化后直接读取 `engine.num_aux_streams` 和 `engine.device_memory_size_v2`，并验证两组请求的数值与延迟。 [Torch-TensorRT 原始引擎 API](https://docs.pytorch.org/TensorRT/py_api/dynamo.html)
+在本目录执行 `python3 main.py`。程序使用 各含四层残差 GEMM 的合成双分支模型，以 FP16 强类型输入从同一导出图分别构建上限为 0 和 2 的 TensorRT 引擎。使用公开的 `convert_exported_program_to_serialized_trt_engine` 获取 engine bytes，反序列化后直接读取 `engine.num_aux_streams` 和 `engine.device_memory_size_v2`，并验证两组请求的数值与延迟。 [Torch-TensorRT 原始引擎 API](https://docs.pytorch.org/TensorRT/py_api/dynamo.html)
 
 ## SM120 实测
 

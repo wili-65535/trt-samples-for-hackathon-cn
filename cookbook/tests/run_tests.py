@@ -54,7 +54,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG_DIRECTORY_ENV = "TRT_COOKBOOK_TEST_LOG_DIR"
 LOG_ROOT_ENV = "TRT_COOKBOOK_TEST_LOG_ROOT"
 LOG_DIRECTORY_NAMES = {(10, 0): "output-sm100", (12, 0): "output-sm120"}
-LOG_ARCHIVE_PREFIXES = tuple(f"tests/{name}/" for name in LOG_DIRECTORY_NAMES.values()) + ("tests/output/",)
+LOG_ARCHIVE_PREFIXES = tuple(f"tests/{name}/" for name in LOG_DIRECTORY_NAMES.values()) + ("tests/output/", )
 NON_TEST_LOGS = {Path("05-Tool/EnginePrinter/log-main.py-internal.log")}
 NON_TEST_LOG_DIRS = {Path("05-Tool/ListAPIs/output")}
 
@@ -270,9 +270,10 @@ def _path_match(relpath: str, patterns: list[str] | None) -> bool:
 def _discover_examples(base_dir: Path) -> list[Path]:
     candidates: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(base_dir):
-        dirnames[:] = [d for d in dirnames if d not in DEFAULT_SKIP_DIRS and not d.startswith(".")]
-
         current = Path(dirpath)
+        dirnames[:] = [d for d in dirnames if d not in DEFAULT_SKIP_DIRS and not d.startswith(".")]
+        if current.is_relative_to(base_dir / "20-PyTorch") and "output" in dirnames:
+            dirnames.remove("output")
 
         has_main = "main.py" in filenames
         has_yaml = "unit_test.yaml" in filenames
@@ -357,7 +358,6 @@ def _default_log_root() -> Path:
         pass
     return ROOT / "tests" / name
 
-
 @contextmanager
 def _lock_log_root(log_root: Path):
     """Keep a default sweep from rotating logs while another run is writing them."""
@@ -368,7 +368,6 @@ def _lock_log_root(log_root: Path):
         fcntl.flock(lock, fcntl.LOCK_EX)
         yield
 
-
 def _archive_log_root(log_root: Path) -> None:
     if log_root.exists() or log_root.is_symlink():
         timestamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
@@ -376,17 +375,15 @@ def _archive_log_root(log_root: Path) -> None:
         log_root.rename(previous)
         print(f"Previous test logs: {previous}")
 
-
 def _case_logs(case_dir: Path, log_root: Path) -> dict[Path, tuple[int, int, int]]:
     """Find case-local logs that still serve as working files during a test."""
     logs = {}
     archive_dirs = {log_root, log_root / case_dir.relative_to(ROOT)}
+    if case_dir.is_relative_to(ROOT / "20-PyTorch"):
+        archive_dirs.add(case_dir / "output")
     for dirpath, dirnames, filenames in os.walk(case_dir):
         directory = Path(dirpath)
-        dirnames[:] = [
-            name for name in dirnames if not name.startswith(".") and name != "__pycache__"
-            and directory / name not in archive_dirs and (directory / name).relative_to(ROOT) not in NON_TEST_LOG_DIRS
-        ]
+        dirnames[:] = [name for name in dirnames if not name.startswith(".") and name != "__pycache__" and directory / name not in archive_dirs and (directory / name).relative_to(ROOT) not in NON_TEST_LOG_DIRS]
         for filename in filenames:
             path = directory / filename
             if path.suffix != ".log" or path.is_symlink() or path.relative_to(ROOT) in NON_TEST_LOGS:
@@ -589,7 +586,6 @@ def main() -> int:
         if full_sweep and not override_log_root and not args.dry_run:
             _archive_log_root(args.log_root)
         return _run_specs(specs, args)
-
 
 def _run_specs(specs: list[ExampleSpec], args: argparse.Namespace) -> int:
     if not args.dry_run:

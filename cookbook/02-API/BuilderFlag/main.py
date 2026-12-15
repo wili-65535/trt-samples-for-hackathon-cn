@@ -279,7 +279,9 @@ def case_cache_flags():
 @case_mark
 def case_monitor_memory():
     """`MONITOR_MEMORY` adds build-time memory reporting to the log - and nothing to the plan."""
+
     class MemoryLogger(CookbookLogger):
+
         def __init__(self):
             super().__init__(min_severity=trt.Logger.Severity.INFO)
             self.reported_peak = False
