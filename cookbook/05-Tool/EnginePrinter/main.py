@@ -15,6 +15,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import argparse
 from pathlib import Path
 
 from tensorrt_cookbook import (TRTWrapperV1, build_mnist_network_trt, case_mark, print_engine_io_information)
@@ -45,9 +46,23 @@ def case_simple():
         print("Skip usage of `print_engine_information` since it reads TensorRT engine internal metadata which is not public.")
 
     # Print engine input / output information
-    print_engine_io_information(trt_file=trt_file)
+    return print_engine_io_information(trt_file=trt_file)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Print TensorRT engine I/O and optimization profiles.")
+    parser.add_argument("plan", type=Path, nargs="?", help="inspect an existing plan instead of building the example")
+    parser.add_argument("--allow-host-code", action="store_true", help="allow executable code embedded in a trusted plan")
+    args = parser.parse_args()
+    if args.plan is None:
+        if args.allow_host_code:
+            parser.error("--allow-host-code requires a plan file")
+        success = case_simple()
+    else:
+        success = print_engine_io_information(trt_file=args.plan, allow_host_code=args.allow_host_code)
+    if success:
+        print("Finish")
+    return 0 if success else 1
 
 if __name__ == "__main__":
-    case_simple()
-
-    print("Finish")
+    raise SystemExit(main())

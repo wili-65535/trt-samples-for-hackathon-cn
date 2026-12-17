@@ -17,4 +17,5 @@ RTX PRO 5000（SM120）、Torch-TensorRT `2.14.0a0`、TensorRT `11.3.0.99`。两
 | 1024 | 0 | 0 | 5122 | 0.064 / 0.068 |
 | 1024 | 2 | 1 | 9218 | 0.068 / 0.070 |
 
-两档 batch 允许 2 条辅助流时，builder 实际都选了 1 条。结合延迟与 context 内存读数一起判断配置是否划算。 [SM120 测试日志](../../../tests/output-sm120/20-PyTorch/Torch-TensorRT/AuxStreams/log-main.py.log)
+两档 batch 允许 2 条辅助流时，builder 实际都选了 1 条。结合延迟与 context 内存读数一起判断配置是否划算。
+[本轮 SM120 测试日志](../../../tests/output-sm120/20-PyTorch/Torch-TensorRT/AuxStreams/log-main.py.log)

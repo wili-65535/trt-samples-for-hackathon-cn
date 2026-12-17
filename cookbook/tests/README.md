@@ -49,6 +49,13 @@ Notes:
 - `skip` supports both paths and glob patterns (same syntax as `--include/--exclude`)
 - This file is intended for a global skip list; for temporary per-directory skipping, `.skip_unit_test` is still supported
 
+## Temporary files
+
+Each execution gets a unique `tests/.tmp-*/` directory. The runner sets `TMPDIR`, `TMP`, and
+`TEMP` to that directory for example commands and their subprocesses, and removes it at the
+end of the run, including when an example fails. Listing and dry runs create no temporary
+directory. Paths explicitly chosen by an example or tool follow that tool's configuration.
+
 ## 2) Field Definitions (v1)
 
 ```yaml

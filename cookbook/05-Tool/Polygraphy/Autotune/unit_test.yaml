@@ -1,0 +1,8 @@
+version: 1
+name: 05-Tool/Polygraphy/Autotune
+enabled: true
+tags:
+  - plugin
+timeout: 180
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1

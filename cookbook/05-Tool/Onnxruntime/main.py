@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """ONNX Runtime, for people who are actually deploying with TensorRT.
 
 The reason a TensorRT cookbook has an onnxruntime directory is not that ORT is a competitor - it is

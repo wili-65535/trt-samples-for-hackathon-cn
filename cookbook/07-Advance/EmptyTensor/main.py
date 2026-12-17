@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Empty (zero-volume) tensors, in the situation where they actually show up.
 
 A detector that filters boxes by score produces **no boxes at all** on plenty of real frames, and

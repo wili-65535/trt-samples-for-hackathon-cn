@@ -1,13 +1,23 @@
 PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
-Build and register CUDA extension: 45156.709 ms
+
+Triton kernel and Inductor fusion
+eager ATen, 100 calls: 1.325 ms
+Inductor, 100 calls: 3.729 ms
+Inductor: parity=PASS
+custom Triton, 100 calls: 1.662 ms
+custom Triton: parity=PASS
+Compiled custom operator: parity=PASS
+
+Weighted Triton and CUDA operators
+Build and register CUDA extension: 55392.349 ms
 triton eager backward: input and all parameters passed
 triton torch.compile backward: input and all parameters passed
 triton eager: both inputs passed
 triton torch.compile fullgraph: both inputs passed
 triton eager + manual CUDA Graph: both inputs passed
 triton torch.compile + manual CUDA Graph: both inputs passed
-USDT:2026-12-11 09:22:28 375763:375763 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 09:22:28 375763:375763 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 05:40:13 689038:689038 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:40:13 689038:689038 SyncActivityProfilerHandler.cpp:46] profiler_stop
 triton reduce-overhead: both inputs passed, CUDA Graph launches=1
 triton custom FX targets: ['cookbook_weighted_triton.affine.default']
 triton torch.export save/load: both inputs passed
@@ -23,15 +33,15 @@ triton torch.export save/load: both inputs passed
   warnings.warn(
 triton TorchScript trace save/load: both inputs passed
 triton TorchScript script save/load: both inputs passed
-triton AOTI compile and package: 3484.408 ms
+triton AOTI compile and package: 15717.170 ms
 cuda eager backward: input and all parameters passed
 cuda torch.compile backward: input and all parameters passed
 cuda eager: both inputs passed
 cuda torch.compile fullgraph: both inputs passed
 cuda eager + manual CUDA Graph: both inputs passed
 cuda torch.compile + manual CUDA Graph: both inputs passed
-USDT:2026-12-11 09:22:33 375763:375763 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 09:22:33 375763:375763 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 05:40:31 689038:689038 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:40:31 689038:689038 SyncActivityProfilerHandler.cpp:46] profiler_stop
 cuda reduce-overhead: both inputs passed, CUDA Graph launches=1
 cuda custom FX targets: ['cookbook_weighted_cuda.affine.default']
 cuda torch.export save/load: both inputs passed
@@ -47,7 +57,9 @@ cuda torch.export save/load: both inputs passed
   warnings.warn(
 cuda TorchScript trace save/load: both inputs passed
 cuda TorchScript script save/load: both inputs passed
-cuda AOTI compile and package: 3060.605 ms
+cuda AOTI compile and package: 4700.681 ms
+[W1217 05:40:40.109039634 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/aotinductor_mrWmJn: Device or resource busy
+[W1217 05:40:40.131518983 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/aotinductor_wep5Ey: Device or resource busy
 triton AOTI in fresh process: both inputs passed
 triton AOTI + manual CUDA Graph: both inputs passed
 cuda AOTI in fresh process: both inputs passed

@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Refitting an engine that was built with sparse weights: what may the new weights be?
 
 `main.py` shows the `SPARSE_WEIGHTS` builder flag. This file asks the question that only

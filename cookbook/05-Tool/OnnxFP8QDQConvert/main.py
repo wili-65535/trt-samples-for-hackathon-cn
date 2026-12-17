@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Turn Transformer-Engine's custom FP8 Q/DQ operators into standard opset-19 Q/DQ.
 
 Transformer-Engine exports FP8 quantisation as **custom operators** in the `trt` domain,

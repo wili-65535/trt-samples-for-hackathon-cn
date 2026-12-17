@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Do the three graph APIs survive a 1.6 GB / 6119-node model?
 
 The worry with any object-oriented wrapper is that it materializes every weight

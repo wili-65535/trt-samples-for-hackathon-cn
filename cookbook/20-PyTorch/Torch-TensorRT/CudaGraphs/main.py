@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Replaying a compiled module as a CUDA graph instead of launching kernel by kernel.
 
 `torch_tensorrt.runtime.enable_cudagraphs(module)` records the module's kernel

@@ -46,7 +46,7 @@ RTX PRO 5000（SM120）、PyTorch `2.14.0a0+b2c75dd062.nv26.09`、CUDA 13.4。�
 | eager / torch.compile / AOTI + 手动 CUDA Graph | 三条都通过 | 三条都通过 |
 | torch.compile `reduce-overhead` | 通过，观测到 graph launch | 通过，观测到 graph launch |
 
-[SM120 合并后的测试日志](../../tests/output-sm120/20-PyTorch/WeightedCustomOps/log-main.py.merged-triton.log)
+[本轮 SM120 测试日志](../../tests/output-sm120/20-PyTorch/WeightedCustomOps/log-main.py.log)
 
 ## ONNX 与 Torch-TensorRT 补充检查
 
@@ -68,4 +68,4 @@ torch.onnx.export(
 )
 ```
 
-本机 Torch-TensorRT 的严格整图编译也拒绝了两个自定义节点。允许回退时，两份图各通过两个 TensorRT 子引擎和一个执行自定义算子的 PyTorch CUDA 子图完成推理。要在 TensorRT 引擎里执行该算子，可以提供 converter，将等价计算转换成 TensorRT 层，或接入 TensorRT plugin。 [转换检查日志](../../tests/output-sm120/20-PyTorch/WeightedCustomOps/log-backends.log) · [Torch-TensorRT 自定义 Kernel Plugin 范例](../Torch-TensorRT/CustomKernelPlugin/README.md) · [Torch-TensorRT 转换支持](https://docs.pytorch.org/TensorRT/user_guide/compilation/unsupported_ops.html)
+本机 Torch-TensorRT 的严格整图编译也拒绝了两个自定义节点。允许回退时，两份图各通过两个 TensorRT 子引擎和一个执行自定义算子的 PyTorch CUDA 子图完成推理。要在 TensorRT 引擎里执行该算子，可以提供 converter，将等价计算转换成 TensorRT 层，或接入 TensorRT plugin。 [Torch-TensorRT 自定义 Kernel Plugin 范例](../Torch-TensorRT/CustomKernelPlugin/README.md) · [Torch-TensorRT 转换支持](https://docs.pytorch.org/TensorRT/user_guide/compilation/unsupported_ops.html)

@@ -1,17 +1,17 @@
 [TensorRT-Cookbook] Version: 2.0.0
-[12/10/2026-07:37:45] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-[12/10/2026-07:37:49] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:49] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:51] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:54] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:54] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:55] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:57] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:58] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:58] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:58] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:37:58] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-[12/10/2026-07:38:01] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:28] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/17/2026-04:06:32] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:33] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:35] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:38] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:39] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:40] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:42] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:43] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:44] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:44] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:06:44] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/17/2026-04:06:48] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
 ============================== Start [case_mnist,(),{}]
 [CookbookGpuAllocator::__init__]
 [CookbookGpuAllocator::allocate] size=13108480,alignment=512,flag=0
@@ -21,9 +21,9 @@ Input ->DataType.FLOAT, (-1, 1, 28, 28), (1, 1, 28, 28), x
 Output->DataType.FLOAT, (-1, 10), (1, 10), y
 Output->DataType.INT64, (-1,), (1,), z
 After inference
-[CookbookGpuAllocator::deallocate] address=115072827392
-[CookbookGpuAllocator::deallocate] address=115072829440
-[CookbookGpuAllocator::deallocate] address=115058147328
+[CookbookGpuAllocator::deallocate] address=119401349120
+[CookbookGpuAllocator::deallocate] address=119401351168
+[CookbookGpuAllocator::deallocate] address=119386669056
 ============================== End   [case_mnist]
 ============================== Start [case_normal,(0,),{}]
 Identity Layer
@@ -32,7 +32,7 @@ Identity Layer
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 0) [Identity]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=115058147328
+[CookbookGpuAllocator::deallocate] address=119386669056
 ============================== End   [case_normal]
 ============================== Start [case_normal,(1,),{}]
 GEMM + ReLU
@@ -42,8 +42,8 @@ GEMM + ReLU
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 2) [Activation]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=123942936248832
-[CookbookGpuAllocator::deallocate] address=123942935199744
+[CookbookGpuAllocator::deallocate] address=131416749769216
+[CookbookGpuAllocator::deallocate] address=131416748720128
 ============================== End   [case_normal]
 ============================== Start [case_normal,(2,),{}]
 ( GEMM + ReLU ) * 10
@@ -54,9 +54,9 @@ After inference
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 29) [Activation]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=123942962462720
-[CookbookGpuAllocator::deallocate] address=123942964559872
-[CookbookGpuAllocator::deallocate] address=123942949879808
+[CookbookGpuAllocator::deallocate] address=131416775983104
+[CookbookGpuAllocator::deallocate] address=131416778080256
+[CookbookGpuAllocator::deallocate] address=131416763400192
 ============================== End   [case_normal]
 ============================== Start [case_normal,(3,),{}]
 sin(x) + x^T + sum(x,-1)
@@ -66,8 +66,8 @@ sin(x) + x^T + sum(x,-1)
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 4) [ElementWise]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=115058147328
-[CookbookGpuAllocator::deallocate] address=115058149376
+[CookbookGpuAllocator::deallocate] address=119386669056
+[CookbookGpuAllocator::deallocate] address=119386671104
 ============================== End   [case_normal]
 ============================== Start [case_normal,(4,),{}]
 ( sin(x) + x^T + sum(x,-1) ) * 10
@@ -77,8 +77,8 @@ After inference
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 49) [ElementWise]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=115058147328
-[CookbookGpuAllocator::deallocate] address=115060244480
+[CookbookGpuAllocator::deallocate] address=119386669056
+[CookbookGpuAllocator::deallocate] address=119388766208
 ============================== End   [case_normal]
 ============================== Start [case_normal,(5,),{}]
 ( GEMM + ReLU ) * 10 + UNet
@@ -89,9 +89,9 @@ After inference
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 34) [ElementWise]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=123942981337088
-[CookbookGpuAllocator::deallocate] address=123942983434240
-[CookbookGpuAllocator::deallocate] address=123942968754176
+[CookbookGpuAllocator::deallocate] address=131416794857472
+[CookbookGpuAllocator::deallocate] address=131416796954624
+[CookbookGpuAllocator::deallocate] address=131416782274560
 ============================== End   [case_normal]
 ============================== Start [case_normal,(6,),{}]
 Plugin layer with 0B workspace
@@ -100,7 +100,7 @@ Plugin layer with 0B workspace
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 0) [PluginV3_V3ONE]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=115058147328
+[CookbookGpuAllocator::deallocate] address=119386669056
 ============================== End   [case_normal]
 ============================== Start [case_normal,(7,),{}]
 Plugin layer with 1GiB workspace
@@ -110,8 +110,8 @@ Plugin layer with 1GiB workspace
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 0) [PluginV3_V3ONE]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=115058147328
-[CookbookGpuAllocator::deallocate] address=123941481873408
+[CookbookGpuAllocator::deallocate] address=119386669056
+[CookbookGpuAllocator::deallocate] address=131415261839360
 ============================== End   [case_normal]
 ============================== Start [case_normal,(8,),{}]
 Plugin layer with 1 GiB workspace * 10
@@ -121,8 +121,8 @@ Plugin layer with 1 GiB workspace * 10
 Input ->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), x
 Output->DataType.FLOAT, (-1, 512, 512), (1, 512, 512), (Unnamed Layer* 9) [PluginV3_V3ONE]_output
 After inference
-[CookbookGpuAllocator::deallocate] address=115058147328
-[CookbookGpuAllocator::deallocate] address=123940945002496
+[CookbookGpuAllocator::deallocate] address=119386669056
+[CookbookGpuAllocator::deallocate] address=131414724968448
 ============================== End   [case_normal]
 ============================== Start [case_gpu_async_allocator,(),{}]
 Input ->DataType.FLOAT, (-1, 1, 28, 28), (1, 1, 28, 28), x

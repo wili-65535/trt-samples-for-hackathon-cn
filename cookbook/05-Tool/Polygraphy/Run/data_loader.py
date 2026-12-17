@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Feed real MNIST images to `polygraphy run --data-loader-script`.
 
 Without this, Polygraphy generates random inputs, which is fine for checking that two backends

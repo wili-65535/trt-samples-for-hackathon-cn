@@ -1,105 +1,105 @@
 [TensorRT-Cookbook] Version: 2.0.0
-[12/10/2026-07:19:25] [TRT] [I] [MemUsageChange] Init CUDA: CPU +23, GPU +0, now: CPU 163, GPU 356 (MiB)
-[12/10/2026-07:19:26] [TRT] [V] Trying to load shared library libnvinfer_builder_resource_sm120.so.11.3.0
-[12/10/2026-07:19:26] [TRT] [V] Loaded shared library libnvinfer_builder_resource_sm120.so.11.3.0
-[12/10/2026-07:19:26] [TRT] [V] CUDA lazy loading is enabled.
-[12/10/2026-07:19:26] [TRT] [V] Compiler backend convergence mode enabled
-[12/10/2026-07:19:26] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +295, GPU +4, now: CPU 661, GPU 362 (MiB)
-[12/10/2026-07:19:26] [TRT] [V] Original: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After dead-layer removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] SYMBOLIC CHECKS
-[12/10/2026-07:19:26] [TRT] [V] GRAPH NODES
-[12/10/2026-07:19:26] [TRT] [V] DYNAMIC_QUANTIZE (Unnamed Layer* 0) [DynamicQuantize]
-[12/10/2026-07:19:26] [TRT] [V]     Input 0
-[12/10/2026-07:19:26] [TRT] [V]         3	3
-[12/10/2026-07:19:26] [TRT] [V]         16	16
-[12/10/2026-07:19:26] [TRT] [V]     Output 0
-[12/10/2026-07:19:26] [TRT] [V]         3	3
-[12/10/2026-07:19:26] [TRT] [V]         16	16
-[12/10/2026-07:19:26] [TRT] [V]     Output 1
-[12/10/2026-07:19:26] [TRT] [V]         3	3
-[12/10/2026-07:19:26] [TRT] [V]         1	1
-[12/10/2026-07:19:26] [TRT] [V] Graph construction completed in 0.0346779 seconds.
-[12/10/2026-07:19:26] [TRT] [V] After adding DebugOutput nodes: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] QDQ graph optimizer - constant folding of Q/DQ initializers
-[12/10/2026-07:19:26] [TRT] [V] After Myelin optimization: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] QDQ graph optimizer - constant folding of Q/DQ initializers
-[12/10/2026-07:19:26] [TRT] [V] QDQ graph optimizer forward pass - DQ motions and fusions
-[12/10/2026-07:19:26] [TRT] [V] QDQ graph optimizer backward pass
-[12/10/2026-07:19:26] [TRT] [V] QDQ graph optimizer quantization pass - Generate quantized ops
-[12/10/2026-07:19:26] [TRT] [V] After dupe layer removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After final dead-layer removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After tensor merging: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] QDQ graph optimizer quantization epilogue pass
-[12/10/2026-07:19:26] [TRT] [V] QDQ optimization pass
-[12/10/2026-07:19:26] [TRT] [V] QDQ graph optimizer constant fold dangling QDQ pass
-[12/10/2026-07:19:26] [TRT] [V] After dupe layer removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After final dead-layer removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After tensor merging: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After vertical fusions: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After dupe layer removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After final dead-layer removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After tensor merging: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After slice removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] After concat removal: 1 layers
-[12/10/2026-07:19:26] [TRT] [V] Trying to split Reshape and strided tensor
-[12/10/2026-07:19:26] [TRT] [V] Graph optimization time: 0.000398926 seconds.
-[12/10/2026-07:19:26] [TRT] [V] Building graph using backend strategy 2
-[12/10/2026-07:19:26] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
-[12/10/2026-07:19:26] [TRT] [V] Constructing optimization profile number 0 [1/1].
-[12/10/2026-07:19:26] [TRT] [V] Applying generic optimizations to the graph for inference.
-[12/10/2026-07:19:26] [TRT] [V] Reserving memory for host IO tensors. Host: 0 bytes
-[12/10/2026-07:19:26] [TRT] [V] =============== Computing costs for {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]}
-[12/10/2026-07:19:26] [TRT] [V] ForeignNode {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} metadata:
-[12/10/2026-07:19:26] [TRT] [V] *************** Autotuning format combination: Float(16,1) -> FP8(16,1), Float(1,1) ***************
-[12/10/2026-07:19:26] [TRT] [V] --------------- Timing Runner: {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} (Myelin[0x80000023])
-[12/10/2026-07:19:26] [TRT] [I] Compiler backend is used during engine build.
-[12/10/2026-07:19:27] [TRT] [V]  (foreignNode) Set user's cuda kernel library
-[12/10/2026-07:19:27] [TRT] [V]  (foreignNode) Using legacy CPU-only mode.
-[12/10/2026-07:19:27] [TRT] [V] Subgraph compilation completed in 0.574 seconds.
-[12/10/2026-07:19:27] [TRT] [V] Tactic: 0x0000000000000000 Time: 0
-[12/10/2026-07:19:27] [TRT] [V] {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} (Myelin[0x80000023]) profiling completed in 0.609484 seconds. Fastest Tactic: 0x0000000000000000 Time: 0
-[12/10/2026-07:19:27] [TRT] [V] >>>>>>>>>>>>>>> Chose Runner Type: Myelin Tactic: 0x0000000000000000
-[12/10/2026-07:19:27] [TRT] [V] =============== Computing reformatting costs for available format set
-[12/10/2026-07:19:27] [TRT] [V] =============== Computing reformatting costs for available format set
-[12/10/2026-07:19:27] [TRT] [V] =============== Computing reformatting costs for available format set
-[12/10/2026-07:19:27] [TRT] [V] Formats and tactics selection completed in 0.678728 seconds.
-[12/10/2026-07:19:27] [TRT] [V] After reformat layers: 1 layers
-[12/10/2026-07:19:27] [TRT] [V] Total number of blocks in pre-optimized block assignment: 1
-[12/10/2026-07:19:27] [TRT] [I] Detected 1 inputs and 2 output network tensors.
-[12/10/2026-07:19:27] [TRT] [V] Layer: {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} Host Persistent: 80 bytes Device Persistent: 0 bytes Scratch Memory: 0 bytes
-[12/10/2026-07:19:27] [TRT] [V] Skipped printing memory information for 0 layers with 0 memory size i.e. Host Persistent + Device Persistent + Scratch Memory == 0.
-[12/10/2026-07:19:27] [TRT] [I] Total Host Persistent Memory: 80 bytes
-[12/10/2026-07:19:27] [TRT] [I] Total Device Persistent Memory: 0 bytes
-[12/10/2026-07:19:27] [TRT] [I] Max Scratch Memory: 0 bytes
-[12/10/2026-07:19:27] [TRT] [V] Total number of blocks in optimized block assignment: 0
-[12/10/2026-07:19:27] [TRT] [I] Total Activation Memory: 0 bytes
-[12/10/2026-07:19:27] [TRT] [I] Total Weights Memory: 516 bytes
-[12/10/2026-07:19:27] [TRT] [V] Total number of generated kernels selected for the engine: 0
-[12/10/2026-07:19:27] [TRT] [I] Compiler backend is used during engine execution.
-[12/10/2026-07:19:27] [TRT] [V] Disabling unused tactic source: EDGE_MASK_CONVOLUTIONS
-[12/10/2026-07:19:27] [TRT] [V] Disabling unused tactic source: JIT_CONVOLUTIONS
-[12/10/2026-07:19:27] [TRT] [I] Engine generation completed in 0.888652 seconds.
-[12/10/2026-07:19:27] [TRT] [V] Engine Layer Information:
+[12/17/2026-03:56:35] [TRT] [I] [MemUsageChange] Init CUDA: CPU +28, GPU +0, now: CPU 168, GPU 378 (MiB)
+[12/17/2026-03:56:35] [TRT] [V] Trying to load shared library libnvinfer_builder_resource_sm120.so.11.3.0
+[12/17/2026-03:56:35] [TRT] [V] Loaded shared library libnvinfer_builder_resource_sm120.so.11.3.0
+[12/17/2026-03:56:35] [TRT] [V] CUDA lazy loading is enabled.
+[12/17/2026-03:56:35] [TRT] [V] Compiler backend convergence mode enabled
+[12/17/2026-03:56:35] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +295, GPU +4, now: CPU 662, GPU 384 (MiB)
+[12/17/2026-03:56:35] [TRT] [V] Original: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After dead-layer removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] SYMBOLIC CHECKS
+[12/17/2026-03:56:35] [TRT] [V] GRAPH NODES
+[12/17/2026-03:56:35] [TRT] [V] DYNAMIC_QUANTIZE (Unnamed Layer* 0) [DynamicQuantize]
+[12/17/2026-03:56:35] [TRT] [V]     Input 0
+[12/17/2026-03:56:35] [TRT] [V]         3	3
+[12/17/2026-03:56:35] [TRT] [V]         16	16
+[12/17/2026-03:56:35] [TRT] [V]     Output 0
+[12/17/2026-03:56:35] [TRT] [V]         3	3
+[12/17/2026-03:56:35] [TRT] [V]         16	16
+[12/17/2026-03:56:35] [TRT] [V]     Output 1
+[12/17/2026-03:56:35] [TRT] [V]         3	3
+[12/17/2026-03:56:35] [TRT] [V]         1	1
+[12/17/2026-03:56:35] [TRT] [V] Graph construction completed in 0.0047206 seconds.
+[12/17/2026-03:56:35] [TRT] [V] After adding DebugOutput nodes: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] QDQ graph optimizer - constant folding of Q/DQ initializers
+[12/17/2026-03:56:35] [TRT] [V] After Myelin optimization: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] QDQ graph optimizer - constant folding of Q/DQ initializers
+[12/17/2026-03:56:35] [TRT] [V] QDQ graph optimizer forward pass - DQ motions and fusions
+[12/17/2026-03:56:35] [TRT] [V] QDQ graph optimizer backward pass
+[12/17/2026-03:56:35] [TRT] [V] QDQ graph optimizer quantization pass - Generate quantized ops
+[12/17/2026-03:56:35] [TRT] [V] After dupe layer removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After final dead-layer removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After tensor merging: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] QDQ graph optimizer quantization epilogue pass
+[12/17/2026-03:56:35] [TRT] [V] QDQ optimization pass
+[12/17/2026-03:56:35] [TRT] [V] QDQ graph optimizer constant fold dangling QDQ pass
+[12/17/2026-03:56:35] [TRT] [V] After dupe layer removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After final dead-layer removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After tensor merging: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After vertical fusions: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After dupe layer removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After final dead-layer removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After tensor merging: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After slice removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] After concat removal: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] Trying to split Reshape and strided tensor
+[12/17/2026-03:56:35] [TRT] [V] Graph optimization time: 0.00246447 seconds.
+[12/17/2026-03:56:35] [TRT] [V] Building graph using backend strategy 2
+[12/17/2026-03:56:35] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/17/2026-03:56:35] [TRT] [V] Constructing optimization profile number 0 [1/1].
+[12/17/2026-03:56:35] [TRT] [V] Applying generic optimizations to the graph for inference.
+[12/17/2026-03:56:35] [TRT] [V] Reserving memory for host IO tensors. Host: 0 bytes
+[12/17/2026-03:56:35] [TRT] [V] =============== Computing costs for {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]}
+[12/17/2026-03:56:35] [TRT] [V] ForeignNode {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} metadata: 
+[12/17/2026-03:56:35] [TRT] [V] *************** Autotuning format combination: Float(16,1) -> FP8(16,1), Float(1,1) ***************
+[12/17/2026-03:56:35] [TRT] [V] --------------- Timing Runner: {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} (Myelin[0x80000023])
+[12/17/2026-03:56:35] [TRT] [I] Compiler backend is used during engine build.
+[12/17/2026-03:56:35] [TRT] [V]  (foreignNode) Set user's cuda kernel library
+[12/17/2026-03:56:35] [TRT] [V]  (foreignNode) Using legacy CPU-only mode.
+[12/17/2026-03:56:35] [TRT] [V] Subgraph compilation completed in 0.131 seconds.
+[12/17/2026-03:56:35] [TRT] [V] Tactic: 0x0000000000000000 Time: 0
+[12/17/2026-03:56:35] [TRT] [V] {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} (Myelin[0x80000023]) profiling completed in 0.135775 seconds. Fastest Tactic: 0x0000000000000000 Time: 0
+[12/17/2026-03:56:35] [TRT] [V] >>>>>>>>>>>>>>> Chose Runner Type: Myelin Tactic: 0x0000000000000000
+[12/17/2026-03:56:35] [TRT] [V] =============== Computing reformatting costs for available format set
+[12/17/2026-03:56:35] [TRT] [V] =============== Computing reformatting costs for available format set
+[12/17/2026-03:56:35] [TRT] [V] =============== Computing reformatting costs for available format set
+[12/17/2026-03:56:35] [TRT] [V] Formats and tactics selection completed in 0.139542 seconds.
+[12/17/2026-03:56:35] [TRT] [V] After reformat layers: 1 layers
+[12/17/2026-03:56:35] [TRT] [V] Total number of blocks in pre-optimized block assignment: 1
+[12/17/2026-03:56:35] [TRT] [I] Detected 1 inputs and 2 output network tensors.
+[12/17/2026-03:56:35] [TRT] [V] Layer: {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]} Host Persistent: 80 bytes Device Persistent: 0 bytes Scratch Memory: 0 bytes
+[12/17/2026-03:56:35] [TRT] [V] Skipped printing memory information for 0 layers with 0 memory size i.e. Host Persistent + Device Persistent + Scratch Memory == 0.
+[12/17/2026-03:56:35] [TRT] [I] Total Host Persistent Memory: 80 bytes
+[12/17/2026-03:56:35] [TRT] [I] Total Device Persistent Memory: 0 bytes
+[12/17/2026-03:56:35] [TRT] [I] Max Scratch Memory: 0 bytes
+[12/17/2026-03:56:35] [TRT] [V] Total number of blocks in optimized block assignment: 0
+[12/17/2026-03:56:35] [TRT] [I] Total Activation Memory: 0 bytes
+[12/17/2026-03:56:35] [TRT] [I] Total Weights Memory: 516 bytes
+[12/17/2026-03:56:35] [TRT] [V] Total number of generated kernels selected for the engine: 0
+[12/17/2026-03:56:35] [TRT] [I] Compiler backend is used during engine execution.
+[12/17/2026-03:56:35] [TRT] [V] Disabling unused tactic source: EDGE_MASK_CONVOLUTIONS
+[12/17/2026-03:56:35] [TRT] [V] Disabling unused tactic source: JIT_CONVOLUTIONS
+[12/17/2026-03:56:35] [TRT] [I] Engine generation completed in 0.1509 seconds.
+[12/17/2026-03:56:35] [TRT] [V] Engine Layer Information:
 Layer(Myelin): {ForeignNode[(Unnamed Layer* 0) [DynamicQuantize]]}, Tactic: 0x0000000000000000, tensor (Float[3,16]) -> (Unnamed Layer* 0) [DynamicQuantize]_output (FP8[3,16]), (Unnamed Layer* 0) [DynamicQuantize]_output_1 (Float[3,1])
-[12/10/2026-07:19:27] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 1 MiB
-[12/10/2026-07:19:27] [TRT] [V] Adding 1 engine(s) to plan file.
-[12/10/2026-07:19:27] [TRT] [V] Adding 1 engine weights(s) to plan file.
-[12/10/2026-07:19:27] [TRT] [I] Loaded engine size: 0 MiB
-[12/10/2026-07:19:27] [TRT] [V] Deserialization required 10519 microseconds.
-[12/10/2026-07:19:27] [TRT] [V] Total per-runner device persistent memory is 0
-[12/10/2026-07:19:27] [TRT] [V] Total per-runner host persistent memory is 80
-[12/10/2026-07:19:27] [TRT] [V] Allocated device scratch memory of size 0
-[12/10/2026-07:19:27] [TRT] [V] - Runner scratch: 0 bytes
-[12/10/2026-07:19:27] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 0 (MiB)
-[12/10/2026-07:19:27] [TRT] [V] CUDA lazy loading is enabled.
-[12/10/2026-07:19:27] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:19:28] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
-[12/10/2026-07:19:28] [TRT] [E] Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [api_compile.cpp:5050: validate_quantize_operation] DynamicQuantize operation with double_quant_scale must have scalar block_size. In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1962
-[12/10/2026-07:19:28] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 10: Internal Error (Could not find any implementation for node {ForeignNode[(Unnamed Layer* 0) [Constant]...(Unnamed Layer* 1) [DynamicQuantize]]}. In computeCosts at /_src/optimizer/common/tactic/optimizer.cpp:4254)
+[12/17/2026-03:56:35] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 1 MiB
+[12/17/2026-03:56:35] [TRT] [V] Adding 1 engine(s) to plan file.
+[12/17/2026-03:56:35] [TRT] [V] Adding 1 engine weights(s) to plan file.
+[12/17/2026-03:56:35] [TRT] [I] Loaded engine size: 0 MiB
+[12/17/2026-03:56:35] [TRT] [V] Deserialization required 9185 microseconds.
+[12/17/2026-03:56:35] [TRT] [V] Total per-runner device persistent memory is 0
+[12/17/2026-03:56:35] [TRT] [V] Total per-runner host persistent memory is 80
+[12/17/2026-03:56:35] [TRT] [V] Allocated device scratch memory of size 0
+[12/17/2026-03:56:35] [TRT] [V] - Runner scratch: 0 bytes
+[12/17/2026-03:56:35] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 0 (MiB)
+[12/17/2026-03:56:35] [TRT] [V] CUDA lazy loading is enabled.
+[12/17/2026-03:56:35] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-03:56:36] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-03:56:37] [TRT] [E] Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [api_compile.cpp:5050: validate_quantize_operation] DynamicQuantize operation with double_quant_scale must have scalar block_size. In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:1962
+[12/17/2026-03:56:37] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 10: Internal Error (Could not find any implementation for node {ForeignNode[(Unnamed Layer* 0) [Constant]...(Unnamed Layer* 1) [DynamicQuantize]]}. In computeCosts at /_src/optimizer/common/tactic/optimizer.cpp:4254)
 ============================== Start [case_v1,(),{}]
 
-================ Public members of <tensorrt.tensorrt.IDynamicQuantizeLayer object at 0x7ac0686c8cf0> (instance)
+================ Public members of <tensorrt.tensorrt.IDynamicQuantizeLayer object at 0x7a17e53bc470> (instance)
  0 Callback members: []
  0 Callable methods: []
  5 Non-callable attributions: ['axis', 'block_shape', 'block_size', 'scale_type', 'to_type']

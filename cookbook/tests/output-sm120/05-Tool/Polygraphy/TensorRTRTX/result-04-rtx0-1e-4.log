@@ -1,7 +1,7 @@
-[I] RUNNING | Command: /usr/local/bin/polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --trt --onnxrt --atol 1e-4 --rtol 1e-4
+[I] RUNNING | Command: /usr/local/bin/polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --trt --onnxrt --atol 1e-4 --rtol 1e-4
 [I] TF32 is disabled by default. Turn on TF32 for better performance with minor accuracy differences.
 [I] TF32 is disabled by default. Turn on TF32 for better performance with minor accuracy differences.
-[I] trt-runner-N0-12/10/26-08:39:53     | Activating and starting inference
+[I] trt-runner-N0-12/17/26-04:54:07     | Activating and starting inference
 [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
 [W] Input tensor: x (dtype=DataType.FLOAT, shape=(-1, 1, 28, 28)) | No shapes provided; Will use shape: [1, 1, 28, 28] for min/opt/max in profile.
 [W] This will cause the tensor to have a static shape. If this is incorrect, please set the range of shapes for this input tensor.
@@ -12,24 +12,24 @@
 [I] Building engine with configuration:
     Flags                  | [STRONGLY_TYPED]
     Engine Capability      | EngineCapability.STANDARD
-    Memory Pools           | [WORKSPACE: 48463.19 MiB, TACTIC_DRAM: 48463.19 MiB, TACTIC_SHARED_MEMORY: 1024.00 MiB]
+    Memory Pools           | [WORKSPACE: 48465.44 MiB, TACTIC_DRAM: 48465.44 MiB, TACTIC_SHARED_MEMORY: 1024.00 MiB]
     Tactic Sources         | [EDGE_MASK_CONVOLUTIONS, JIT_CONVOLUTIONS]
     Profiling Verbosity    | ProfilingVerbosity.DETAILED
-[I] Finished engine building in 3.036 seconds
-[I] onnxrt-runner-N0-12/10/26-08:39:53  | Activating and starting inference
+[I] Finished engine building in 3.330 seconds
+[I] onnxrt-runner-N0-12/17/26-04:54:07  | Activating and starting inference
 [I] Creating ONNX-Runtime Inference Session with providers: ['CPUExecutionProvider']
 [I] Streaming iteration 0
     ---- Inference Input(s) ----
     {x [dtype=float32, shape=(1, 1, 28, 28)]}
-[I] trt-runner-N0-12/10/26-08:39:53
+[I] trt-runner-N0-12/17/26-04:54:07    
     ---- Inference Output(s) ----
     {y [dtype=float32, shape=(1, 10)],
      z [dtype=int64, shape=(1,)]}
-[I] onnxrt-runner-N0-12/10/26-08:39:53
+[I] onnxrt-runner-N0-12/17/26-04:54:07 
     ---- Inference Output(s) ----
     {y [dtype=float32, shape=(1, 10)],
      z [dtype=int64, shape=(1,)]}
-[I] Accuracy Comparison | trt-runner-N0-12/10/26-08:39:53 vs. onnxrt-runner-N0-12/10/26-08:39:53
+[I] Accuracy Comparison | trt-runner-N0-12/17/26-04:54:07 vs. onnxrt-runner-N0-12/17/26-04:54:07
 [I] Iteration: 0
 [I]     simple | Comparing Output: 'y' (dtype=float32, shape=(1, 10)) with 'y' (dtype=float32, shape=(1, 10))
 [I]         Tolerance: [abs=0.0001, rel=0.0001] | Checking elemwise error
@@ -46,9 +46,9 @@
 [I]             Relative Difference | Stats: mean=0, std-dev=0, var=0, median=0, min=0 at (0,), max=0 at (0,), avg-magnitude=0, p90=0, p95=0, p99=0
 [I]         PASSED | Output: 'z' | Difference is within tolerance (rel=0.0001, abs=0.0001)
 [I]     PASSED | simple | All outputs matched | Outputs: ['y', 'z']
-[I]     trt-runner-N0-12/10/26-08:39:53: y | Stats: mean=-0.003304, std-dev=0.028673, var=0.00082216, median=0.0045262, min=-0.061557 at (0, 6), max=0.040855 at (0, 3), avg-magnitude=0.023139, p90=0.02031, p95=0.030583, p99=0.038801
-[I]     onnxrt-runner-N0-12/10/26-08:39:53: y | Stats: mean=-0.003304, std-dev=0.028673, var=0.00082216, median=0.0045262, min=-0.061557 at (0, 6), max=0.040855 at (0, 3), avg-magnitude=0.023139, p90=0.02031, p95=0.030583, p99=0.038801
-[I]     trt-runner-N0-12/10/26-08:39:53: z | Stats: mean=3, std-dev=0, var=0, median=3, min=3 at (0,), max=3 at (0,), avg-magnitude=3, p90=3, p95=3, p99=3
-[I]     onnxrt-runner-N0-12/10/26-08:39:53: z | Stats: mean=3, std-dev=0, var=0, median=3, min=3 at (0,), max=3 at (0,), avg-magnitude=3, p90=3, p95=3, p99=3
-[I] Accuracy Summary | trt-runner-N0-12/10/26-08:39:53 vs. onnxrt-runner-N0-12/10/26-08:39:53 | Passed: 1/1 iterations | Pass Rate: 100.00%
-[I] PASSED | Runtime: 5.006s | Command: /usr/local/bin/polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --trt --onnxrt --atol 1e-4 --rtol 1e-4
+[I]     trt-runner-N0-12/17/26-04:54:07: y | Stats: mean=-0.003304, std-dev=0.028673, var=0.00082216, median=0.0045262, min=-0.061557 at (0, 6), max=0.040855 at (0, 3), avg-magnitude=0.023139, p90=0.02031, p95=0.030583, p99=0.038801
+[I]     onnxrt-runner-N0-12/17/26-04:54:07: y | Stats: mean=-0.003304, std-dev=0.028673, var=0.00082216, median=0.0045262, min=-0.061557 at (0, 6), max=0.040855 at (0, 3), avg-magnitude=0.023139, p90=0.02031, p95=0.030583, p99=0.038801
+[I]     trt-runner-N0-12/17/26-04:54:07: z | Stats: mean=3, std-dev=0, var=0, median=3, min=3 at (0,), max=3 at (0,), avg-magnitude=3, p90=3, p95=3, p99=3
+[I]     onnxrt-runner-N0-12/17/26-04:54:07: z | Stats: mean=3, std-dev=0, var=0, median=3, min=3 at (0,), max=3 at (0,), avg-magnitude=3, p90=3, p95=3, p99=3
+[I] Accuracy Summary | trt-runner-N0-12/17/26-04:54:07 vs. onnxrt-runner-N0-12/17/26-04:54:07 | Passed: 1/1 iterations | Pass Rate: 100.00%
+[I] PASSED | Runtime: 5.725s | Command: /usr/local/bin/polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --trt --onnxrt --atol 1e-4 --rtol 1e-4

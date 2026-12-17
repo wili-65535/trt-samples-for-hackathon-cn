@@ -1,5 +1,5 @@
-[I] RUNNING | Command: /usr/local/bin/polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 2 --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw
-[I] onnxrt-runner-N0-12/10/26-08:28:37  | Activating and starting inference
+[I] RUNNING | Command: /usr/local/bin/polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 2 --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw
+[I] onnxrt-runner-N0-12/17/26-04:43:51  | Activating and starting inference
 [I] Creating ONNX-Runtime Inference Session with providers: ['CPUExecutionProvider']
 [I] Saving inference input data to a single file: model-trained-inputs.raw
 [I] Saving inference results to a single file: model-trained-outputs.raw
@@ -8,7 +8,7 @@
 [I] Streaming iteration 0
     ---- Inference Input(s) ----
     {x [dtype=float32, shape=(1, 1, 28, 28)]}
-[I] onnxrt-runner-N0-12/10/26-08:28:37
+[I] onnxrt-runner-N0-12/17/26-04:43:51 
     ---- Inference Output(s) ----
     {y [dtype=float32, shape=(1, 10)],
      z [dtype=int64, shape=(1,)]}
@@ -20,9 +20,9 @@
 [I] Iteration: 1
 [I] Saving inference input data to model-trained-inputs.raw
 [I] Saving inference results to model-trained-outputs.raw
-[I] PASSED | Runtime: 2.203s | Command: /usr/local/bin/polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 2 --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw
-[I] RUNNING | Command: /usr/local/bin/polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 3 --save-outputs model-trained-outputs-2.raw
-[I] onnxrt-runner-N0-12/10/26-08:28:42  | Activating and starting inference
+[I] PASSED | Runtime: 1.485s | Command: /usr/local/bin/polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 2 --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw
+[I] RUNNING | Command: /usr/local/bin/polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 3 --save-outputs model-trained-outputs-2.raw
+[I] onnxrt-runner-N0-12/17/26-04:43:54  | Activating and starting inference
 [I] Creating ONNX-Runtime Inference Session with providers: ['CPUExecutionProvider']
 [I] Saving inference results to a single file: model-trained-outputs-2.raw
 [W] Input tensor: x [shape=BoundedShape(['nBS', 1, 28, 28], min=None, max=None)] | Will generate data of shape: [1, 1, 28, 28].
@@ -30,7 +30,7 @@
 [I] Streaming iteration 0
     ---- Inference Input(s) ----
     {x [dtype=float32, shape=(1, 1, 28, 28)]}
-[I] onnxrt-runner-N0-12/10/26-08:28:42
+[I] onnxrt-runner-N0-12/17/26-04:43:54 
     ---- Inference Output(s) ----
     {y [dtype=float32, shape=(1, 10)],
      z [dtype=int64, shape=(1,)]}
@@ -45,4 +45,4 @@
     {x [dtype=float32, shape=(1, 1, 28, 28)]}
 [I] Iteration: 2
 [I] Saving inference results to model-trained-outputs-2.raw
-[I] PASSED | Runtime: 1.371s | Command: /usr/local/bin/polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 3 --save-outputs model-trained-outputs-2.raw
+[I] PASSED | Runtime: 1.432s | Command: /usr/local/bin/polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 3 --save-outputs model-trained-outputs-2.raw

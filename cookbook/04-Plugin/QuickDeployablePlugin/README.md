@@ -132,3 +132,8 @@ October 2024: Initial release of this sample
 # Known issues
 
 There are no known issues in this sample
+
+## 两种动态输出形状
+
+- `case_shape_from_inputs` 从两个输入的动态维构造输出 shape expression，并验证两组形状。
+- `case_push_left` 对每行保留绝对值超过阈值的元素，按最宽压缩行确定输出宽度，较短行补零。用 `size_tensor` 通知实际宽度，验证混合输入与宽度为零的情况。 [C++ PushLeft](../DataDependentShape/README.md)

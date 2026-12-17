@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Adding a backend to `polygraphy run` with an extension module.
 
 `extension/` here is a real installable package, `polygraphy_cookbook_ref`. It

@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """The `.wts` convention: move trained weights into a hand-built TensorRT network without ONNX.
 
 The format comes from wang-xinyu/tensorrtx. It is the canonical answer to "I have a state_dict and

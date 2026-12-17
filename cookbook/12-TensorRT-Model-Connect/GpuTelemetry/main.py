@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Record what the GPU was doing while a TensorRT engine ran.
 
 Every timing example in the cookbook reports latency and nothing else. Latency alone cannot tell you

@@ -1,432 +1,307 @@
+Test logs: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/output-sm120/full-dual-20261217
 
 === [01-SimpleDemo] ===
-$ python3 main-numpy.py     > log-main-numpy.py.log 2>&1
-$ python3 main-pytorch.py   > log-main-pytorch.py.log 2>&1
-$ python3 main-cookbook.py  > log-main-cookbook.py.log 2>&1
-$ make build > /dev/null 2>&1
-$ ./main.exe  > log-main.exe.log 2>&1
+$ python3 main-numpy.py     > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main-numpy.py.log" 2>&1
+$ python3 main-pytorch.py   > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main-pytorch.py.log" 2>&1
+$ python3 main-cookbook.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main-cookbook.py.log" 2>&1
+$ make build                > /dev/null 2>&1
+$ ./main.exe                > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
 === [02-API/Builder] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/BuilderConfig] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/BuilderFlag] ===
-$ python3 main.py > log-main.py.log 2>&1
-[FAILED] 02-API/BuilderFlag (rc=1) | cmd=python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/CudaEngine] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Dims] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/ExecutionContext] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/HostMemory] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/ISymExprs] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Activation] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Assertion] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/AttentionStructure] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Cast] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Concatenation] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Constant] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Convolution] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Cumulative] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Deconvolution] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/DistCollective] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/DynamicQuantize] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Einsum] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Elementwise] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Fill] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Gather] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/GridSample] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Identity] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/IfConditionStructure] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/KVCacheUpdate] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/LRN] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/LoopStructure] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/MatrixMultiply] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/MoE] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/NMS] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/NonZero] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Normalization] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/OneHot] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Padding] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/ParametricReLU] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Pooling] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/QDQStructure] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/RaggedSoftMax] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Reduce] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Resize] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/ReverseSequence] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/RotaryEmbedding] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Scale] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Scatter] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Select] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Shape] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Shuffle] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Slice] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Softmax] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Squeeze] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/TopK] ===
-$ python3 main.py             > log-main.py.log 2>&1
-$ python3 benchmark_plugin.py > log-benchmark_plugin.py.log 2>&1
+$ python3 main.py             > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 benchmark_plugin.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-benchmark_plugin.py.log" 2>&1
 
 === [02-API/Layer/Unary] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/Unsqueeze] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Layer/template] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Network] ===
-$ python3 main.py > log-main.py.log 2>&1
-$ python3 weight_transport.py > log-weight_transport.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 weight_transport.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-weight_transport.py.log" 2>&1
 
 === [02-API/NodeIndices] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR}/log-main.py.log" 2>&1
 
 === [02-API/ONNXParser] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/OptimizationProfile] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Runtime] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/ShapeTensor] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Tensor] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [02-API/Weights] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [03-Workflow/SemanticSegmentation-C++] ===
-$ make build
-make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/SemanticSegmentation-C++'
-rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/SemanticSegmentation-C++'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/SemanticSegmentation-C++'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-main.cpp: In function ‘int main()’:
-main.cpp:117:122: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
-  117 |     INetworkDefinition    *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
-      |                                                                                                                          ^~~~~~~~~~~~~~~
-In file included from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cuh:25,
-                 from main.cpp:41:
-/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
-11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
-      |     ^~~~~~~~~~~~~~~
-main.cpp:117:122: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
-  117 |     INetworkDefinition    *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
-      |                                                                                                                          ^~~~~~~~~~~~~~~
-/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
-11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
-      |     ^~~~~~~~~~~~~~~
-/usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o -lnvonnxparser
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/SemanticSegmentation-C++'
-$ python3 export.py > log-export.py.log 2>&1
-$ ./main.exe        > log-main.exe.log 2>&1
-$ python3 check.py  > log-check.py.log 2>&1
+=== [03-Feature/AuxStream] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [03-Workflow/pyTorch-KVCache-ONNX-TensorRT] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/BuildRoute] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [03-Workflow/pyTorch-ModelOptimizer-ONNX-TensorRT] ===
-$ python3 main.py > log-main.py.log 2>&1
-[FAILED] 03-Workflow/pyTorch-ModelOptimizer-ONNX-TensorRT (rc=1) | cmd=python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/BuilderOptimizationLevel] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [03-Workflow/pyTorch-ONNX-TensorRT] ===
-$ python3 main.py > log-main.py.log 2>&1
-$ cd C++ && make build && ./main.exe > log-main.exe.log 2>&1
-make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-ONNX-TensorRT/C++'
-rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-ONNX-TensorRT/C++'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-ONNX-TensorRT/C++'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cnpy.cpp
-main.cpp: In function ‘void run()’:
-main.cpp:64:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
-   64 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
-      |                                                                                                                             ^~~~~~~~~~~~~~~
-In file included from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cuh:25,
-                 from main.cpp:21:
-/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
-11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
-      |     ^~~~~~~~~~~~~~~
-main.cpp:64:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
-   64 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
-      |                                                                                                                             ^~~~~~~~~~~~~~~
-/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
-11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
-      |     ^~~~~~~~~~~~~~~
-/usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o cnpy.o -lnvonnxparser -lz
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-ONNX-TensorRT/C++'
-
-=== [03-Workflow/pyTorch-TensorRT] ===
-$ python3 main.py > log-main.py.log 2>&1
-$ cd C++ && make build && ./main.exe > log-main.exe.log 2>&1
-make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-TensorRT/C++'
-rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-TensorRT/C++'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-TensorRT/C++'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cnpy.cpp
-main.cpp: In function ‘void run()’:
-main.cpp:64:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
-   64 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
-      |                                                                                                                             ^~~~~~~~~~~~~~~
-In file included from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cuh:25,
-                 from main.cpp:21:
-/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
-11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
-      |     ^~~~~~~~~~~~~~~
-main.cpp:64:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
-   64 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
-      |                                                                                                                             ^~~~~~~~~~~~~~~
-/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
-11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
-      |     ^~~~~~~~~~~~~~~
-main.cpp:79:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-   79 |         w        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:81:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-   81 |         b        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:89:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-   89 |         w        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:91:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-   91 |         b        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:102:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-  102 |         w         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:104:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-  104 |         b         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:112:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-  112 |         w         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:114:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
-  114 |         b         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
-      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
-main.cpp:123:37: warning: ‘nvinfer1::ITopKLayer* nvinfer1::INetworkDefinition::addTopK(nvinfer1::ITensor&, nvinfer1::TopKOperation, int32_t, uint32_t)’ is deprecated [-Wdeprecated-declarations]
-  123 |         auto *_17 = network->addTopK(*_16->getOutput(0), TopKOperation::kMAX, 1, 1U << 1);
-      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/usr/include/x86_64-linux-gnu/NvInfer.h:8617:32: note: declared here
- 8617 |     TRT_DEPRECATED ITopKLayer* addTopK(ITensor& input, TopKOperation op, int32_t k, uint32_t reduceAxes) noexcept
-      |                                ^~~~~~~
-/usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o cnpy.o -lz
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/03-Workflow/pyTorch-TensorRT/C++'
-
-=== [04-Feature/AuxStream] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [04-Feature/BuildRoute] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [04-Feature/BuilderOptimizationLevel] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [04-Feature/CaptureReplay] ===
+=== [03-Feature/CaptureReplay] ===
 $ chmod +x ./run.sh
-$ ./run.sh > log-run.sh.log 2>&1
+$ ./run.sh > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-run.sh.log" 2>&1
 
-=== [04-Feature/CornerCase] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/CornerCase] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/DLAStandalone] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/DLAStandalone] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/DataFormat] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/DataFormat] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/DebugTensor] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/DebugTensor] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/DebugTensor/C++] ===
+=== [03-Feature/DebugTensor/C++] ===
 $ make clean
 rm -rf *.d *.o *.so *.exe *.npy
 $ make all
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cnpy.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cnpy.cpp
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o cnpy.o -lz
-$ ./main.exe > log-main.exe.log 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [04-Feature/EngineInspector] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/EngineInspector] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/Enumerate] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/Enumerate] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/ErrorRecorder] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/ErrorRecorder] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/Event] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/Event] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/ExecutionContextAllocationStrategy] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/ExecutionContextAllocationStrategy] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/GPUAllocator] ===
+=== [03-Feature/GPUAllocator] ===
 $ make build
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/GPUAllocator'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/GPUAllocator'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/GPUAllocator'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/GPUAllocator'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF NothingPlugin.o.d -o NothingPlugin.o -c NothingPlugin.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/GPUAllocator'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/GPUAllocator'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF NothingPlugin.o.d -o NothingPlugin.o -c NothingPlugin.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -shared -o NothingPlugin.so NothingPlugin.o cookbookHelper.o
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/GPUAllocator'
-$ python3 main.py > log-main.py.log 2>&1
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/GPUAllocator'
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/HardwareCompatibility] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/HardwareCompatibility] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/LabeledDimension] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/LabeledDimension] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/LeanAndDispatchRuntime] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/LeanAndDispatchRuntime] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/Logger] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/Logger] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/LowBitQuantization] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/LowBitQuantization] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/OnnxPTQMethod] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/OnnxPTQMethod] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/OutputAllocator] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/OutputAllocator] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/Profiler] ===
+=== [03-Feature/Profiler] ===
 $ cd C++ && make build
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/Profiler/C++'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/Profiler/C++'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/Profiler/C++'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/Profiler/C++'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/Profiler/C++'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/Profiler/C++'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
 main.cpp: In function ‘int main()’:
 main.cpp:170:119: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
   170 |     INetworkDefinition *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
       |                                                                                                                       ^~~~~~~~~~~~~~~
-In file included from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cuh:25,
+In file included from /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cuh:25,
                  from main.cpp:40:
 /usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
 11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
@@ -438,272 +313,232 @@ main.cpp:170:119: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY
 11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
       |     ^~~~~~~~~~~~~~~
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/Profiler/C++'
-$ python3 main.py > log-main.py.log 2>&1
-$ cd C++ && ./main.exe > log-main.exe.log 2>&1
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/Profiler/C++'
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ cd C++ && ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [04-Feature/ProfilingVerbosity] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/ProfilingVerbosity] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/ProgressMonitor] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/ProgressMonitor] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/Refit] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/Refit] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/RefitObserver] ===
-$ python3 export.py > log-export.py.log 2>&1
-$ make build > log-make.log 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+=== [03-Feature/RefitObserver] ===
+$ python3 export.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-export.py.log" 2>&1
+$ make build > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-make.log" 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [04-Feature/Safety] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/Safety] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/SerializationConfig] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/SerializationConfig] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/Sparsity] ===
-$ python3 main.py                   > log-main.py.log 2>&1
-$ python3 refit_sparse_vs_dense.py  > log-refit_sparse_vs_dense.py.log 2>&1
+=== [03-Feature/Sparsity] ===
+$ python3 main.py                   > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 refit_sparse_vs_dense.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-refit_sparse_vs_dense.py.log" 2>&1
 
-=== [04-Feature/TacticSource] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/TacticSource] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR}/log-main.py.log" 2>&1
 
-=== [04-Feature/TimingCache] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/TimingCache] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/VersionCompatibility] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/VersionCompatibility] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/WeightStreaming] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/WeightStreaming] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [04-Feature/WeightStripping] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [03-Feature/WeightStripping] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/APIs] ===
+=== [04-Plugin/APIs] ===
 $ make build > /dev/null 2>&1
-$ python3 main-v3.py > log-main-v3.py.log 2>&1
-$ python3 main-v2.py > log-main-v2.py.log 2>&1
+$ python3 main-v3.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main-v3.py.log" 2>&1
+$ python3 main-v2.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main-v2.py.log" 2>&1
 
-=== [05-Plugin/AliasedIOPlugin] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [04-Plugin/AliasedIOPlugin] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/BasicExample] ===
+=== [04-Plugin/BasicExample] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [05-Plugin/BasicExample-V2-deprecated] ===
+=== [04-Plugin/BasicExample-V2-deprecated] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [05-Plugin/BasicExample-static-deprecated] ===
+=== [04-Plugin/BasicExample-static-deprecated] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [05-Plugin/CuteDSLPlugin] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [04-Plugin/CuteDSLPlugin] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/DataDependentShape] ===
+=== [04-Plugin/DataDependentShape] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/INT8-QDQ-Plugin] ===
+=== [04-Plugin/INT8-QDQ-Plugin] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/IdentityPlugin] ===
+=== [04-Plugin/IdentityPlugin] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/InPlacePlugin] ===
+=== [04-Plugin/InPlacePlugin] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/MigrationV2toV3] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [04-Plugin/MigrationV2toV3] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/MultiVersion] ===
+=== [04-Plugin/MultiVersion] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/ONNXPTQWithPlugin] ===
+=== [04-Plugin/ONNXPTQWithPlugin] ===
 $ cd ../BasicExample && make build
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF AddScalarPlugin.o.d -o AddScalarPlugin.o -c AddScalarPlugin.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF AddScalarPlugin.o.d -o AddScalarPlugin.o -c AddScalarPlugin.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -shared -o AddScalarPlugin.so AddScalarPlugin.o cookbookHelper.o
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample'
-$ python3 main.py > log-main.py.log 2>&1
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample'
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/ONNXParserWithPlugin] ===
+=== [04-Plugin/ONNXParserWithPlugin] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/PassHostData] ===
+=== [04-Plugin/PassHostData] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/PluginInsideEngine-C++] ===
+=== [04-Plugin/PluginInsideEngine-C++] ===
 $ make build > /dev/null 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [05-Plugin/PluginInsideEngine-Python] ===
+=== [04-Plugin/PluginInsideEngine-Python] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/PythonPlugin] ===
-$ python3 add_scalar_cuda_python-V2-deprecated.py > log-add_scalar_cuda_python-V2-deprecated.log 2>&1
-$ python3 add_scalar_cuda_python.py               > log-add_scalar_cuda_python.log 2>&1
-$ python3 add_scalar_cupy.py                      > log-add_scalar_cupy.log 2>&1
-$ python3 add_scalar_numba.py                     > log-add_scalar_numba.log 2>&1
-$ python3 add_scalar_torch.py                     > log-add_scalar_torch.log 2>&1
-$ python3 add_scalar_triton.py                    > log-add_scalar_triton.log 2>&1
-$ python3 add_scalar_multi_tactic.py              > log-add_scalar_multi_tactic.log 2>&1
+=== [04-Plugin/PythonPlugin] ===
+$ python3 add_scalar_cuda_python-V2-deprecated.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-add_scalar_cuda_python-V2-deprecated.log" 2>&1
+$ python3 add_scalar_cuda_python.py               > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-add_scalar_cuda_python.log" 2>&1
+$ python3 add_scalar_cupy.py                      > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-add_scalar_cupy.log" 2>&1
+$ python3 add_scalar_numba.py                     > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-add_scalar_numba.log" 2>&1
+$ python3 add_scalar_torch.py                     > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-add_scalar_torch.log" 2>&1
+$ python3 add_scalar_triton.py                    > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-add_scalar_triton.log" 2>&1
+$ python3 add_scalar_multi_tactic.py              > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-add_scalar_multi_tactic.log" 2>&1
 
-=== [05-Plugin/QuickDeployablePlugin] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [04-Plugin/QuickDeployablePlugin] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/Resource] ===
+=== [04-Plugin/Resource] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [05-Plugin/ShapeInputTensor] ===
+=== [04-Plugin/Resource-2] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [04-Plugin/ShapeInputTensor] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/Tactic+TimingCache] ===
+=== [04-Plugin/Tactic+TimingCache] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/TritonAOTPlugin] ===
+=== [04-Plugin/TritonAOTPlugin] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+[FAILED] 04-Plugin/TritonAOTPlugin (rc=1) | cmd=python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/UseCuBLAS] ===
+=== [04-Plugin/UseCuBLAS] ===
 $ make build > /dev/null 2>&1
-$ ./useCuBLASAlone.exe > log-useCuBLASAlone.exe.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ ./useCuBLASAlone.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-useCuBLASAlone.exe.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/UseCuFFT] ===
+=== [04-Plugin/UseCuFFT] ===
 $ make build
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/UseCuFFT'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/UseCuFFT'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/UseCuFFT'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/UseCuFFT'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF CuFFTPlugin.o.d -o CuFFTPlugin.o -c CuFFTPlugin.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/UseCuFFT'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/UseCuFFT'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF CuFFTPlugin.o.d -o CuFFTPlugin.o -c CuFFTPlugin.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -shared -o CuFFTPlugin.so CuFFTPlugin.o cookbookHelper.o -lcufft
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/UseCuFFT'
-$ python3 main.py > log-main.py.log 2>&1
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/UseCuFFT'
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [05-Plugin/UseFP16] ===
+=== [04-Plugin/UseFP16] ===
 $ make build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [06-DLFrameworkTRT/DALI-TensorRT] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/CheckTorchOperator] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [06-DLFrameworkTRT/ModelOptimizer] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/ContextPrinter] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [06-DLFrameworkTRT/Torch-TensorRT] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/DebugUtils] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [06-DLFrameworkTRT/Torch-TensorRT/ConverterOverloading] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/CudaGraphs] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/CustomKernelPlugin] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/DistributedInference] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/DynamicShapes] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/EngineCaching] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/MixedPrecisionAutocast] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/MutableModule] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/Refit] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/SaveLoad] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/TorchCompileBackend] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [06-DLFrameworkTRT/Torch-TensorRT/WeightStreaming] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [07-Tool/CheckTorchOperator] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [07-Tool/ContextPrinter] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [07-Tool/DebugUtils] ===
-$ python3 main.py > log-main.py.log 2>&1
-
-=== [07-Tool/EnginePrinter] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/EnginePrinter] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 $ TRT_COOKBOOK_ENGINE_INTERNAL=1 python3 main.py > log-main.py-internal.log 2>&1
-$ TRT_COOKBOOK_ENGINE_INTERNAL=1 python3 check_against_api.py > log-check_against_api.py.log 2>&1
+$ TRT_COOKBOOK_ENGINE_INTERNAL=1 python3 check_against_api.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-check_against_api.py.log" 2>&1
 
-=== [07-Tool/EngineVisualization] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/EngineVisualization] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/FP16Tuning] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/FP16Tuning] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/ListAPIs] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/ListAPIs] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/MPIUtils] ===
-$ python3 main.py               > log-main.py.log 2>&1
-$ python3 main_multi_node.py    > log-main_multi_node.py.log 2>&1
-$ python3 main_hierarchical.py  > log-main_hierarchical.py.log 2>&1
+=== [05-Tool/MPIUtils] ===
+$ python3 main.py               > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 main_multi_node.py    > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main_multi_node.py.log" 2>&1
+$ python3 main_hierarchical.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main_hierarchical.py.log" 2>&1
 
-=== [07-Tool/NetworkPrinter] ===
+=== [05-Tool/NetworkPrinter] ===
 $ make build > /dev/null 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/NetworkSerialization] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/NetworkSerialization] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+[FAILED] 05-Tool/NetworkSerialization (rc=1) | cmd=python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/NsightSystems] ===
+=== [05-Tool/NsightSystems] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf log-main.py.log result-01.log result-02.log '*.onnx' '*.nsys-rep' '*.qdrep' '*.qdrep-nsys' '*.trt'
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ nsys profile --force-overwrite=true -o BuildAndRun trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained.trt
++ rm -rf '*.log' '*.onnx' BuildAndRun.nsys-rep LoadAndRun.nsys-rep sqlite-graph.nsys-rep sqlite-node.nsys-rep '*.qdrep' '*.qdrep-nsys' model-trained.trt
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ nsys profile --force-overwrite=true -o BuildAndRun trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained.trt
 + nsys profile --force-overwrite=true -o LoadAndRun trtexec --loadEngine=model-trained.trt
 + echo Finish
 Finish
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 $ nsys --help > Help.txt 2>&1
 $ nsys analyze --help > Help-analyze.txt 2>&1
 $ nsys cancel --help > Help-cancel.txt 2>&1
@@ -717,13 +552,14 @@ $ nsys shutdown --help > Help-shutdown.txt 2>&1
 $ nsys sessions list --help > Help-sessions-list.txt 2>&1
 $ nsys recipe --help > Help-recipe.txt 2>&1
 
-=== [07-Tool/ONNX] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/ONNX] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/OnnxFP8QDQConvert] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/OnnxFP8QDQConvert] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 low_precision_bytes.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-low-precision-bytes.py.log" 2>&1
 
-=== [07-Tool/OnnxGraphSurgeon] ===
+=== [05-Tool/OnnxGraphSurgeon] ===
 $ rm -rf *.onnx *.weight
 $ python3 01_create_model.py
 Finish
@@ -733,7 +569,7 @@ $ python3 03_remove_node.py
 Finish
 $ python3 04_replace_node.py
 Finish
-$ python3 05_print_graph.py > result-05.log 2>&1
+$ python3 05_print_graph.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/result-05.log" 2>&1
 $ python3 06_fold.py
 Before toposort:
 No.0->myAdd3
@@ -750,8 +586,8 @@ $ python3 09_build_model_with_API.py
 Finish
 $ python3 10_advanceAPI.py
 [TensorRT-Cookbook] Version: 2.0.0
-[0;93m2026-12-10 08:15:05.518115831 [W:onnxruntime:, unsqueeze_elimination.cc:23 Apply] UnsqueezeElimination cannot remove node WILI-N-11-Unsqueeze[m
-[0;93m2026-12-10 08:15:05.518137581 [W:onnxruntime:, unsqueeze_elimination.cc:23 Apply] UnsqueezeElimination cannot remove node WILI-N-9-Unsqueeze[m
+[0;93m2026-12-17 04:32:31.940928541 [W:onnxruntime:, unsqueeze_elimination.cc:23 Apply] UnsqueezeElimination cannot remove node WILI-N-11-Unsqueeze[m
+[0;93m2026-12-17 04:32:31.940962860 [W:onnxruntime:, unsqueeze_elimination.cc:23 Apply] UnsqueezeElimination cannot remove node WILI-N-9-Unsqueeze[m
 [I] Folding Constants | Pass 1
 [I]     Total Nodes | Original:    17, After Folding:    12 |     5 Nodes Folded
 [I] Folding Constants | Pass 2
@@ -766,7 +602,7 @@ $ python3 10_advanceAPI.py
 Finish
 $ python3 11_mark_output_to_bisect.py
 [TensorRT-Cookbook] Version: 2.0.0
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/OnnxGraphSurgeon/11_mark_output_to_bisect.py:66: RuntimeWarning: overflow encountered in cast
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/OnnxGraphSurgeon/11_mark_output_to_bisect.py:67: RuntimeWarning: overflow encountered in cast
   array = onnx.numpy_helper.to_array(initializer).astype(np.float16)
 [M] FP32 output: [1. 2. 3. 4. 5. 6. 7. 8.]
 [M] FP16 output: [0. 0. 0. 0. 0. 0. 0. 0.]
@@ -797,111 +633,117 @@ $ python3 13_merge_two_models.py
 [M] merged graph            : [7 1 8 7]
 [M] -> one graph, and the host receives 10 -> 1 values per sample
 Finish
-$ python3 14_fold_exporter_subgraphs.py > result-14.log 2>&1
+$ python3 14_fold_exporter_subgraphs.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/result-14.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/00-ModelZoo] ===
-$ python3 build_model_zoo.py --check > log-build_model_zoo.py.log 2>&1
+=== [05-Tool/OnnxVisualization/00-ModelZoo] ===
+$ python3 build_model_zoo.py --check > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-build_model_zoo.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/01-BasicUsage] ===
-$ python3 main.py > log-main.py.log 2>&1
-$ python3 test_outliner.py > log-test_outliner.py.log 2>&1
-$ python3 test_standalone.py > log-test_standalone.py.log 2>&1
+=== [05-Tool/OnnxVisualization/01-BasicUsage] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 test_outliner.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-test_outliner.py.log" 2>&1
+$ python3 test_standalone.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-test_standalone.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/02-ParallelTopology] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/OnnxVisualization/02-ParallelTopology] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/03-ParallelRepeat] ===
-$ python3 stress_test.py 20 > log-stress_test.py-smoke.log 2>&1
+=== [05-Tool/OnnxVisualization/03-ParallelRepeat] ===
+$ python3 stress_test.py 20 > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-stress_test.py-smoke.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/04-LoopBackend] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/OnnxVisualization/04-LoopBackend] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/90-Research/01-SubgraphInONNX] ===
-$ python3 main.py > log-main.py.log 2>&1
-$ python3 02-scaling.py > log-02-scaling.py.log 2>&1
+=== [05-Tool/OnnxVisualization/90-Research/01-SubgraphInONNX] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 02-scaling.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-02-scaling.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/90-Research/02-PackageSurvey] ===
-$ python3 check_existing_tools.py > log-check_existing_tools.py.log 2>&1
-$ python3 demo_rewriter_as_function.py > log-demo_rewriter_as_function.py.log 2>&1
+=== [05-Tool/OnnxVisualization/90-Research/02-PackageSurvey] ===
+$ python3 check_existing_tools.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-check_existing_tools.py.log" 2>&1
+$ python3 demo_rewriter_as_function.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-demo_rewriter_as_function.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/90-Research/03-PatternMiningFeasibility] ===
-$ python3 graph_statistics.py > log-graph_statistics.py.log 2>&1
-$ python3 topological_order_experiment.py > log-topological_order_experiment.py.log 2>&1
+=== [05-Tool/OnnxVisualization/90-Research/03-PatternMiningFeasibility] ===
+$ python3 graph_statistics.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-graph_statistics.py.log" 2>&1
+$ python3 topological_order_experiment.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-topological_order_experiment.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/90-Research/04-APIChoice] ===
-$ python3 outline_with_onnx_api.py > log-outline_with_onnx_api.py.log 2>&1
-$ python3 outline_with_graphsurgeon.py > log-outline_with_graphsurgeon.py.log 2>&1
-$ python3 benchmark_large_model.py > log-benchmark_large_model.py.log 2>&1
+=== [05-Tool/OnnxVisualization/90-Research/04-APIChoice] ===
+$ python3 outline_with_onnx_api.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-outline_with_onnx_api.py.log" 2>&1
+$ python3 outline_with_graphsurgeon.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-outline_with_graphsurgeon.py.log" 2>&1
+$ python3 benchmark_large_model.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-benchmark_large_model.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/90-Research/05-TorchExporterSubgraph] ===
-$ python3 main-legacy.py > log-main-legacy.py.log 2>&1
-$ python3 main-dynamo.py > log-main-dynamo.py.log 2>&1
+=== [05-Tool/OnnxVisualization/90-Research/05-TorchExporterSubgraph] ===
+$ python3 main-legacy.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main-legacy.py.log" 2>&1
+$ python3 main-dynamo.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main-dynamo.py.log" 2>&1
 
-=== [07-Tool/OnnxVisualization/standalone] ===
-$ python3 ../00-ModelZoo/build_model_zoo.py > log-build_model_zoo.py.log 2>&1
-$ python3 main.py ../00-ModelZoo/model/serial_chain.onnx -o model-standalone-outlined.onnx --report report-standalone.json > log-main.py.log 2>&1
+=== [05-Tool/OnnxVisualization/standalone] ===
+$ python3 ../00-ModelZoo/build_model_zoo.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-build_model_zoo.py.log" 2>&1
+$ python3 main.py ../00-ModelZoo/model/serial_chain.onnx -o model-standalone-outlined.onnx --report report-standalone.json > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 $ python3 main.py --help > Help.txt 2>&1
 
-=== [07-Tool/OnnxWeightProcess] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/OnnxWeightProcess] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Onnxruntime] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/OnnxWeightProcess/DequantizeLayout] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy] ===
+=== [05-Tool/Onnxruntime] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [05-Tool/Polygraphy] ===
 $ polygraphy --help > Help.txt 2>&1
 
-=== [07-Tool/Polygraphy/API] ===
+=== [05-Tool/Polygraphy/API] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf '*.lock' result-01.log result-02.log '*.onnx' '*.TimingCache' '*.trt'
++ rm -rf model-trained.TimingCache.lock '*.log' model-redundant-gs.onnx model-trained.TimingCache model-trained.trt
 + python3 main.py
 + python3 gs_workflow.py
 + echo Finish
 Finish
 
-=== [07-Tool/Polygraphy/Check] ===
+=== [05-Tool/Polygraphy/Autotune] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [05-Tool/Polygraphy/Check] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf .json result-01.log
-+ export MODEL_UNKNOWN=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx
-+ MODEL_UNKNOWN=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx
-+ polygraphy check lint /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx -o model-unknown.json
++ rm -rf .json '*.log'
++ export MODEL_UNKNOWN=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx
++ MODEL_UNKNOWN=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx
++ polygraphy check lint /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx -o model-unknown.json
 + true
 + echo Finish
 Finish
 $ polygraphy check --help > Help-check.txt 2>&1
 $ polygraphy check lint --help > Help-check-lint.txt 2>&1
 
-=== [07-Tool/Polygraphy/Convert] ===
+=== [05-Tool/Polygraphy/Convert] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf '*.Int8Cache' '*.json' '*.lock' result-01.log result-02.log result-03.log result-04.log result-05.log '*.onnx' '*.TimingCache' '*.trt'
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ export MODEL_HALF_MNIST=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-half-mnist.onnx
-+ MODEL_HALF_MNIST=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-half-mnist.onnx
-+ polygraphy convert /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --convert-to trt --output ./model-trained-0.trt
-+ polygraphy convert /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --convert-to trt --output ./model-trained.trt --save-timing-cache model-trained.TimingCache --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --memory-pool-limit workspace:1G --builder-optimization-level 3 --max-aux-streams 4 --verbose
-+ polygraphy convert /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-half-mnist.onnx --convert-to onnx-like-trt-network --output model-half-mnist-network.onnx
-+ polygraphy convert /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --convert-to onnx --shape-inference --output model-trained-shape-inferred.onnx
-+ polygraphy convert /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --convert-to onnx --fp-to-fp16 --output model-trained-fp16.onnx
-+ ls -l /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx model-trained-shape-inferred.onnx model-trained-fp16.onnx
++ rm -rf '*.json' model-trained.TimingCache.lock '*.log' model-half-mnist-network.onnx model-trained-fp16.onnx model-trained-shape-inferred.onnx model-trained.TimingCache model-trained-0.trt model-trained.trt
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ export MODEL_HALF_MNIST=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-half-mnist.onnx
++ MODEL_HALF_MNIST=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-half-mnist.onnx
++ polygraphy convert /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --convert-to trt --output ./model-trained-0.trt
++ polygraphy convert /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --convert-to trt --output ./model-trained.trt --save-timing-cache model-trained.TimingCache --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --memory-pool-limit workspace:1G --builder-optimization-level 3 --max-aux-streams 4 --verbose
++ polygraphy convert /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-half-mnist.onnx --convert-to onnx-like-trt-network --output model-half-mnist-network.onnx
++ polygraphy convert /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --convert-to onnx --shape-inference --output model-trained-shape-inferred.onnx
++ polygraphy convert /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --convert-to onnx --fp-to-fp16 --output model-trained-fp16.onnx
++ ls -l /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx model-trained-shape-inferred.onnx model-trained-fp16.onnx
 + polygraphy inspect model model-trained-fp16.onnx --show layers attrs
 + polygraphy run model-trained-fp16.onnx --trt --input-shapes 'x:[1,1,28,28]'
 + echo Finish
 Finish
 $ polygraphy convert --help > Help-convert.txt 2>&1
 
-=== [07-Tool/Polygraphy/Data] ===
+=== [05-Tool/Polygraphy/Data] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf result-01.log result-02.log result-03.log '*.onnx' '*.raw'
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 2 --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw
++ rm -rf '*.log' '*.onnx' model-trained-inputs.raw model-trained-io.raw model-trained-outputs-2.raw model-trained-outputs-all.raw model-trained-outputs.raw
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 2 --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw
 + polygraphy data merge model-trained-inputs.raw model-trained-outputs.raw --output model-trained-io.raw
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 3 --save-outputs model-trained-outputs-2.raw
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --iterations 3 --save-outputs model-trained-outputs-2.raw
 + polygraphy data concat model-trained-outputs.raw model-trained-outputs-2.raw --output model-trained-outputs-all.raw
 + polygraphy inspect data model-trained-outputs-all.raw
 + echo Finish
@@ -910,21 +752,21 @@ $ polygraphy data --help > Help-data.txt 2>&1
 $ polygraphy data merge --help > Help-data-merge.txt 2>&1
 $ polygraphy data concat --help > Help-data-concat.txt 2>&1
 
-=== [07-Tool/Polygraphy/Debug] ===
+=== [05-Tool/Polygraphy/Debug] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf replays/ polygraphy_artifacts/ '*.engine' '*.json' result-01.log result-02.log result-03.log result-04.log result-05.log '*.onnx' flaky-artifact.txt iteration-counter.txt
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ export MODEL_UNKNOWN=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx
-+ MODEL_UNKNOWN=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx
-+ polygraphy debug reduce /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx --output reduced.onnx --model-input-shapes 'inputT0:[1,1,28,28]' --check polygraphy run --trt
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --onnx-outputs mark all --save-inputs model-trained-input.json --save-outputs model-trained-output.json
++ rm -rf replays/ polygraphy_artifacts/ '*.engine' model-trained-input.json model-trained-io.json model-trained-output.json polygraphy_debug_replay.json polygraphy_debug_replay_skip_current.json '*.log' model-trained-reduce-gemm.onnx model-trained-reduce.onnx reduced.onnx sym_shape_infer_temp.onnx flaky-artifact.txt iteration-counter.txt
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ export MODEL_UNKNOWN=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx
++ MODEL_UNKNOWN=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx
++ polygraphy debug reduce /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx --output reduced.onnx --model-input-shapes 'inputT0:[1,1,28,28]' --check polygraphy run --trt
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --onnx-outputs mark all --save-inputs model-trained-input.json --save-outputs model-trained-output.json
 + polygraphy data merge model-trained-input.json model-trained-output.json -o model-trained-io.json
 [I] Saving input file containing 1 iteration(s) to model-trained-io.json
-+ polygraphy debug reduce /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --mode bisect -o model-trained-reduce.onnx --load-inputs model-trained-io.json --check polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
-[I] RUNNING | Command: /usr/local/bin/polygraphy debug reduce /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --mode bisect -o model-trained-reduce.onnx --load-inputs model-trained-io.json --check polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
-[I] Loading model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
++ polygraphy debug reduce /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --mode bisect -o model-trained-reduce.onnx --load-inputs model-trained-io.json --check polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
+[I] RUNNING | Command: /usr/local/bin/polygraphy debug reduce /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --mode bisect -o model-trained-reduce.onnx --load-inputs model-trained-io.json --check polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
+[I] Loading model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
 [W] This model uses dynamic input shapes.
     You may want to provide input shapes to `debug reduce` using the `--model-input-shapes` option to prevent unexpected behavior.
 [I] Reducing model outputs
@@ -933,19 +775,19 @@ $ ./main.sh
 [I]         Saving ONNX model to: polygraphy_debug.onnx
 [I]     Running check command: polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 1 | Duration 5.993768930435181s
+[I]     PASSED | Iteration 1 | Duration 6.163253545761108s
 [I]     RUNNING | Iteration 2 | Approximately 3 iteration(s) remaining
 [I]         Marking model outputs: [Variable (y): (shape=['nBS', 10], dtype=float32)]
 [I]         Saving ONNX model to: polygraphy_debug.onnx
 [I]     Running check command: polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 2 | Duration 6.199562072753906s
+[I]     PASSED | Iteration 2 | Duration 6.278403043746948s
 [I]     RUNNING | Iteration 3 | Approximately 2 iteration(s) remaining
 [I]         Marking model outputs: [Variable (z): (shape=['nBS'], dtype=int64)]
 [I]         Saving ONNX model to: polygraphy_debug.onnx
 [I]     Running check command: polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 3 | Duration 6.149456024169922s
+[I]     PASSED | Iteration 3 | Duration 6.362568140029907s
 [I] Finished 3 iteration(s) | Passed: 3/3 | Pass Rate: 100.0%
 [I] Finished reducing model outputs
 [I] Marking model outputs: [Variable (y): (shape=['nBS', 10], dtype=float32), Variable (z): (shape=['nBS'], dtype=int64)]
@@ -955,48 +797,48 @@ $ ./main.sh
 [I]         Saving ONNX model to: polygraphy_debug.onnx
 [I]     Running check command: polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 1 | Duration 5.853015184402466s
+[I]     PASSED | Iteration 1 | Duration 6.022741794586182s
 [I]     RUNNING | Iteration 2 | Approximately 3 iteration(s) remaining
 [I]         Marking model inputs: [Variable (max_pool2d): (shape=['nBS', 32, 14, 14], dtype=float32)]
 [I]         Saving ONNX model to: polygraphy_debug.onnx
 [I]     Running check command: polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 2 | Duration 6.0024425983428955s
+[I]     PASSED | Iteration 2 | Duration 6.259129047393799s
 [I]     RUNNING | Iteration 3 | Approximately 2 iteration(s) remaining
 [I]         Marking model inputs: [Variable (relu): (shape=['nBS', 32, 28, 28], dtype=float32)]
 [I]         Saving ONNX model to: polygraphy_debug.onnx
 [I]     Running check command: polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 3 | Duration 6.006670236587524s
+[I]     PASSED | Iteration 3 | Duration 6.355528116226196s
 [I]     RUNNING | Iteration 4 | Approximately 1 iteration(s) remaining
 [I]         Marking model inputs: [Variable (conv2d): (shape=['nBS', 32, 28, 28], dtype=float32)]
 [I]         Saving ONNX model to: polygraphy_debug.onnx
 [I]     Running check command: polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 4 | Duration 6.036919832229614s
+[I]     PASSED | Iteration 4 | Duration 6.417964458465576s
 [I] Finished 4 iteration(s) | Passed: 4/4 | Pass Rate: 100.0%
 [I] Finished reducing model inputs
 [I] Marking model inputs: [Variable (x): (shape=['nBS', 1, 28, 28], dtype=float32)]
 [W] It looks like this model could potentially be reduced further.
-    You may want to reduce model-trained-reduce.onnx again using --mode=linear.
+    You may want to reduce model-trained-reduce.onnx again using --mode=linear. 
 [I] Minimum Bad Model:
     Name: main_graph | ONNX Opset: 18
-
+    
     ---- 1 Graph Input(s) ----
     {x [dtype=float32, shape=('nBS', 1, 28, 28)]}
-
+    
     ---- 2 Graph Output(s) ----
     {y [dtype=float32, shape=('nBS', 10)],
      z [dtype=int64, shape=('nBS',)]}
-
+    
     ---- 9 Initializer(s) ----
-
+    
     ---- 12 Node(s) ----
-
+    
 [I] Saving ONNX model to: model-trained-reduce.onnx
-[I] PASSED | Runtime: 44.362s | Command: /usr/local/bin/polygraphy debug reduce /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --mode bisect -o model-trained-reduce.onnx --load-inputs model-trained-io.json --check polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
-+ polygraphy debug reduce /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --mode bisect --fail-regex 'Op: Gemm' -o model-trained-reduce-gemm.onnx --check polygraphy inspect model polygraphy_debug.onnx --show layers
-+ polygraphy debug build /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --until 3 --artifacts polygraphy_debug.engine --check polygraphy run polygraphy_debug.engine --model-type engine --trt --input-shapes 'x:[1,1,28,28]'
+[I] PASSED | Runtime: 45.619s | Command: /usr/local/bin/polygraphy debug reduce /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --mode bisect -o model-trained-reduce.onnx --load-inputs model-trained-io.json --check polygraphy run polygraphy_debug.onnx --trt --load-inputs model-trained-io.json --load-outputs model-trained-output.json
++ polygraphy debug reduce /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --mode bisect --fail-regex 'Op: Gemm' -o model-trained-reduce-gemm.onnx --check polygraphy inspect model polygraphy_debug.onnx --show layers
++ polygraphy debug build /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --until 3 --artifacts polygraphy_debug.engine --check polygraphy run polygraphy_debug.engine --model-type engine --trt --input-shapes 'x:[1,1,28,28]'
 + ls -lR polygraphy_artifacts/
 + echo 0
 + polygraphy debug repeat --until 6 --artifacts flaky-artifact.txt --check bash -c 'n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0'
@@ -1009,33 +851,33 @@ $ polygraphy debug precision --help > Help-debug-precision.txt 2>&1
 $ polygraphy debug reduce --help > Help-debug-reduce.txt 2>&1
 $ polygraphy debug repeat --help > Help-debug-repeat.txt 2>&1
 
-=== [07-Tool/Polygraphy/DebugWorkflow] ===
-$ python3 accuracy_scatterplot.py > log-accuracy_scatterplot.py.log 2>&1
-$ python3 inputs_to_trtexec.py    > log-inputs_to_trtexec.py.log 2>&1
-$ python3 autoreduce.py           > log-autoreduce.py.log 2>&1
+=== [05-Tool/Polygraphy/DebugWorkflow] ===
+$ python3 accuracy_scatterplot.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-accuracy_scatterplot.py.log" 2>&1
+$ python3 inputs_to_trtexec.py    > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-inputs_to_trtexec.py.log" 2>&1
+$ python3 autoreduce.py           > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-autoreduce.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/Inspect] ===
+=== [05-Tool/Polygraphy/Inspect] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf '*.json' result-01.log result-02.log result-03.log result-04-A.log result-04-B.log result-05-A.log result-05-B.log result-06.log '*.onnx' '*.raw' '*.trt' bad/ good/ polygraphy_capability_dumps/
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ export MODEL_TRAINED_SPARITY=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained-sparsity.onnx
-+ MODEL_TRAINED_SPARITY=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained-sparsity.onnx
-+ export MODEL_UNKNOWN=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx
-+ MODEL_UNKNOWN=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --trt --save-engine ./model-trained.trt --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --input-shapes 'x:[4,1,28,28]' --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw --silent
-+ polygraphy inspect model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --model-type=onnx --shape-inference --show layers attrs weights --list-unbounded-dds --verbose
-+ polygraphy inspect model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --model-type=onnx --convert-to=trt --shape-inference --show layers attrs weights --list-unbounded-dds --verbose
++ rm -rf '*.json' '*.log' '*.onnx' model-trained-inputs.raw model-trained-outputs.raw model-trained.trt bad/ good/ polygraphy_capability_dumps/
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ export MODEL_TRAINED_SPARITY=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained-sparsity.onnx
++ MODEL_TRAINED_SPARITY=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained-sparsity.onnx
++ export MODEL_UNKNOWN=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx
++ MODEL_UNKNOWN=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --trt --save-engine ./model-trained.trt --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --input-shapes 'x:[4,1,28,28]' --save-inputs model-trained-inputs.raw --save-outputs model-trained-outputs.raw --silent
++ polygraphy inspect model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --model-type=onnx --shape-inference --show layers attrs weights --list-unbounded-dds --verbose
++ polygraphy inspect model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --model-type=onnx --convert-to=trt --shape-inference --show layers attrs weights --list-unbounded-dds --verbose
 + polygraphy inspect data model-trained-inputs.raw --all --show-values --histogram --num-items 5 --line-width 100
 + polygraphy inspect data model-trained-outputs.raw --all --show-values --histogram --num-items 5 --line-width 100
-+ polygraphy inspect capability /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ polygraphy inspect capability /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-unknown.onnx
-+ polygraphy inspect sparsity /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained-sparsity.onnx
-+ polygraphy inspect sparsity /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ polygraphy inspect model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --visual --save-visual model-trained.html
++ polygraphy inspect capability /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ polygraphy inspect capability /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-unknown.onnx
++ polygraphy inspect sparsity /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained-sparsity.onnx
++ polygraphy inspect sparsity /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ polygraphy inspect model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --visual --save-visual model-trained.html
 + ls -l model-trained.html
-+ polygraphy inspect model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --convert-to=trt --visual --save-visual model-trained-trt-network.html
++ polygraphy inspect model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --convert-to=trt --visual --save-visual model-trained-trt-network.html
 + ls -l model-trained-trt-network.html
 + echo Finish
 Finish
@@ -1047,67 +889,67 @@ $ polygraphy inspect capability --help > Help-inspect-capability.txt 2>&1
 $ polygraphy inspect diff-tactics --help > Help-inspect-diff-tactics.txt 2>&1
 $ polygraphy inspect sparsity --help > Help-inspect-sparsity.txt 2>&1
 
-=== [07-Tool/Polygraphy/More/01-LazyVsImmediate] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/01-LazyVsImmediate] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/02-ComparingBackends] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/02-ComparingBackends] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/04-ExtendInterop] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/04-ExtendInterop] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/05-BuildNetworkByHand] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/05-BuildNetworkByHand] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/06-Int8IsNowExplicit] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/06-Int8IsNowExplicit] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/07-ProfilesAndDynamicShapes] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/07-ProfilesAndDynamicShapes] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/08-ValidatingOnADataset] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/08-ValidatingOnADataset] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/09-SavedInputsAndResults] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/09-SavedInputsAndResults] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/10-PyTorchTensors] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/10-PyTorchTensors] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/11-NetworkAsOnnxLike] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/11-NetworkAsOnnxLike] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/12-TacticsAndReproducibility] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/12-TacticsAndReproducibility] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/13-PerLayerPrecision] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/13-PerLayerPrecision] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/14-DebugTensors] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/14-DebugTensors] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/15-DeviceMemory] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/15-DeviceMemory] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/16-PluginReference] ===
-$ make -C ../../../../05-Plugin/ONNXParserWithPlugin build > /dev/null 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/16-PluginReference] ===
+$ make -C ../../../../04-Plugin/ONNXParserWithPlugin build > /dev/null 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/17-VersionCompatibility] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/17-VersionCompatibility] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/18-WritingACliTool] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/18-WritingACliTool] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/More/19-CustomBackend] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/Polygraphy/More/19-CustomBackend] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/Polygraphy/MultiDevice] ===
+=== [05-Tool/Polygraphy/MultiDevice] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf '*.json' result-01.log result-02.log result-03.log result-04.log result-05.log '*.onnx'
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
++ rm -rf hints-CP.json hints-TP.json hints-no-attention.json '*.log' model-CP-one-shot.onnx model-CP.onnx model-TP_tp2_rank0.onnx model-TP_tp2_rank1.onnx model-trained-sharded.onnx model-transformer-block.onnx
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
 + python3 build_transformer_block.py
 Succeed saving model-transformer-block.onnx: 10 nodes, B=1 S=4 H=8 I=16
 + export MODEL_BLOCK=./model-transformer-block.onnx
@@ -1132,13 +974,13 @@ count = lambda m: sum(n.op_type == '\''DistCollective'\'' for n in m.graph.node)
 print(f'\''two-step: {len(a.graph.node)} nodes, {count(a)} DistCollective'\'')
 print(f'\''one-shot: {len(b.graph.node)} nodes, {count(b)} DistCollective'\'')
 '
-+ polygraphy template shard-hints /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --parallelism CP --gpus 2 -o hints-no-attention.json
++ polygraphy template shard-hints /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --parallelism CP --gpus 2 -o hints-no-attention.json
 + cat hints-no-attention.json
 + echo
-+ polygraphy multi-device shard /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --hint hints-no-attention.json --output model-trained-sharded.onnx
++ polygraphy multi-device shard /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --hint hints-no-attention.json --output model-trained-sharded.onnx
 + python3 -c '
 import onnx
-a = onnx.load('\''/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx'\'')
+a = onnx.load('\''/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx'\'')
 b = onnx.load('\''model-trained-sharded.onnx'\'')
 n_collective = sum(n.op_type == '\''DistCollective'\'' for n in b.graph.node)
 print(f'\''input: {len(a.graph.node)} nodes -> output: {len(b.graph.node)} nodes, {n_collective} DistCollective inserted'\'')
@@ -1155,10 +997,10 @@ $ polygraphy multi-device --help > Help-multi-device.txt 2>&1
 $ polygraphy multi-device shard --help > Help-multi-device-shard.txt 2>&1
 $ polygraphy template shard-hints --help > Help-template-shard-hints.txt 2>&1
 
-=== [07-Tool/Polygraphy/Plugin] ===
+=== [05-Tool/Polygraphy/Plugin] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf result-01.log result-02.log result-03.log '*.onnx' '*.so' config.yaml
++ rm -rf '*.log' toy_subgraph-replaced.onnx toy_subgraph.onnx '*.so' config.yaml
 + python3 build_toy_subgraph.py
 Succeed saving toy_subgraph.onnx: 9 nodes
 + export MODEL_TOY=./toy_subgraph.onnx
@@ -1178,40 +1020,40 @@ $ polygraphy plugin match --help > Help-plugin-match.txt 2>&1
 $ polygraphy plugin replace --help > Help-plugin-replace.txt 2>&1
 $ polygraphy plugin autotune --help > Help-plugin-autotune.txt 2>&1
 
-=== [07-Tool/Polygraphy/Run] ===
+=== [05-Tool/Polygraphy/Run] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf '*.json' '*.lock' result-01.log result-02.log result-03.log result-04.log result-05.log result-06.log result-07.log result-08.log result-09.log result-10.log result-11.log '*.onnx' '*.so' '*.TimingCache' '*.trt' polygraphy_run.py
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ export MODEL_INVALID=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-invalid.onnx
-+ MODEL_INVALID=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-invalid.onnx
-+ export MODEL_ADDSCALAR=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-addscalar.onnx
-+ MODEL_ADDSCALAR=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-addscalar.onnx
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --trt --save-engine model-trained.trt --save-timing-cache model-trained.TimingCache --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --memory-pool-limit workspace:1G --builder-optimization-level 5 --max-aux-streams 4 --input-shapes 'x:[4,1,28,28]' --verbose
++ rm -rf model-trained-input.json model-trained-output.json model-trained.TimingCache.lock '*.log' '*.onnx' AddScalarPlugin.so model-trained.TimingCache model-trained.trt polygraphy_run.py
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ export MODEL_INVALID=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-invalid.onnx
++ MODEL_INVALID=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-invalid.onnx
++ export MODEL_ADDSCALAR=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-addscalar.onnx
++ MODEL_ADDSCALAR=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-addscalar.onnx
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --trt --save-engine model-trained.trt --save-timing-cache model-trained.TimingCache --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --memory-pool-limit workspace:1G --builder-optimization-level 5 --max-aux-streams 4 --input-shapes 'x:[4,1,28,28]' --verbose
 + polygraphy run model-trained.trt --model-type engine --trt --input-shapes 'x:[4,1,28,28]' --verbose
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --onnx-outputs mark all --trt-outputs mark all --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --input-shapes 'x:[4,1,28,28]' --atol 1e-3 --rtol 1e-3 --verbose
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --onnx-outputs max_pool2d max_pool2d_1 --trt-outputs max_pool2d max_pool2d_1 --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --input-shapes 'x:[4,1,28,28]' --atol 1e-3 --rtol 1e-3 --verbose
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --trt --save-engine model-trained.trt --save-timing-cache model-trained.TimingCache --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --pool-limit workspace:1G --builder-optimization-level 5 --max-aux-streams 4 --input-shapes 'x:[4,1,28,28]' --silent --gen-script=./polygraphy_run.py
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --onnx-outputs mark all --trt-outputs mark all --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --input-shapes 'x:[4,1,28,28]' --atol 1e-3 --rtol 1e-3 --verbose
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --onnx-outputs max_pool2d max_pool2d_1 --trt-outputs max_pool2d max_pool2d_1 --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --input-shapes 'x:[4,1,28,28]' --atol 1e-3 --rtol 1e-3 --verbose
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --trt --save-engine model-trained.trt --save-timing-cache model-trained.TimingCache --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[4,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]' --pool-limit workspace:1G --builder-optimization-level 5 --max-aux-streams 4 --input-shapes 'x:[4,1,28,28]' --silent --gen-script=./polygraphy_run.py
 + python3 polygraphy_run.py
-+ pushd /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/Run
++ pushd /work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated
+/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated /work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/Run
 + make build
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF AddScalarPlugin.o.d -o AddScalarPlugin.o -c AddScalarPlugin.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF AddScalarPlugin.o.d -o AddScalarPlugin.o -c AddScalarPlugin.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
 In file included from main.cpp:20:
 AddScalarPlugin.h:65:49: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
       |                                                 ^~~~~~~~
 In file included from /usr/include/x86_64-linux-gnu/NvInfer.h:22,
-                 from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cuh:25,
+                 from /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cuh:25,
                  from AddScalarPlugin.h:20:
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
@@ -1282,13 +1124,13 @@ main.cpp:103:68: warning: ‘nvinfer1::IPluginV2Layer* nvinfer1::INetworkDefinit
       |                                    ^~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~
+      |                                                     ^~~~~   
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~
+      |                                                     ^~~~~   
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~
@@ -1348,35 +1190,35 @@ AddScalarPlugin.cu:260:127: warning: ‘IPluginV2DynamicExt’ is deprecated [-W
       |                      ^~~~~~~~~~~~~~~~~~~
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -shared -o AddScalarPlugin.so AddScalarPlugin.o cookbookHelper.o
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
 + popd
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/Run
-+ cp /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated/AddScalarPlugin.so .
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-addscalar.onnx --trt --plugins ./AddScalarPlugin.so
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --validate --fail-fast --verbose
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-invalid.onnx --onnxrt --validate --fail-fast --verbose
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/Run
++ cp /work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated/AddScalarPlugin.so .
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-addscalar.onnx --trt --plugins ./AddScalarPlugin.so
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --validate --fail-fast --verbose
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-invalid.onnx --onnxrt --validate --fail-fast --verbose
 + true
 + polygraphy run model-trained.trt --model-type engine --trt --input-shapes 'x:[4,1,28,28]' --save-inputs model-trained-input.json --save-outputs model-trained-output.json --verbose
 + polygraphy run model-trained.trt --model-type engine --trt --input-shapes 'x:[4,1,28,28]' --load-inputs model-trained-input.json --load-outputs model-trained-output.json --verbose
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --data-loader-script data_loader.py --sequential-runners --warm-up 3 --check-error-stat elemwise --atol 1e-3 --rtol 1e-3 --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[1,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]'
-+ polygraphy run /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --data-loader-script data_loader.py --postprocess y:top-1 --compare indices --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[1,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]'
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --data-loader-script data_loader.py --sequential-runners --warm-up 3 --check-error-stat elemwise --atol 1e-3 --rtol 1e-3 --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[1,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]'
++ polygraphy run /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --onnxrt --trt --data-loader-script data_loader.py --postprocess y:top-1 --compare indices --trt-min-shapes 'x:[1,1,28,28]' --trt-opt-shapes 'x:[1,1,28,28]' --trt-max-shapes 'x:[16,1,28,28]'
 + echo Finish
 Finish
 $ polygraphy run --help > Help-run.txt 2>&1
 
-=== [07-Tool/Polygraphy/Surgeon] ===
+=== [05-Tool/Polygraphy/Surgeon] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf result-00.log result-01.log result-02.log result-03.log result-04.log result-05.log result-06.log '*.onnx'
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ export MODEL_REDUNDANT=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-redundant.onnx
-+ MODEL_REDUNDANT=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-redundant.onnx
-+ polygraphy surgeon sanitize /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-redundant.onnx --cleanup --fold-constant --toposort -o model-redundant-FC-DynamicBatch.onnx
-+ polygraphy surgeon sanitize /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-redundant.onnx --cleanup --fold-constant --toposort --override-input-shapes 'inputT0:[7,2,3,4]' -o model-redundant-FC-StaticBatch.onnx
-+ polygraphy surgeon extract /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-redundant.onnx --inputs 'inputT0:[nBS,2,3,4]:float32' --outputs RedundantModel-V-6-Concat-0:auto -o model-redundant-EX.onnx
-+ polygraphy surgeon insert /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-redundant.onnx --name MyNewNode --op NewNode --inputs RedundantModel-V-1-ReduceProd-0 --outputs RedundantModel-V-1-ReduceProd-0 --attrs arg_int=31193 arg_float=3.14 arg_str=wili 'arg_list=[0,1,2]' -o model-redundant-IN.onnx
-+ polygraphy surgeon prune /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx -o model-trained-PR.onnx
++ rm -rf '*.log' model-redundant-EX.onnx model-redundant-FC-DynamicBatch.onnx model-redundant-FC-StaticBatch.onnx model-redundant-IN.onnx model-trained-PR.onnx model-trained-WR.onnx model-trained-WS.onnx
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ export MODEL_REDUNDANT=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-redundant.onnx
++ MODEL_REDUNDANT=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-redundant.onnx
++ polygraphy surgeon sanitize /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-redundant.onnx --cleanup --fold-constant --toposort -o model-redundant-FC-DynamicBatch.onnx
++ polygraphy surgeon sanitize /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-redundant.onnx --cleanup --fold-constant --toposort --override-input-shapes 'inputT0:[7,2,3,4]' -o model-redundant-FC-StaticBatch.onnx
++ polygraphy surgeon extract /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-redundant.onnx --inputs 'inputT0:[nBS,2,3,4]:float32' --outputs RedundantModel-V-6-Concat-0:auto -o model-redundant-EX.onnx
++ polygraphy surgeon insert /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-redundant.onnx --name MyNewNode --op NewNode --inputs RedundantModel-V-1-ReduceProd-0 --outputs RedundantModel-V-1-ReduceProd-0 --attrs arg_int=31193 arg_float=3.14 arg_str=wili 'arg_list=[0,1,2]' -o model-redundant-IN.onnx
++ polygraphy surgeon prune /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx -o model-trained-PR.onnx
 /usr/local/lib/python3.12/dist-packages/polygraphy/tools/sparse.py:333: RuntimeWarning: overflow encountered in cast
   min1_vabs = min(vals_abs)
 /usr/local/lib/python3.12/dist-packages/polygraphy/tools/sparse.py:334: RuntimeWarning: overflow encountered in cast
@@ -1384,11 +1226,11 @@ $ ./main.sh
 + cat result-04.log
 + grep pruning
 [I] Found: 3 weight tensor(s) eligible for pruning.
-[I] Finished pruning 3 tensors.
+[I] Finished pruning 3 tensors. 
 + polygraphy run model-trained-PR.onnx --trt --sparse-weights --verbose
 + grep Sparsity
-+ polygraphy surgeon weight-strip /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx -o model-trained-WS.onnx
-+ ls -l /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx model-trained-WS.onnx
++ polygraphy surgeon weight-strip /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx -o model-trained-WS.onnx
++ ls -l /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx model-trained-WS.onnx
 + polygraphy surgeon weight-reconstruct model-trained-WS.onnx -o model-trained-WR.onnx
 + ls -l model-trained-WS.onnx model-trained-WR.onnx
 + polygraphy inspect model model-trained-WS.onnx --show weights
@@ -1403,18 +1245,18 @@ $ polygraphy surgeon sanitize --help > Help-surgeon-sanitize.txt 2>&1
 $ polygraphy surgeon weight-strip --help > Help-surgeon-weight-strip.txt 2>&1
 $ polygraphy surgeon weight-reconstruct --help > Help-surgeon-weight-reconstruct.txt 2>&1
 
-=== [07-Tool/Polygraphy/Template] ===
+=== [05-Tool/Polygraphy/Template] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf result-01.log '*.onnx' '*.trt' modify_config.py modify_network.py modify_onnx.py
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ polygraphy template trt-network /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --output modify_network.py
++ rm -rf '*.log' '*.onnx' model-trained.trt modify_config.py modify_network.py modify_onnx.py
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ polygraphy template trt-network /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --output modify_network.py
 [I] Writing script to: modify_network.py
 + polygraphy convert modify_network.py --convert-to trt --output ./model-trained.trt --model-type=trt-network-script
-+ polygraphy template trt-config /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --output modify_config.py
++ polygraphy template trt-config /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --output modify_config.py
 [I] Writing script to: modify_config.py
-+ polygraphy template onnx-gs /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --output modify_onnx.py
++ polygraphy template onnx-gs /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --output modify_onnx.py
 [I] Writing script to: modify_onnx.py
 + echo Finish
 Finish
@@ -1423,95 +1265,96 @@ $ polygraphy template trt-network --help > Help-template-trt-network.txt 2>&1
 $ polygraphy template trt-config --help > Help-template-trt-config.txt 2>&1
 $ polygraphy template onnx-gs --help > Help-template-onnx-gs.txt 2>&1
 
-=== [07-Tool/Polygraphy/TensorRTRTX] ===
+=== [05-Tool/Polygraphy/TensorRTRTX] ===
 $ chmod +x main.sh
-$ ./main.sh > log-main.sh.log 2>&1
+$ ./main.sh > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.sh.log" 2>&1
 
-=== [07-Tool/QDQPlacementAutotune] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/QDQPlacementAutotune] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/TritonServerDeploy] ===
-$ python3 main.py > log-main.py.log 2>&1
-$ python3 test_client.py > log-test_client.py.log 2>&1
+=== [05-Tool/TritonServerDeploy] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 test_client.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-test_client.py.log" 2>&1
 
-=== [07-Tool/nvtriPy] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/nvtriPy] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+[FAILED] 05-Tool/nvtriPy (rc=1) | cmd=python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/nvtx] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/nvtx] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 $ make build > /dev/null 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [07-Tool/trex/00-LoadEnginePlan] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/00-LoadEnginePlan] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/01-ReportCardLatency] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/01-ReportCardLatency] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/03-ReportCardConvolution] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/03-ReportCardConvolution] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/04-ReportCardGEMM] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/04-ReportCardGEMM] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/05-ReportCardMemory] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/05-ReportCardMemory] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/06-ReportCardPrecision] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/06-ReportCardPrecision] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/07-CompareEngines] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/07-CompareEngines] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/08-LayerLint] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/08-LayerLint] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/09-ParseTrtexecLog] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/09-ParseTrtexecLog] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/10-ExportToONNX] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/10-ExportToONNX] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/11-ProcessEnginePipeline] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/11-ProcessEnginePipeline] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/12-ExcelSummary] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/12-ExcelSummary] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/13-DeviceInfo] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/13-DeviceInfo] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/14-EngineArchive] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/14-EngineArchive] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trex/15-EngineSummarize] ===
-$ python3 ../get_data.py > log-get_data.py.log 2>&1
-$ python3 main.py > log-main.py.log 2>&1
+=== [05-Tool/trex/15-EngineSummarize] ===
+$ python3 ../get_data.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-get_data.py.log" 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [07-Tool/trtexec] ===
+=== [05-Tool/trtexec] ===
 $ chmod +x main.sh
 $ ./main.sh
-+ rm -rf '*.json' '*.lock' model-trained-exportLayerInfo.log result-01.log result-02.log result-03.log result-04.log result-05.log result-06.log result-07.log result-08.log result-09.log result-10.log result-11.log result-12.log result-13.log result-14.log result-15.log result-16.log result-17.log '*.onnx' '*.raw' '*.TimingCache' '*.trt' '*.trt.iter*'
-+ export MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ MODEL_TRAINED=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ export MODEL_ADDSCALAR=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-addscalar.onnx
-+ MODEL_ADDSCALAR=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-addscalar.onnx
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained.trt --timingCacheFile=model-trained.TimingCache --minShapes=x:1x1x28x28 --optShapes=x:4x1x28x28 --maxShapes=x:16x1x28x28 --noTF32 --memPoolSize=workspace:1024MiB --builderOptimizationLevel=5 --maxAuxStreams=4 --skipInference --verbose
++ rm -rf model-trained-exportProfile.json model-trained-exportTimes.json model-trained-reference-exportProfile.json model-trained.TuningCache.json model-trained.TimingCache.lock '*.log' '*.onnx' x.input.1.1.28.28.fp32.raw x.raw xa.raw xb.raw y.output.1.10.fp32.raw ya.reference.raw yb.reference.raw z.output.1.int64.raw model-trained.TimingCache model-trained-reference.trt model-trained-stripped.trt model-trained-stronglyTyped.trt model-trained-tuned.trt model-trained.trt '*.trt.iter*'
++ export MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ MODEL_TRAINED=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ export MODEL_ADDSCALAR=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-addscalar.onnx
++ MODEL_ADDSCALAR=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-addscalar.onnx
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained.trt --timingCacheFile=model-trained.TimingCache --minShapes=x:1x1x28x28 --optShapes=x:4x1x28x28 --maxShapes=x:16x1x28x28 --noTF32 --memPoolSize=workspace:1024MiB --builderOptimizationLevel=5 --maxAuxStreams=4 --skipInference --verbose
 + trtexec --loadEngine=model-trained.trt --shapes=x:4x1x28x28 --noDataTransfers --useSpinWait --useCudaGraph --verbose
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --skipInference --profilingVerbosity=detailed --dumpLayerInfo --exportLayerInfo=./model-trained-exportLayerInfo.log
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --skipInference --profilingVerbosity=detailed --dumpLayerInfo --exportLayerInfo=./model-trained-exportLayerInfo.log
 + trtexec --loadEngine=./model-trained.trt --dumpProfile --exportTimes=./model-trained-exportTimes.json --exportProfile=./model-trained-exportProfile.json
 + trtexec --loadEngine=./model-trained.trt --dumpOutput --dumpRawBindingsToFile
 + trtexec --loadEngine=./model-trained.trt --loadInputs=x:x.input.1.1.28.28.fp32.raw --dumpOutput
@@ -1521,23 +1364,23 @@ $ ./main.sh
  18. 19. 20. 21. 22. 23. 24. 25. 26. 27. 28. 29. 30. 31. 32. 33. 34. 35.
  36. 37. 38. 39. 40. 41. 42. 43. 44. 45. 46. 47. 48. 49. 50. 51. 52. 53.
  54. 55. 56. 57. 58. 59.]
-+ pushd /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trtexec
++ pushd /work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated
+/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated /work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trtexec
 + make build
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF AddScalarPlugin.o.d -o AddScalarPlugin.o -c AddScalarPlugin.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF AddScalarPlugin.o.d -o AddScalarPlugin.o -c AddScalarPlugin.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
 In file included from main.cpp:20:
 AddScalarPlugin.h:65:49: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
       |                                                 ^~~~~~~~
 In file included from /usr/include/x86_64-linux-gnu/NvInfer.h:22,
-                 from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cuh:25,
+                 from /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cuh:25,
                  from AddScalarPlugin.h:20:
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
@@ -1608,13 +1451,13 @@ main.cpp:103:68: warning: ‘nvinfer1::IPluginV2Layer* nvinfer1::INetworkDefinit
       |                                    ^~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~
+      |                                                     ^~~~~   
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~
 AddScalarPlugin.h:65:53: warning: ‘IPluginV2DynamicExt’ is deprecated [-Wdeprecated-declarations]
    65 |     IPluginV2DynamicExt *clone() const noexcept override;
-      |                                                     ^~~~~
+      |                                                     ^~~~~   
 /usr/include/x86_64-linux-gnu/NvInferRuntime.h:417:22: note: declared here
   417 | class TRT_DEPRECATED IPluginV2DynamicExt : public nvinfer1::IPluginV2Ext
       |                      ^~~~~~~~~~~~~~~~~~~
@@ -1674,12 +1517,12 @@ AddScalarPlugin.cu:260:127: warning: ‘IPluginV2DynamicExt’ is deprecated [-W
       |                      ^~~~~~~~~~~~~~~~~~~
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -shared -o AddScalarPlugin.so AddScalarPlugin.o cookbookHelper.o
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated'
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated'
 + popd
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trtexec
-+ cp /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/05-Plugin/BasicExample-V2-deprecated/AddScalarPlugin.so .
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-addscalar.onnx --plugins=./AddScalarPlugin.so
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained-reference.trt --builderOptimizationLevel=1 --skipInference
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trtexec
++ cp /work/trt-samples-for-hackathon-cn-wili/cookbook/04-Plugin/BasicExample-V2-deprecated/AddScalarPlugin.so .
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-addscalar.onnx --plugins=./AddScalarPlugin.so
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained-reference.trt --builderOptimizationLevel=1 --skipInference
 + trtexec --loadEngine=./model-trained-reference.trt --exportProfile=./model-trained-reference-exportProfile.json
 + python3 parse_export_json.py --profile=./model-trained-exportProfile.json --times=./model-trained-exportTimes.json --reference=./model-trained-reference-exportProfile.json --threshold=5
 + python3 -c '
@@ -1719,10 +1562,10 @@ np.random.default_rng(2).random([1, 1, 28, 28]).astype(np.float32).tofile('\''xb
 + export 'TUNING_EXPRESSION=-conv_lowering=[on|off] -kgen:tiling=[0|1|2]'
 + TUNING_EXPRESSION='-conv_lowering=[on|off] -kgen:tiling=[0|1|2]'
 + grep -E 'Expanded to|would be tried|^\[.*\] \[I\] \[[0-9]+\]:'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx '--tuneBuildRoutes=-conv_lowering=[on|off] -kgen:tiling=[0|1|2]' --tuningSearch=fast --dryRun
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx '--tuneBuildRoutes=-conv_lowering=[on|off] -kgen:tiling=[0|1|2]' --tuningSearch=full --dryRun
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx '--tuneBuildRoutes=-conv_lowering=[on|off] -kgen:tiling=[0|1|2]' --tuningSearch=fast --dryRun
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx '--tuneBuildRoutes=-conv_lowering=[on|off] -kgen:tiling=[0|1|2]' --tuningSearch=full --dryRun
 + grep -E 'Expanded to|would be tried|^\[.*\] \[I\] \[[0-9]+\]:'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx '--tuneBuildRoutes=-conv_lowering=[on|off] -kgen:tiling=[0|1|2]' --tuningSearch=fast --tuningCacheFile=./model-trained.TuningCache.json --tuningTimeOut=300 --saveEngine=model-trained-tuned.trt
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx '--tuneBuildRoutes=-conv_lowering=[on|off] -kgen:tiling=[0|1|2]' --tuningSearch=fast --tuningCacheFile=./model-trained.TuningCache.json --tuningTimeOut=300 --saveEngine=model-trained-tuned.trt
 + python3 -c '
 import json
 with open('\''model-trained.TuningCache.json'\'') as f:
@@ -1737,26 +1580,26 @@ for row in iterations:
 spread = (max(r['\''gpu_time'\''] for r in iterations) / best['\''gpu_time'\''] - 1) * 100
 print(f'\''spread between best and worst route: {spread:.2f}%'\'')
 '
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --stronglyTyped --skipInference --saveEngine=model-trained-stronglyTyped.trt
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --stronglyTyped --skipInference --saveEngine=model-trained-stronglyTyped.trt
 + for OPTION in --fp16 --int8 --best --precisionConstraints=obey
 + echo '--- trtexec --fp16'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --skipInference --fp16
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --skipInference --fp16
 + grep -E 'Unknown option'
 + true
 + for OPTION in --fp16 --int8 --best --precisionConstraints=obey
 + echo '--- trtexec --int8'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --skipInference --int8
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --skipInference --int8
 + grep -E 'Unknown option'
 + true
 + for OPTION in --fp16 --int8 --best --precisionConstraints=obey
 + echo '--- trtexec --best'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --skipInference --best
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --skipInference --best
 + grep -E 'Unknown option'
 + true
 + for OPTION in --fp16 --int8 --best --precisionConstraints=obey
 + echo '--- trtexec --precisionConstraints=obey'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --skipInference --precisionConstraints=obey
 + grep -E 'Unknown option'
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --skipInference --precisionConstraints=obey
 + true
 + for N_STREAM in 1 2 4
 + echo '--- infStreams=1'
@@ -1770,60 +1613,216 @@ print(f'\''spread between best and worst route: {spread:.2f}%'\'')
 + echo '--- infStreams=4'
 + trtexec --loadEngine=./model-trained.trt --infStreams=4 --iterations=200
 + grep -E 'Throughput:|GPU Compute Time:'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --stripWeights --skipInference --saveEngine=model-trained-stripped.trt
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --stripWeights --skipInference --saveEngine=model-trained-stripped.trt
 + ls -l model-trained.trt model-trained-stripped.trt
 + echo '--- output of the full engine'
++ grep -A1 'y: (1x10)'
 + trtexec --loadEngine=./model-trained.trt --loadInputs=x:xa.raw --dumpOutput --iterations=10
-+ grep -A1 'y: (1x10)'
 + echo '--- output of the stripped engine (all zeros, still PASSED)'
-+ trtexec --loadEngine=./model-trained-stripped.trt --loadInputs=x:xa.raw --dumpOutput --iterations=10
 + grep -A1 'y: (1x10)'
++ trtexec --loadEngine=./model-trained-stripped.trt --loadInputs=x:xa.raw --dumpOutput --iterations=10
 + echo '--- output after --refitFromOnnx (unchanged on TensorRT 11.1, see the note above)'
-+ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --loadEngine=./model-trained-stripped.trt --refitFromOnnx --dumpRefit --loadInputs=x:xa.raw --dumpOutput --iterations=10
++ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --loadEngine=./model-trained-stripped.trt --refitFromOnnx --dumpRefit --loadInputs=x:xa.raw --dumpOutput --iterations=10
 + grep -A1 'y: (1x10)'
 + echo Finish
 Finish
 $ trtexec --help > Help.txt 2>&1
 
-=== [08-Advance/C++StaticCompilation] ===
+=== [06-Workflow/DALI-TensorRT] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [06-Workflow/ModelOptimizer] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [06-Workflow/PyTorch-KVCache-ONNX-TensorRT] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [06-Workflow/PyTorch-ONNX-TensorRT] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ cd C++ && make build && ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
+make clean; make all -j
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-ONNX-TensorRT/C++'
+rm -rf *.d *.o *.so *.exe
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-ONNX-TensorRT/C++'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-ONNX-TensorRT/C++'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cnpy.cpp
+main.cpp: In function ‘void run()’:
+main.cpp:62:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
+   62 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
+      |                                                                                                                             ^~~~~~~~~~~~~~~
+In file included from /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cuh:25,
+                 from main.cpp:21:
+/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
+11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
+      |     ^~~~~~~~~~~~~~~
+main.cpp:62:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
+   62 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
+      |                                                                                                                             ^~~~~~~~~~~~~~~
+/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
+11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
+      |     ^~~~~~~~~~~~~~~
+/usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o cnpy.o -lnvonnxparser -lz
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-ONNX-TensorRT/C++'
+
+=== [06-Workflow/PyTorch-TensorRT] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ cd C++ && make build && ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
+make clean; make all -j
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-TensorRT/C++'
+rm -rf *.d *.o *.so *.exe
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-TensorRT/C++'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-TensorRT/C++'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cnpy.cpp
+main.cpp: In function ‘void run()’:
+main.cpp:62:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
+   62 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
+      |                                                                                                                             ^~~~~~~~~~~~~~~
+In file included from /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cuh:25,
+                 from main.cpp:21:
+/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
+11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
+      |     ^~~~~~~~~~~~~~~
+main.cpp:62:125: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
+   62 |         INetworkDefinition   *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
+      |                                                                                                                             ^~~~~~~~~~~~~~~
+/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
+11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
+      |     ^~~~~~~~~~~~~~~
+main.cpp:77:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+   77 |         w        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:79:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+   79 |         b        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:87:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+   87 |         w        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:89:86: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+   89 |         b        = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:100:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+  100 |         w         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:102:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+  102 |         b         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:110:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+  110 |         w         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:112:87: warning: narrowing conversion of ‘(array.cnpy::NpyArray::num_bytes() / sizeof (float))’ from ‘size_t’ {aka ‘long unsigned int’} to ‘int64_t’ {aka ‘long int’} [-Wnarrowing]
+  112 |         b         = Weights {DataType::kFLOAT, array.data<float>(), array.num_bytes() / sizeof(float)};
+      |                                                                     ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+main.cpp:121:37: warning: ‘nvinfer1::ITopKLayer* nvinfer1::INetworkDefinition::addTopK(nvinfer1::ITensor&, nvinfer1::TopKOperation, int32_t, uint32_t)’ is deprecated [-Wdeprecated-declarations]
+  121 |         auto *_17 = network->addTopK(*_16->getOutput(0), TopKOperation::kMAX, 1, 1U << 1);
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/x86_64-linux-gnu/NvInfer.h:8617:32: note: declared here
+ 8617 |     TRT_DEPRECATED ITopKLayer* addTopK(ITensor& input, TopKOperation op, int32_t k, uint32_t reduceAxes) noexcept
+      |                                ^~~~~~~
+/usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o cnpy.o -lz
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/PyTorch-TensorRT/C++'
+
+=== [06-Workflow/SemanticSegmentation-C++] ===
+$ make build
+make clean; make all -j
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/SemanticSegmentation-C++'
+rm -rf *.d *.o *.so *.exe
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/SemanticSegmentation-C++'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/SemanticSegmentation-C++'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+main.cpp: In function ‘int main()’:
+main.cpp:117:122: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
+  117 |     INetworkDefinition    *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
+      |                                                                                                                          ^~~~~~~~~~~~~~~
+In file included from /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cuh:25,
+                 from main.cpp:41:
+/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
+11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
+      |     ^~~~~~~~~~~~~~~
+main.cpp:117:122: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
+  117 |     INetworkDefinition    *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
+      |                                                                                                                          ^~~~~~~~~~~~~~~
+/usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
+11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
+      |     ^~~~~~~~~~~~~~~
+/usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o -lnvonnxparser
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/06-Workflow/SemanticSegmentation-C++'
+$ python3 export.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-export.py.log" 2>&1
+$ ./main.exe        > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
+$ python3 check.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-check.py.log" 2>&1
+
+=== [07-Advance/C++StaticCompilation] ===
 $ make build > /dev/null 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [08-Advance/ContextParallelism] ===
-$ python3 main.py  > log-main.py.log 2>&1
-$ python3 sweep.py > log-sweep.py.log 2>&1
-[FAILED] 08-Advance/ContextParallelism (rc=1) | cmd=python3 sweep.py > log-sweep.py.log 2>&1
+=== [07-Advance/ContextParallelism] ===
+$ python3 main.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 sweep.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-sweep.py.log" 2>&1
 
-=== [08-Advance/CudaGraph] ===
+=== [07-Advance/CudaGraph] ===
 $ make build > /dev/null 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [08-Advance/CudaGraphMultiStream] ===
+=== [07-Advance/CudaGraph-2] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
+
+=== [07-Advance/CudaGraphMultiStream] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [07-Advance/CudaIPC] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR}/log-main.py.log" 2>&1
+
+=== [07-Advance/CudaMemoryPool] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR}/log-main.py.log" 2>&1
+
+=== [07-Advance/CuptiMemcpyCount] ===
 $ python3 main.py > log-main.py.log 2>&1
 
-=== [08-Advance/EmptyTensor] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/DLPackStreamHandoff] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR}/log-main.py.log" 2>&1
 
-=== [08-Advance/GreenContext] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/Decoder] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
 
-=== [08-Advance/MultiContext] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/Decoder-DeadlineBatching] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [08-Advance/MultiDevice] ===
+=== [07-Advance/EmptyTensor] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [07-Advance/GreenContext] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [07-Advance/MMAP] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [07-Advance/MoE] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [07-Advance/MultiContext] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [07-Advance/MultiDevice] ===
 $ cd C++ && make build
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/MultiDevice/C++'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/07-Advance/MultiDevice/C++'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/MultiDevice/C++'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/MultiDevice/C++'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/07-Advance/MultiDevice/C++'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/07-Advance/MultiDevice/C++'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
 main.cpp: In function ‘std::vector<char> buildPlan()’:
 main.cpp:67:119: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_TYPED’ is deprecated [-Wdeprecated-declarations]
    67 |     INetworkDefinition *network = builder->createNetworkV2(1U << static_cast<uint32_t>(NetworkDefinitionCreationFlag::kSTRONGLY_TYPED));
       |                                                                                                                       ^~~~~~~~~~~~~~~
-In file included from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cuh:25,
+In file included from /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cuh:25,
                  from main.cpp:47:
 /usr/include/x86_64-linux-gnu/NvInfer.h:11482:5: note: declared here
 11482 |     kSTRONGLY_TYPED TRT_DEPRECATED_ENUM = 0,
@@ -1836,16 +1835,22 @@ main.cpp:67:119: warning: ‘nvinfer1::NetworkDefinitionCreationFlag::kSTRONGLY_
       |     ^~~~~~~~~~~~~~~
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o -lpthread
 nvlink warning : Skipping incompatible '/usr/lib/x86_64-linux-gnu/libpthread.a' when searching for -lpthread
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/MultiDevice/C++'
-$ python3 main.py       > log-main.py.log 2>&1
-$ cd C++ && ./main.exe  > log-main.exe.log 2>&1
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/07-Advance/MultiDevice/C++'
+$ python3 main.py PlanSharing > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 main.py MLP --graph > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-mlp.py.log" 2>&1
+$ visible_devices="${CUDA_VISIBLE_DEVICES-0}" && CUDA_VISIBLE_DEVICES="${visible_devices%%,*}" python3 main.py BufferTransfer > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-buffer-single.log" 2>&1
+$ python3 main.py BufferTransfer > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-buffer-multi.log" 2>&1
+$ cd C++ && ./main.exe  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [08-Advance/MultiOptimizationProfile] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/MultiOptimizationProfile] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [08-Advance/MultiStream] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/MultiStream] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 $ nsys profile -o Multi-Stream -f true python3 main.py
+Warning: Directory "/work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3" used to store temporary files appears to be on a remote filesystem ("dc2-cdot88-scr01-lif3a:/vol/scratch118/scratch.wili_sw_1/work").
+This may cause errors or significantly degrade profiling performance.
+Please set the NSYS_TMPDIR environment variable to a local directory.
 WARNING: The version of the system or its configuration does not allow enabling CPU profiling:
 - CPU IP/backtrace sampling will be disabled.
 - CPU context switch tracing will be disabled.
@@ -1855,129 +1860,233 @@ Try the 'nsys status --environment' command to learn more.
 ============================== Start [case_,(8, 64, 128, 128, 1, 3, 3),{}]
 Input ->DataType.FLOAT, (-1, 64, 128, 128), (8, 64, 128, 128), inputT0
 Output->DataType.FLOAT, (-1, 1, 128, 128), (8, 1, 128, 128), outputT0
- 1.400ms - 1 stream, DataCopyHtoD
+ 2.493ms - 1 stream, DataCopyHtoD
  0.061ms - 1 stream, Inference
- 0.048ms - 1 stream, DataCopyDtoH
- 1.537ms - 1 stream, DataCopy + Inference
- 0.729ms - 2 stream, DataCopy + Inference
+ 0.051ms - 1 stream, DataCopyDtoH
+ 2.769ms - 1 stream, DataCopy + Inference
+ 0.612ms - 2 stream, DataCopy + Inference
 ============================== End   [case_]
 ============================== Start [case_,(8, 64, 128, 128, 64, 16, 16),{}]
 Input ->DataType.FLOAT, (-1, 64, 128, 128), (8, 64, 128, 128), inputT0
 Output->DataType.FLOAT, (-1, 64, 129, 129), (8, 64, 129, 129), outputT0
- 1.401ms - 1 stream, DataCopyHtoD
- 4.156ms - 1 stream, Inference
- 2.349ms - 1 stream, DataCopyDtoH
- 7.815ms - 1 stream, DataCopy + Inference
- 5.534ms - 2 stream, DataCopy + Inference
+ 2.472ms - 1 stream, DataCopyHtoD
+ 4.093ms - 1 stream, Inference
+ 2.122ms - 1 stream, DataCopyDtoH
+ 8.795ms - 1 stream, DataCopy + Inference
+ 5.451ms - 2 stream, DataCopy + Inference
 ============================== End   [case_]
 ============================== Start [case_,(8, 64, 128, 128, 64, 3, 3),{}]
 Input ->DataType.FLOAT, (-1, 64, 128, 128), (8, 64, 128, 128), inputT0
 Output->DataType.FLOAT, (-1, 64, 128, 128), (8, 64, 128, 128), outputT0
- 1.406ms - 1 stream, DataCopyHtoD
- 0.226ms - 1 stream, Inference
- 2.409ms - 1 stream, DataCopyDtoH
- 4.039ms - 1 stream, DataCopy + Inference
- 1.459ms - 2 stream, DataCopy + Inference
+ 2.428ms - 1 stream, DataCopyHtoD
+ 0.222ms - 1 stream, Inference
+ 2.005ms - 1 stream, DataCopyDtoH
+ 4.829ms - 1 stream, DataCopy + Inference
+ 1.274ms - 2 stream, DataCopy + Inference
 ============================== End   [case_]
 Finish
 Collecting data...
-Generating '/tmp/nsys-wili/nsys-report-10aa.qdstrm'
-[1/1] [0%                          ] Multi-Stream.nsys-rep[1/1] [0%                          ] Multi-Stream.nsys-rep[1/1] [1%                          ] Multi-Stream.nsys-rep[1/1] [2%                          ] Multi-Stream.nsys-rep[1/1] [5%                          ] Multi-Stream.nsys-rep[1/1] [6%                          ] Multi-Stream.nsys-rep[1/1] [7%                          ] Multi-Stream.nsys-rep[1/1] [8%                          ] Multi-Stream.nsys-rep[1/1] [10%                         ] Multi-Stream.nsys-rep[1/1] [12%                         ] Multi-Stream.nsys-rep[1/1] [14%                         ] Multi-Stream.nsys-rep[1/1] [=15%                        ] Multi-Stream.nsys-rep[1/1] [=17%                        ] Multi-Stream.nsys-rep[1/1] [==19%                       ] Multi-Stream.nsys-rep[1/1] [==20%                       ] Multi-Stream.nsys-rep[1/1] [=====================86%    ] Multi-Stream.nsys-rep[1/1] [======================90%   ] Multi-Stream.nsys-rep[1/1] [=======================96%  ] Multi-Stream.nsys-rep[1/1] [========================98% ] Multi-Stream.nsys-rep[1/1] [========================100%] Multi-Stream.nsys-rep[1/1] [========================100%] Multi-Stream.nsys-rep
+Generating '/work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/nsys-wili/nsys-report-0a32.qdstrm'
+[1/1] [0%                          ] Multi-Stream.nsys-rep[1/1] [0%                          ] Multi-Stream.nsys-rep[1/1] [1%                          ] Multi-Stream.nsys-rep[1/1] [2%                          ] Multi-Stream.nsys-rep[1/1] [5%                          ] Multi-Stream.nsys-rep[1/1] [6%                          ] Multi-Stream.nsys-rep[1/1] [7%                          ] Multi-Stream.nsys-rep[1/1] [9%                          ] Multi-Stream.nsys-rep[1/1] [11%                         ] Multi-Stream.nsys-rep[1/1] [13%                         ] Multi-Stream.nsys-rep[1/1] [=15%                        ] Multi-Stream.nsys-rep[1/1] [=16%                        ] Multi-Stream.nsys-rep[1/1] [==18%                       ] Multi-Stream.nsys-rep[1/1] [==19%                       ] Multi-Stream.nsys-rep[1/1] [==20%                       ] Multi-Stream.nsys-rep[1/1] [=====================86%    ] Multi-Stream.nsys-rep[1/1] [=====================89%    ] Multi-Stream.nsys-rep[1/1] [=======================96%  ] Multi-Stream.nsys-rep[1/1] [========================98% ] Multi-Stream.nsys-rep[1/1] [========================100%] Multi-Stream.nsys-rep[1/1] [========================100%] Multi-Stream.nsys-rep
 Generated:
-	/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/MultiStream/Multi-Stream.nsys-rep
+	/work/trt-samples-for-hackathon-cn-wili/cookbook/07-Advance/MultiStream/Multi-Stream.nsys-rep
 
-=== [08-Advance/MultiTask] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/MultiTask] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [08-Advance/PinnedMemory] ===
+=== [07-Advance/OnnxOperator] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
+
+=== [07-Advance/OnnxruntimeTensorRTSeries] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
+
+=== [07-Advance/PinnedMemory] ===
 $ make build > /dev/null 2>&1
-$ ./main.exe > log-main.exe.log 2>&1
+$ ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1
 
-=== [08-Advance/ResourceProbe] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/Pipeline] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
 
-=== [08-Advance/Safety] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/PlanReuse] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
 
-=== [08-Advance/Subgraph] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/ResourceProbe] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [08-Advance/TensorRTGraphSurgeon] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/Safety] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX] ===
-$ python3 main.py     > log-main.py.log 2>&1
-$ python3 compare.py  > log-compare.py.log 2>&1
+=== [07-Advance/Subgraph] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/00-AllInOne] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [07-Advance/TensorRTGraphSurgeon] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/01-ComputeCapability] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [10-TensorRT-LLM/ContinuousBatching] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/02-RuntimeEngineValidity] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [10-TensorRT-LLM/PrefillDecodeQueue] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/03-RuntimeCache] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX] ===
+$ python3 main.py     > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 compare.py  > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-compare.py.log" 2>&1
 
-=== [10-TensorRT-RTX/04-RuntimeConfigStrategy] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/00-AllInOne] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/05-ExecutionContextStreamCapturable] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/01-ComputeCapability] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/06-BuilderRequireUserAllocation] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/02-RuntimeEngineValidity] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/07-Enums] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/03-RuntimeCache] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [10-TensorRT-RTX/08-DeployTimeRuntimeConfig] ===
-$ python3 main.py > log-main.py.log 2>&1
-[FAILED] 10-TensorRT-RTX/08-DeployTimeRuntimeConfig (rc=1) | cmd=python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/04-RuntimeConfigStrategy] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [11-TensorRT-Model-Connect/GpuTelemetry] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/05-ExecutionContextStreamCapturable] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [11-TensorRT-Model-Connect/GraphTransform] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/06-BuilderRequireUserAllocation] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
-=== [11-TensorRT-Model-Connect/ParameterizedPlugin] ===
-$ python3 main.py > log-main.py.log 2>&1
+=== [11-TensorRT-RTX/07-Enums] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [11-TensorRT-RTX/08-DeployTimeRuntimeConfig] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+[FAILED] 11-TensorRT-RTX/08-DeployTimeRuntimeConfig (rc=1) | cmd=python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [11-TensorRT-RTX/09-EPContext] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+$ python3 main.py --weightless > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-weightless.py.log" 2>&1
+
+=== [12-TensorRT-Model-Connect/GpuTelemetry] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [12-TensorRT-Model-Connect/GraphTransform] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [12-TensorRT-Model-Connect/ParameterizedPlugin] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [13-TensorRT-Edge-LLM/StageProfiler] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/AttentionBackend] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+[FAILED] 20-PyTorch/AttentionBackend (rc=1) | cmd=python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/CompileCache] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/DataDependentCompute] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Dynamo] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/InferenceComparison] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/MultiStream] ===
+$ python3 -Bu main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+[FAILED] 20-PyTorch/MultiStream (rc=1) | cmd=python3 -Bu main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/AuxStreams] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/ConverterOverloading] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/CudaGraphs] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/CustomKernelPlugin] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/DataDependentCompute] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/DistributedInference] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/DynamicShapes] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/EngineCaching] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/GraphBreak] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/HierarchicalPartitioning] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/MixedPrecisionAutocast] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/MutableModule] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/PartitionDryRun] ===
+$ python3 -B main.py > "$TRT_COOKBOOK_TEST_LOG_DIR/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/Refit] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/SaveLoad] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/TorchCompileBackend] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/Torch-TensorRT/WeightStreaming] ===
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/TorchAO] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/TorchCompile] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+
+=== [20-PyTorch/WeightedCustomOps] ===
+$ python3 -u main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [90-Misc/DeviceInfo] ===
-$ python3 main.py       > log-main.py.log 2>&1
-$ python3 main-torch.py > log-main-torch.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [90-Misc/LibraryInfo] ===
-$ python3 main.py > log-main.py.log 2>&1
+$ python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
 
 === [90-Misc/NpyAndNpz] ===
-$ python3 get_data.py && make build && ./main.exe > log-main.exe.log && python3 check_data.py 2>&1
+$ python3 get_data.py && make build && ./main.exe > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.exe.log" 2>&1 && python3 check_data.py 2>&1
 Finish
 make clean; make all -j
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/90-Misc/NpyAndNpz'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/90-Misc/NpyAndNpz'
 rm -rf *.d *.o *.so *.exe
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/90-Misc/NpyAndNpz'
-make[1]: Entering directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/90-Misc/NpyAndNpz'
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cookbookHelper.cu
-/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -gencode=arch=compute_89,code=sm_89 -gencode=arch=compute_90,code=sm_90 -gencode=arch=compute_90,code=compute_90 -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/include/cnpy.cpp
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/90-Misc/NpyAndNpz'
+make[1]: Entering directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/90-Misc/NpyAndNpz'
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF main.o.d -o main.o -c main.cpp
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cookbookHelper.o.d -o cookbookHelper.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cookbookHelper.cu
+/usr/local/cuda/bin/nvcc -std=c++17 -O3 -Xcompiler -fPIC -use_fast_math -Wno-deprecated-gpu-targets -I. -I/usr/local/cuda/include -I/usr/include/x86_64-linux-gnu -I/work/trt-samples-for-hackathon-cn-wili/cookbook/include -UDEBUG -MMD -MF cnpy.o.d -o cnpy.o -c /work/trt-samples-for-hackathon-cn-wili/cookbook/include/cnpy.cpp
 /usr/local/cuda/bin/nvcc -L/usr/local/cuda/lib64 -lcudart -L/usr/lib/x86_64-linux-gnu -lnvinfer -o main.exe main.o cookbookHelper.o cnpy.o -lz
-make[1]: Leaving directory '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/90-Misc/NpyAndNpz'
+make[1]: Leaving directory '/work/trt-samples-for-hackathon-cn-wili/cookbook/90-Misc/NpyAndNpz'
 Finish
 
 === [90-Misc/Number] ===
-$ python3 build-number-md.py      > log-build-number-md.py.log 2>&1
-$ python3 build-number-picture.py > log-build-number-picture.py.log 2>&1
+$ python3 build-number-md.py      > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-build-number-md.py.log" 2>&1
+$ python3 build-number-picture.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-build-number-picture.py.log" 2>&1
 
 === Summary ===
-selected: 260
-passed  : 256
-failed  : 4
+selected: 293
+passed  : 287
+failed  : 6
 skipped : 0
-elapsed : 7499.60s
+elapsed : 6537.27s

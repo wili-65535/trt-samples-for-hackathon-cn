@@ -1,2 +1,35 @@
 [TensorRT-Cookbook] Version: 2.0.0
-Skip since no enough GPU is ready (need 2, get 1)
+Using GPU [0, 1], currently at [41.93, 35.68] C (coolest 2 of 2; see the thermal-guard note in this file)
+============================== Start [case_build_model,(),{}]
+    model-single_device.onnx: node=34, initializer=16
+    input=[('input', [16384, 1, 512])]
+    output=[('output', [16384, 1, 512])]
+============================== End   [case_build_model]
+============================== Start [case_shard_model,(),{}]
+    model-multi_device.onnx: node=42 (+8)
+    Name        Operation       ReduceOp    Rank
+    shard_1     reduce_scatter  max            2
+    shard_5     all_gather      none           2
+    shard_11    all_gather      none           2
+    shard_15    all_gather      none           2
+    output name: ['output'] -> ['shard_14']
+============================== End   [case_shard_model]
+============================== Start [case_single_device,(),{}]
+    GPU 0: TRT-layer=57, engine=2.17 MiB, latency=3.681 ms, SM-clock=2595 MHz, 43.28 C
+============================== End   [case_single_device]
+============================== Start [case_context_parallel,(),{}]
+    [Rank 0] GPU 0: TRT-layer=65, engine=2.18 MiB, latency=3.331 ms, SM-clock=2377 MHz, 48.62 C, max|diff|=2.337e-05, relative=4.207e-03
+    [Rank 1] GPU 1: TRT-layer=65, engine=2.16 MiB, latency=3.329 ms, SM-clock=2385 MHz, 38.5 C, max|diff|=2.337e-05, relative=4.207e-03
+============================== End   [case_context_parallel]
+
+==============================================================================
+Case                  GPU  TRTLayer   Engine(MiB)   Latency(ms)       RelDiff
+------------------------------------------------------------------------------
+single_device           1        57          2.17         3.681     0.000e+00
+context_parallel        2        65          2.18         3.331     4.207e-03
+==============================================================================
+Speedup: 1.10x on 2 GPUs
+Note: the two engines have the same I/O contract, the sharded one additionally
+      carries 4 DistCollective layers and holds half of the sequence per rank.
+
+Finish

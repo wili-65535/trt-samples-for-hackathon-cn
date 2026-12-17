@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """FP8 and INT8 post-training quantization through ModelOpt, compiled by the Dynamo frontend.
 
 The path is: **PyTorch model -> `mtq.quantize` inserts Q/DQ -> `torch_tensorrt.dynamo.compile`

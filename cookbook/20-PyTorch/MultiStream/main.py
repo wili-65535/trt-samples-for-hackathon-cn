@@ -1,5 +1,19 @@
 # Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES.
+# All rights reserved.
+#
 # SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 import os
 import sys
@@ -25,17 +39,28 @@ REQUESTS_PER_STREAM = 4
 SAMPLES = 60
 AOTI_STREAM_CONFIGS = {"reorder_for_locality": False, "reorder_for_peak_memory": False}
 
+class MnistProbabilities(MnistGatedGemm):
+
+    def forward(self, x):
+        probabilities, _ = super().forward(x)
+        return probabilities
+
 class TwoTowers(nn.Module):
 
     def __init__(self):
         super().__init__()
-        self.left = MnistGatedGemm()
-        self.right = MnistGatedGemm()
+        self.left = MnistProbabilities()
+        self.right = MnistProbabilities()
 
     def forward(self, x):
         return torch.cat((self.left(x), self.right(x)), dim=-1)
 
-class ExplicitStreams(TwoTowers):
+class ExplicitStreams(nn.Module):
+
+    def __init__(self, left, right):
+        super().__init__()
+        self.left = left
+        self.right = right
 
     def forward(self, x):
         caller = torch.cuda.current_stream()

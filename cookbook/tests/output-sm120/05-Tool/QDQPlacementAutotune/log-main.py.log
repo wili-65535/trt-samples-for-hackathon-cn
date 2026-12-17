@@ -1,6 +1,4 @@
 [TensorRT-Cookbook] Version: 2.0.0
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/QDQPlacementAutotune/main.py:58: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
-  torch.onnx.export(model, (torch.randn(SHAPE), ), str(path), input_names=["x"], output_names=["y"], dynamo=False)
 ============================== Start [case_backend,(),{}]
     tensorrt 11.3.0.99
     NetworkDefinitionCreationFlag members: ['PREFER_AOT_PYTHON_PLUGINS', 'PREFER_JIT_PYTHON_PLUGINS', 'STRONGLY_TYPED']
@@ -13,12 +11,12 @@
         ERROR - Failed to initialize TensorRT benchmark
     without naming the cause. **Every run in this example therefore passes
     `--use_trtexec`**, which takes a different code path and works. This is the same
-    family of breakage as the `plugin_creator_list` shim in 05-Plugin/ONNXPTQWithPlugin.
+    family of breakage as the `plugin_creator_list` shim in 04-Plugin/ONNXPTQWithPlugin.
 ============================== End   [case_backend]
 ============================== Start [case_autotune,(),{}]
     model-a.onnx: 13 nodes, no Q/DQ yet
-    autotuned in 98.8 s, 14 TensorRT benchmarks
-    baseline 0.260 ms -> tuned 0.150 ms  (**1.707x**)
+    autotuned in 105.0 s, 14 TensorRT benchmarks
+    baseline 0.250 ms -> tuned 0.160 ms  (**1.587x**)
     baseline.onnx        :  13 nodes, 0 Q / 0 DQ
     optimized_final.onnx :  29 nodes, 8 Q / 8 DQ
 
@@ -26,16 +24,16 @@
     **where the Q/DQ pairs sit relative to the fusions**, and the only way to know which
     placement wins is to build the engine and time it. That is the whole idea: the
     objective function is a real TensorRT latency, not a proxy like 'quantize more ops'.
-    Contrast 07-Tool/FP16Tuning, which searches precision per layer against *accuracy*.
+    Contrast 05-Tool/FP16Tuning, which searches precision per layer against *accuracy*.
 ============================== End   [case_autotune]
 ============================== Start [case_regions_and_patterns,(),{}]
-    baseline_latency_ms: 0.257324
+    baseline_latency_ms: 0.248779
     performance_threshold: 1.02   <- a scheme must beat the best by this factor to be adopted
 
     3 pattern(s) discovered, each a sub-graph the search treats as one unit:
-      size 3: Conv -> Relu -> Conv                          4 scheme(s), best 0.2429 ms
-      size 5: Conv -> Relu -> Conv -> Relu -> MaxPool       4 scheme(s), best 0.1038 ms
-      size 13: COMPOSITE(Conv -> Relu -> Conv -> Relu -> Conv -> Relu -> MaxPool -> Relu -> Conv -> Relu -> MaxPool 4 scheme(s), best 0.1508 ms
+      size 3: Conv -> Relu -> Conv                          4 scheme(s), best 0.2366 ms
+      size 5: Conv -> Relu -> Conv -> Relu -> MaxPool       4 scheme(s), best 0.1199 ms
+      size 13: COMPOSITE(Conv -> Relu -> Conv -> Relu -> Conv -> Relu -> MaxPool -> Relu -> Conv -> Relu -> MaxPool 4 scheme(s), best 0.1567 ms
 
     A pattern signature is the op sequence *with its attributes*:
       Conv[dilations=1x1,group=1,kernel_shape=3x3,pads=1x1x1x1,strides=1x1]->Relu->Conv[dilations=1x1,group=1,kernel...
@@ -43,12 +41,12 @@
     never share a result. That is what makes the cache below safe to reuse across models.
 ============================== End   [case_regions_and_patterns]
 ============================== Start [case_pattern_cache,(),{}]
-    cache from model-a: 3 pattern(s), 3 scheme(s), minimum_distance=4
+    cache from model-a: 3 pattern(s), 4 scheme(s), minimum_distance=4
 
     tuning model-b        benchmarks   wall time   speedup found
     --------------------------------------------------------------
-    without the cache             14      96.5 s   1.754x
-    with model-a's cache          14      96.0 s   1.772x
+    without the cache             14     101.4 s   0.989x
+    with model-a's cache          14     102.0 s   1.628x
 
     The cache is keyed by pattern signature, so the shared conv blocks are recognised
     even though model-b has a different head. What it saves is benchmarks -- and a
@@ -56,6 +54,12 @@
     **Here it saved nothing**: 14 benchmarks either way. Both models are
     small enough that the search explores every scheme regardless. The mechanism is
     real; the benefit needs a model with more repeated structure than this one.
+
+    Note also that the two runs found **different optima** (0.989x without
+    the cache, 1.628x with it) on the *same* model. The search is stochastic
+    -- it mutates the top schemes and stops at a scheme budget -- so a single run is a
+    sample, not the answer. Do not read a cache-vs-no-cache latency difference as an
+    effect of the cache; only the benchmark count is a fair comparison here.
 ============================== End   [case_pattern_cache]
 
 Finish

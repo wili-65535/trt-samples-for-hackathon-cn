@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """The half of the TensorRT-RTX story that only the Python API shows.
 
 Run me twice, with POLYGRAPHY_USE_TENSORRT_RTX unset and set to 1.

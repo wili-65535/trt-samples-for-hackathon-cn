@@ -1,9 +1,9 @@
 [TensorRT-Cookbook] Version: 2.0.0
 ============================== Start [case_build,(),{}]
-    $ trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --saveEngine=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.engine --profilingVerbosity=detailed --exportLayerInfo=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.graph.json --skipInference --minShapes=x:4x1x28x28 --optShapes=x:4x1x28x28 --maxShapes=x:4x1x28x28
+    $ trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --saveEngine=/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.engine --profilingVerbosity=detailed --exportLayerInfo=/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.graph.json --skipInference --minShapes=x:4x1x28x28 --optShapes=x:4x1x28x28 --maxShapes=x:4x1x28x28
 ============================== End   [case_build]
 ============================== Start [case_profile,(),{}]
-    $ trtexec --loadEngine=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.engine --exportProfile=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.profile.json --exportTimes=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.timing.json --dumpProfile --separateProfileRun --shapes=x:4x1x28x28 --iterations=50 --warmUp=200
+    $ trtexec --loadEngine=/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.engine --exportProfile=/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.profile.json --exportTimes=/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.timing.json --dumpProfile --separateProfileRun --shapes=x:4x1x28x28 --iterations=50 --warmUp=200
 ============================== End   [case_profile]
 ============================== Start [case_metadata,(),{}]
     wrote model-trained.build.metadata.json, model-trained.profile.metadata.json
@@ -16,32 +16,33 @@ Model:
 	Inputs: x: [4, 1, 28, 28]x(Linear) Row major linear format
 	Outputs: y: [4, 10]x(Linear) Row major linear format
 		z: [4]x(Linear) Row major linear format
-	Average time: 0.062 ms
+	Average time: 0.078 ms
 	Layers: 13
 	Weights: 0.0 MB
-	Activations: 2.7 MB
+	Activations: 2.6 MB
 Device Properties:
-	Available Devices:
+	Available Devices: 
 	Device 0: "NVIDIA RTX PRO 5000 Blackwell" UUID
+	Device 1: "NVIDIA RTX PRO 5000 Blackwell" UUID
 	Selected Device: NVIDIA RTX PRO 5000 Blackwell
 	Selected Device ID: 0
-	Selected Device UUID: GPU-afce5bf6-f63e-f2d3-d802-06f73a12f153
+	Selected Device UUID: GPU-db8baf6a-5570-fda4-7bd9-af7ee3caf573
 	Compute Capability: 12.0
 	SMs: 110.0
-	Device Global Memory: 48463 MiB
+	Device Global Memory: 48465 MiB
 	Shared Memory per SM: 100 KiB
 	Memory Bus Width: 384.0
 	Application Compute Clock Rate: 2.377 GHz
 	Application Memory Clock Rate: 14.001 GHz
 Builder Configuration:
 	Format: ONNX
-	Model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-	Output:
+	Model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+	Output: 
 	Memory Pools: workspace
 	avgTiming: 8
 	Precision: Strongly Typed
-	Layer Device Types:
-	Decomposable Attentions:
+	Layer Device Types: 
+	Decomposable Attentions: 
 	Refit: Disabled
 	Strip weights: Disabled
 	Version Compatible: Disabled
@@ -51,7 +52,7 @@ Builder Configuration:
 	ONNX kADJUST_FOR_DLA flag: Disabled
 	ONNX kENABLE_PLUGIN_OVERRIDE flag: Disabled
 	TensorRT runtime: full
-	Lean DLL Path:
+	Lean DLL Path: 
 	Tempfile Controls: { in_memory
 	Exclude Lean Runtime: Disabled
 	Sparsity: Disabled
@@ -60,12 +61,12 @@ Builder Configuration:
 	Allow GPU fallback for DLA: Disabled
 	DirectIO mode: Disabled
 	Skip inference: Enabled
-	Save engine: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.engine
-	Load engine:
+	Save engine: /work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/trex/11-ProcessEnginePipeline/pipeline_out/model-trained.engine
+	Load engine: 
 	Profiling verbosity: 2
 	Tactic sources: Using default tactic sources
 	timingCacheMode: local
-	timingCacheFile:
+	timingCacheFile: 
 	Enable Compilation Cache: Enabled
 	Enable Monitor Memory: Disabled
 	CPU Only Mode: Disabled
@@ -76,21 +77,21 @@ Builder Configuration:
 	MaxTactics: -1
 	Weight Streaming: Disabled
 	Runtime Platform: Same As Build
-	Debug Tensors:
+	Debug Tensors: 
 	Distributive Independence: Disabled
 	Mark Unfused Tensors As Debug Tensors: Disabled
 	Input(s)s format: CHW
 	Output(s)s format: CHW
 	Input build shape (profile 0): x=4x1x28x28+4x1x28x28+4x1x28x28
 Performance Summary:
-	Throughput: 28572.9
-	Latency: [0.0336914, 0.0383301, 0.0341628, 0.0340576, 0.0341797, 0.0355835, 0.0358887]
-	Enqueue Time: [0.000976562, 0.0288086, 0.00132749, 0.00128174, 0.00146484, 0.00158691, 0.00195312]
+	Throughput: 27140.9
+	Latency: [0.0336914, 0.199707, 0.035839, 0.0358887, 0.0359497, 0.0360107, 0.0361328]
+	Enqueue Time: [0.00109863, 0.0078125, 0.00147965, 0.00146484, 0.00170898, 0.00170898, 0.00183105]
 	H2D Latency: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-	GPU Compute Time: [0.0336914, 0.0383301, 0.0341628, 0.0340576, 0.0341797, 0.0355835, 0.0358887]
+	GPU Compute Time: [0.0336914, 0.199707, 0.035839, 0.0358887, 0.0359497, 0.0360107, 0.0361328]
 	D2H Latency: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 	Total Host Walltime: 3.00008
-	Total GPU Compute Time: 2.92847
+	Total GPU Compute Time: 2.91819
 
 === Precision Statistics ===
 
@@ -98,22 +99,22 @@ Input Activations:
 -----------------
 Precision  Size         Percentage
 --------------------------------
-UINT8      1.05 MB      55.46%
-FP32       861.73 KB    44.33%
-UINT64     4.02 KB      0.21%
+UINT8      1004.50 KB   54.79%
+FP32       824.98 KB    44.99%
+UINT64     4.02 KB      0.22%
 INT32      16 B         0.00%
 --------------------------------
-Total      1.90 MB      100.00%
+Total      1.79 MB      100.00%
 
 Output Activations:
 ------------------
 Precision  Size         Percentage
 --------------------------------
-FP32       849.34 KB    99.99%
+FP32       812.59 KB    99.99%
 INT64      32 B         0.00%
 INT32      16 B         0.00%
 --------------------------------
-Total      849.39 KB    100.00%
+Total      812.64 KB    100.00%
 
 Weights:
 -------

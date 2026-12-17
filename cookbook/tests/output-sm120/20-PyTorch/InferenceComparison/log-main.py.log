@@ -1,33 +1,35 @@
 PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
-AOTI export: 831.249 ms
-AOTI compile and package: 12499.060 ms
-USDT:2026-12-11 07:54:35 349846:349846 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:54:35 349846:349846 SyncActivityProfilerHandler.cpp:46] profiler_stop
-eager first call: 0.400 ms
-eager: prepared p50/p95=0.317/0.328 ms, request p50/p95=0.314/0.378 ms, CUDA Graph launches=0, Top-1 parity=PASS
-USDT:2026-12-11 07:54:37 349874:349874 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:54:37 349874:349874 SyncActivityProfilerHandler.cpp:46] profiler_stop
-eager+CUDA Graph first call: 0.403 ms
-eager+CUDA Graph capture: 1.080 ms
-eager+CUDA Graph: prepared p50/p95=0.138/0.139 ms, request p50/p95=0.140/0.142 ms, CUDA Graph launches=1, Top-1 parity=PASS
-USDT:2026-12-11 07:54:44 349902:349902 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:54:44 349902:349902 SyncActivityProfilerHandler.cpp:46] profiler_stop
-compile first call: 3501.680 ms
-compile: prepared p50/p95=0.114/0.124 ms, request p50/p95=0.113/0.124 ms, CUDA Graph launches=0, Top-1 parity=PASS
-USDT:2026-12-11 07:54:51 350081:350081 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:54:51 350081:350081 SyncActivityProfilerHandler.cpp:46] profiler_stop
-compile+CUDA Graph first call: 3444.384 ms
-compile+CUDA Graph warmup and recording: 21.307 ms
-compile+CUDA Graph: prepared p50/p95=0.126/0.135 ms, request p50/p95=0.124/0.132 ms, CUDA Graph launches=1, Top-1 parity=PASS
-USDT:2026-12-11 07:55:00 350261:350261 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:55:00 350261:350261 SyncActivityProfilerHandler.cpp:46] profiler_stop
-aoti package load: 6553.633 ms
-aoti first call: 1.157 ms
-aoti: prepared p50/p95=0.085/0.090 ms, request p50/p95=0.084/0.087 ms, CUDA Graph launches=0, Top-1 parity=PASS
-USDT:2026-12-11 07:55:09 350339:350339 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:55:09 350339:350339 SyncActivityProfilerHandler.cpp:46] profiler_stop
-aoti+CUDA Graph package load: 6522.146 ms
-aoti+CUDA Graph first call: 1.024 ms
-aoti+CUDA Graph capture: 0.848 ms
-aoti+CUDA Graph: prepared p50/p95=0.072/0.073 ms, request p50/p95=0.074/0.075 ms, CUDA Graph launches=1, Top-1 parity=PASS
+AOTI export: 1143.162 ms
+AOTI compile and package: 19327.801 ms
+USDT:2026-12-17 05:21:21 650328:650328 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:21:21 650328:650328 SyncActivityProfilerHandler.cpp:46] profiler_stop
+eager first call: 1.113 ms
+eager: prepared p50/p95=0.583/0.671 ms, request p50/p95=0.582/0.660 ms, CUDA Graph launches=0, probabilities and Top-1 parity=PASS
+USDT:2026-12-17 05:21:24 650729:650729 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:21:24 650729:650729 SyncActivityProfilerHandler.cpp:46] profiler_stop
+eager+CUDA Graph first call: 1.146 ms
+eager+CUDA Graph capture: 1.649 ms
+eager+CUDA Graph: prepared p50/p95=0.230/0.232 ms, request p50/p95=0.233/0.238 ms, CUDA Graph launches=1, probabilities and Top-1 parity=PASS
+USDT:2026-12-17 05:21:33 650775:650775 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:21:33 650775:650775 SyncActivityProfilerHandler.cpp:46] profiler_stop
+compile first call: 5278.649 ms
+compile: prepared p50/p95=0.221/0.245 ms, request p50/p95=0.220/0.243 ms, CUDA Graph launches=0, probabilities and Top-1 parity=PASS
+USDT:2026-12-17 05:21:43 651770:651770 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:21:43 651770:651770 SyncActivityProfilerHandler.cpp:46] profiler_stop
+compile+CUDA Graph first call: 5138.945 ms
+compile+CUDA Graph warmup and recording: 25.604 ms
+compile+CUDA Graph: prepared p50/p95=0.167/0.173 ms, request p50/p95=0.160/0.166 ms, CUDA Graph launches=1, probabilities and Top-1 parity=PASS
+USDT:2026-12-17 05:21:57 652450:652450 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:21:57 652450:652450 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1217 05:21:57.685829721 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/aotinductor_7CFCb8: Device or resource busy
+aoti package load: 10311.449 ms
+aoti first call: 27.934 ms
+aoti: prepared p50/p95=0.159/0.179 ms, request p50/p95=0.157/0.177 ms, CUDA Graph launches=0, probabilities and Top-1 parity=PASS
+USDT:2026-12-17 05:22:10 653445:653445 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:22:10 653445:653445 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1217 05:22:10.749472839 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/aotinductor_JelHDs: Device or resource busy
+aoti+CUDA Graph package load: 10376.064 ms
+aoti+CUDA Graph first call: 29.460 ms
+aoti+CUDA Graph capture: 1.247 ms
+aoti+CUDA Graph: prepared p50/p95=0.109/0.110 ms, request p50/p95=0.112/0.113 ms, CUDA Graph launches=1, probabilities and Top-1 parity=PASS
 Finish

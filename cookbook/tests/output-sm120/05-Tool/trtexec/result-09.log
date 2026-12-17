@@ -1,149 +1,150 @@
-&&&& RUNNING TensorRT.trtexec [TensorRT v110300] [b99] # trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained-reference.trt --builderOptimizationLevel=1 --skipInference
-[12/10/2026-09:10:36] [I] === Model Options ===
-[12/10/2026-09:10:36] [I] Format: ONNX
-[12/10/2026-09:10:36] [I] Model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-[12/10/2026-09:10:36] [I] Output:
-[12/10/2026-09:10:36] [I] === Build Options ===
-[12/10/2026-09:10:36] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
-[12/10/2026-09:10:36] [I] avgTiming: 8
-[12/10/2026-09:10:36] [I] Precision: Strongly Typed
-[12/10/2026-09:10:36] [I] Layer Device Types:
-[12/10/2026-09:10:36] [I] Decomposable Attentions:
-[12/10/2026-09:10:36] [I] Refit: Disabled
-[12/10/2026-09:10:36] [I] Strip weights: Disabled
-[12/10/2026-09:10:36] [I] Version Compatible: Disabled
-[12/10/2026-09:10:36] [I] ONNX Plugin InstanceNorm: Disabled
-[12/10/2026-09:10:36] [I] ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
-[12/10/2026-09:10:36] [I] ONNX kREPORT_CAPABILITY_DLA flag: Disabled
-[12/10/2026-09:10:36] [I] ONNX kADJUST_FOR_DLA flag: Disabled
-[12/10/2026-09:10:36] [I] ONNX kENABLE_PLUGIN_OVERRIDE flag: Disabled
-[12/10/2026-09:10:36] [I] TensorRT runtime: full
-[12/10/2026-09:10:37] [I] Lean DLL Path:
-[12/10/2026-09:10:37] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
-[12/10/2026-09:10:37] [I] Exclude Lean Runtime: Disabled
-[12/10/2026-09:10:37] [I] Sparsity: Disabled
-[12/10/2026-09:10:37] [I] Safe mode: Disabled
-[12/10/2026-09:10:37] [I] Build DLA standalone loadable: Disabled
-[12/10/2026-09:10:37] [I] Allow GPU fallback for DLA: Disabled
-[12/10/2026-09:10:37] [I] DirectIO mode: Disabled
-[12/10/2026-09:10:37] [I] Skip inference: Enabled
-[12/10/2026-09:10:37] [I] Save engine: model-trained-reference.trt
-[12/10/2026-09:10:37] [I] Load engine:
-[12/10/2026-09:10:37] [I] Profiling verbosity: 0
-[12/10/2026-09:10:37] [I] Tactic sources: Using default tactic sources
-[12/10/2026-09:10:37] [I] timingCacheMode: local
-[12/10/2026-09:10:37] [I] timingCacheFile:
-[12/10/2026-09:10:37] [I] Enable Compilation Cache: Enabled
-[12/10/2026-09:10:37] [I] Enable Monitor Memory: Disabled
-[12/10/2026-09:10:37] [I] CPU Only Mode: Disabled
-[12/10/2026-09:10:37] [I] errorOnTimingCacheMiss: Disabled
-[12/10/2026-09:10:37] [I] Preview Features: Use default preview flags.
-[12/10/2026-09:10:37] [I] MaxAuxStreams: -1
-[12/10/2026-09:10:37] [I] BuilderOptimizationLevel: 1
-[12/10/2026-09:10:37] [I] MaxTactics: -1
-[12/10/2026-09:10:37] [I] Weight Streaming: Disabled
-[12/10/2026-09:10:37] [I] Runtime Platform: Same As Build
-[12/10/2026-09:10:37] [I] Debug Tensors:
-[12/10/2026-09:10:37] [I] Distributive Independence: Disabled
-[12/10/2026-09:10:37] [I] Mark Unfused Tensors As Debug Tensors: Disabled
-[12/10/2026-09:10:37] [I] Input(s)s format: CHW
-[12/10/2026-09:10:37] [I] Output(s)s format: CHW
-[12/10/2026-09:10:37] [I] Input build shapes: model
-[12/10/2026-09:10:37] [I] === System Options ===
-[12/10/2026-09:10:37] [I] Device: 0
-[12/10/2026-09:10:37] [I] DLACore:
-[12/10/2026-09:10:37] [I] Loaded static plugins:
-[12/10/2026-09:10:37] [I] DLA Workspace Allocation Strategy: default
-[12/10/2026-09:10:37] [I] setPluginsToSerialize:
-[12/10/2026-09:10:37] [I] dynamicPlugins:
-[12/10/2026-09:10:37] [I] ignoreParsedPluginLibs: 0
-[12/10/2026-09:10:37] [I]
-[12/10/2026-09:10:37] [I] === Inference Options ===
-[12/10/2026-09:10:37] [I] Batch: Explicit
-[12/10/2026-09:10:37] [I] Input inference shapes: model
-[12/10/2026-09:10:37] [I] Iterations: 10
-[12/10/2026-09:10:37] [I] Duration: 3s (+ 200ms warm up)
-[12/10/2026-09:10:37] [I] Sleep time: 0ms
-[12/10/2026-09:10:37] [I] Idle time: 0ms
-[12/10/2026-09:10:37] [I] Inference Streams: 1
-[12/10/2026-09:10:37] [I] ExposeDMA: Disabled
-[12/10/2026-09:10:37] [I] Data transfers: Disabled
-[12/10/2026-09:10:37] [I] Spin-wait: Enabled
-[12/10/2026-09:10:37] [I] Multithreading: Disabled
-[12/10/2026-09:10:37] [I] CUDA Graph: Enabled
-[12/10/2026-09:10:37] [I] Time Deserialize: Disabled
-[12/10/2026-09:10:37] [I] Time Refit: Disabled
-[12/10/2026-09:10:37] [I] NVTX verbosity: 0
-[12/10/2026-09:10:37] [I] Persistent Cache Ratio: 0
-[12/10/2026-09:10:37] [I] Optimization Profile Index: 0
-[12/10/2026-09:10:37] [I] Weight Streaming Budget: 100.000000%
-[12/10/2026-09:10:37] [I] Accuracy Algorithm: L0
-[12/10/2026-09:10:37] [I] Absolute Tolerance (atol): 1e-05
-[12/10/2026-09:10:37] [I] Relative Tolerance (rtol): 1e-05
-[12/10/2026-09:10:37] [I] Inputs:
-[12/10/2026-09:10:37] [I] Debug Tensor Save Destinations:
-[12/10/2026-09:10:37] [I] Dump All Debug Tensor in Formats:
-[12/10/2026-09:10:37] [I] === Reporting Options ===
-[12/10/2026-09:10:37] [I] Verbose: Disabled
-[12/10/2026-09:10:37] [I] Averages: 10 inferences
-[12/10/2026-09:10:37] [I] Percentiles: 90,95,99
-[12/10/2026-09:10:37] [I] Dump refittable layers:Disabled
-[12/10/2026-09:10:37] [I] Dump output: Disabled
-[12/10/2026-09:10:37] [I] Profile: Disabled
-[12/10/2026-09:10:37] [I] Export timing to JSON file:
-[12/10/2026-09:10:37] [I] Export output to JSON file:
-[12/10/2026-09:10:37] [I] Export profile to JSON file:
-[12/10/2026-09:10:37] [I]
-[12/10/2026-09:10:37] [I] === Device Information ===
-[12/10/2026-09:10:37] [I] Available Devices:
-[12/10/2026-09:10:37] [I]   Device 0: "NVIDIA RTX PRO 5000 Blackwell" UUID: GPU-afce5bf6-f63e-f2d3-d802-06f73a12f153
-[12/10/2026-09:10:37] [I] Selected Device: NVIDIA RTX PRO 5000 Blackwell
-[12/10/2026-09:10:37] [I] Selected Device ID: 0
-[12/10/2026-09:10:37] [I] Selected Device UUID: GPU-afce5bf6-f63e-f2d3-d802-06f73a12f153
-[12/10/2026-09:10:37] [I] Compute Capability: 12.0
-[12/10/2026-09:10:37] [I] SMs: 110
-[12/10/2026-09:10:37] [I] Device Global Memory: 48463 MiB
-[12/10/2026-09:10:37] [I] Shared Memory per SM: 100 KiB
-[12/10/2026-09:10:37] [I] Memory Bus Width: 384 bits (ECC enabled)
-[12/10/2026-09:10:37] [I] Application Compute Clock Rate: 2.377 GHz
-[12/10/2026-09:10:37] [I] Application Memory Clock Rate: 14.001 GHz
-[12/10/2026-09:10:37] [I]
-[12/10/2026-09:10:37] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
-[12/10/2026-09:10:37] [I]
-[12/10/2026-09:10:37] [I] TensorRT version: 11.3.0
-[12/10/2026-09:10:37] [I] Loading standard plugins
-[12/10/2026-09:10:37] [I] [TRT] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 33, GPU 356 (MiB)
-[12/10/2026-09:10:38] [I] Start parsing network model.
-[12/10/2026-09:10:38] [I] [TRT] ----------------------------------------------------------------
-[12/10/2026-09:10:38] [I] [TRT] Input filename:   /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-[12/10/2026-09:10:38] [I] [TRT] ONNX IR version:  0.0.10
-[12/10/2026-09:10:38] [I] [TRT] Opset version:    18
-[12/10/2026-09:10:38] [I] [TRT] Producer name:    pytorch
-[12/10/2026-09:10:38] [I] [TRT] Producer version: 2.13.0a0+8145d630e8.nv26.06
-[12/10/2026-09:10:38] [I] [TRT] Domain:
-[12/10/2026-09:10:38] [I] [TRT] Model version:    0
-[12/10/2026-09:10:38] [I] [TRT] Doc string:
-[12/10/2026-09:10:38] [I] [TRT] ----------------------------------------------------------------
-[12/10/2026-09:10:38] [W] [TRT] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-[12/10/2026-09:10:38] [I] Finished parsing network model. Parse time: 0.0468341
-[12/10/2026-09:10:38] [W] Dynamic dimensions required for input: x, but no shapes were provided. Automatically overriding shape to: 1x1x28x28
-[12/10/2026-09:10:38] [I] Set shape of input tensor x for optimization profile 0 to: MIN=1x1x28x28 OPT=1x1x28x28 MAX=1x1x28x28
-[12/10/2026-09:10:38] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +296, GPU +4, now: CPU 608, GPU 362 (MiB)
-[12/10/2026-09:10:38] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
-[12/10/2026-09:10:38] [I] [TRT] Compiler backend is used during engine build.
-[12/10/2026-09:10:41] [I] [TRT] Detected 1 inputs and 2 output network tensors.
-[12/10/2026-09:10:41] [I] [TRT] Total Host Persistent Memory: 80 bytes
-[12/10/2026-09:10:41] [I] [TRT] Total Device Persistent Memory: 0 bytes
-[12/10/2026-09:10:41] [I] [TRT] Max Scratch Memory: 215552 bytes
-[12/10/2026-09:10:41] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
-[12/10/2026-09:10:41] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 0.01287ms to assign 1 blocks to 1 nodes requiring 215552 bytes.
-[12/10/2026-09:10:41] [I] [TRT] Total Activation Memory: 215552 bytes
-[12/10/2026-09:10:41] [I] [TRT] Total Weights Memory: 13117888 bytes
-[12/10/2026-09:10:41] [I] [TRT] Compiler backend is used during engine execution.
-[12/10/2026-09:10:41] [I] [TRT] Engine generation completed in 2.71263 seconds.
-[12/10/2026-09:10:41] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 12 MiB
-[12/10/2026-09:10:41] [I] Created engine with size: 12.6397 MiB
-[12/10/2026-09:10:41] [I] Engine built in 3.42694 sec.
-[12/10/2026-09:10:43] [I] Engine deserialized in 1.87999 sec.
-[12/10/2026-09:10:43] [I] Skipped inference phase since --skipInference is added.
-&&&& PASSED TensorRT.trtexec [TensorRT v110300] [b99] # trtexec --onnx=/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained-reference.trt --builderOptimizationLevel=1 --skipInference
+&&&& RUNNING TensorRT.trtexec [TensorRT v110300] [b99] # trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained-reference.trt --builderOptimizationLevel=1 --skipInference
+[12/17/2026-05:03:31] [I] === Model Options ===
+[12/17/2026-05:03:31] [I] Format: ONNX
+[12/17/2026-05:03:31] [I] Model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+[12/17/2026-05:03:31] [I] Output:
+[12/17/2026-05:03:31] [I] === Build Options ===
+[12/17/2026-05:03:31] [I] Memory Pools: workspace: default, dlaSRAM: default, dlaLocalDRAM: default, dlaGlobalDRAM: default, tacticSharedMem: default
+[12/17/2026-05:03:31] [I] avgTiming: 8
+[12/17/2026-05:03:31] [I] Precision: Strongly Typed
+[12/17/2026-05:03:31] [I] Layer Device Types: 
+[12/17/2026-05:03:31] [I] Decomposable Attentions: 
+[12/17/2026-05:03:31] [I] Refit: Disabled
+[12/17/2026-05:03:31] [I] Strip weights: Disabled
+[12/17/2026-05:03:31] [I] Version Compatible: Disabled
+[12/17/2026-05:03:31] [I] ONNX Plugin InstanceNorm: Disabled
+[12/17/2026-05:03:31] [I] ONNX kENABLE_UINT8_AND_ASYMMETRIC_QUANTIZATION_DLA flag: Disabled
+[12/17/2026-05:03:31] [I] ONNX kREPORT_CAPABILITY_DLA flag: Disabled
+[12/17/2026-05:03:31] [I] ONNX kADJUST_FOR_DLA flag: Disabled
+[12/17/2026-05:03:31] [I] ONNX kENABLE_PLUGIN_OVERRIDE flag: Disabled
+[12/17/2026-05:03:31] [I] TensorRT runtime: full
+[12/17/2026-05:03:31] [I] Lean DLL Path: 
+[12/17/2026-05:03:31] [I] Tempfile Controls: { in_memory: allow, temporary: allow }
+[12/17/2026-05:03:31] [I] Exclude Lean Runtime: Disabled
+[12/17/2026-05:03:31] [I] Sparsity: Disabled
+[12/17/2026-05:03:31] [I] Safe mode: Disabled
+[12/17/2026-05:03:31] [I] Build DLA standalone loadable: Disabled
+[12/17/2026-05:03:31] [I] Allow GPU fallback for DLA: Disabled
+[12/17/2026-05:03:31] [I] DirectIO mode: Disabled
+[12/17/2026-05:03:31] [I] Skip inference: Enabled
+[12/17/2026-05:03:31] [I] Save engine: model-trained-reference.trt
+[12/17/2026-05:03:31] [I] Load engine: 
+[12/17/2026-05:03:31] [I] Profiling verbosity: 0
+[12/17/2026-05:03:31] [I] Tactic sources: Using default tactic sources
+[12/17/2026-05:03:31] [I] timingCacheMode: local
+[12/17/2026-05:03:31] [I] timingCacheFile: 
+[12/17/2026-05:03:31] [I] Enable Compilation Cache: Enabled
+[12/17/2026-05:03:31] [I] Enable Monitor Memory: Disabled
+[12/17/2026-05:03:31] [I] CPU Only Mode: Disabled
+[12/17/2026-05:03:31] [I] errorOnTimingCacheMiss: Disabled
+[12/17/2026-05:03:31] [I] Preview Features: Use default preview flags.
+[12/17/2026-05:03:31] [I] MaxAuxStreams: -1
+[12/17/2026-05:03:31] [I] BuilderOptimizationLevel: 1
+[12/17/2026-05:03:31] [I] MaxTactics: -1
+[12/17/2026-05:03:31] [I] Weight Streaming: Disabled
+[12/17/2026-05:03:31] [I] Runtime Platform: Same As Build
+[12/17/2026-05:03:31] [I] Debug Tensors: 
+[12/17/2026-05:03:31] [I] Distributive Independence: Disabled
+[12/17/2026-05:03:31] [I] Mark Unfused Tensors As Debug Tensors: Disabled
+[12/17/2026-05:03:31] [I] Input(s)s format: CHW
+[12/17/2026-05:03:31] [I] Output(s)s format: CHW
+[12/17/2026-05:03:31] [I] Input build shapes: model
+[12/17/2026-05:03:31] [I] === System Options ===
+[12/17/2026-05:03:31] [I] Device: 0
+[12/17/2026-05:03:31] [I] DLACore: 
+[12/17/2026-05:03:31] [I] Loaded static plugins:
+[12/17/2026-05:03:31] [I] DLA Workspace Allocation Strategy: default
+[12/17/2026-05:03:31] [I] setPluginsToSerialize:
+[12/17/2026-05:03:31] [I] dynamicPlugins:
+[12/17/2026-05:03:31] [I] ignoreParsedPluginLibs: 0
+[12/17/2026-05:03:31] [I] 
+[12/17/2026-05:03:31] [I] === Inference Options ===
+[12/17/2026-05:03:31] [I] Batch: Explicit
+[12/17/2026-05:03:31] [I] Input inference shapes: model
+[12/17/2026-05:03:31] [I] Iterations: 10
+[12/17/2026-05:03:31] [I] Duration: 3s (+ 200ms warm up)
+[12/17/2026-05:03:31] [I] Sleep time: 0ms
+[12/17/2026-05:03:31] [I] Idle time: 0ms
+[12/17/2026-05:03:31] [I] Inference Streams: 1
+[12/17/2026-05:03:31] [I] ExposeDMA: Disabled
+[12/17/2026-05:03:31] [I] Data transfers: Disabled
+[12/17/2026-05:03:31] [I] Spin-wait: Enabled
+[12/17/2026-05:03:31] [I] Multithreading: Disabled
+[12/17/2026-05:03:31] [I] CUDA Graph: Enabled
+[12/17/2026-05:03:31] [I] Time Deserialize: Disabled
+[12/17/2026-05:03:31] [I] Time Refit: Disabled
+[12/17/2026-05:03:31] [I] NVTX verbosity: 0
+[12/17/2026-05:03:31] [I] Persistent Cache Ratio: 0
+[12/17/2026-05:03:31] [I] Optimization Profile Index: 0
+[12/17/2026-05:03:31] [I] Weight Streaming Budget: 100.000000%
+[12/17/2026-05:03:31] [I] Accuracy Algorithm: L0
+[12/17/2026-05:03:31] [I] Absolute Tolerance (atol): 1e-05
+[12/17/2026-05:03:31] [I] Relative Tolerance (rtol): 1e-05
+[12/17/2026-05:03:31] [I] Inputs:
+[12/17/2026-05:03:31] [I] Debug Tensor Save Destinations:
+[12/17/2026-05:03:31] [I] Dump All Debug Tensor in Formats: 
+[12/17/2026-05:03:31] [I] === Reporting Options ===
+[12/17/2026-05:03:31] [I] Verbose: Disabled
+[12/17/2026-05:03:31] [I] Averages: 10 inferences
+[12/17/2026-05:03:31] [I] Percentiles: 90,95,99
+[12/17/2026-05:03:31] [I] Dump refittable layers:Disabled
+[12/17/2026-05:03:31] [I] Dump output: Disabled
+[12/17/2026-05:03:31] [I] Profile: Disabled
+[12/17/2026-05:03:31] [I] Export timing to JSON file: 
+[12/17/2026-05:03:31] [I] Export output to JSON file: 
+[12/17/2026-05:03:31] [I] Export profile to JSON file: 
+[12/17/2026-05:03:31] [I] 
+[12/17/2026-05:03:31] [I] === Device Information ===
+[12/17/2026-05:03:31] [I] Available Devices: 
+[12/17/2026-05:03:31] [I]   Device 0: "NVIDIA RTX PRO 5000 Blackwell" UUID: GPU-db8baf6a-5570-fda4-7bd9-af7ee3caf573
+[12/17/2026-05:03:31] [I]   Device 1: "NVIDIA RTX PRO 5000 Blackwell" UUID: GPU-1767d1de-edc9-9cef-e470-13f1e645c393
+[12/17/2026-05:03:32] [I] Selected Device: NVIDIA RTX PRO 5000 Blackwell
+[12/17/2026-05:03:32] [I] Selected Device ID: 0
+[12/17/2026-05:03:32] [I] Selected Device UUID: GPU-db8baf6a-5570-fda4-7bd9-af7ee3caf573
+[12/17/2026-05:03:32] [I] Compute Capability: 12.0
+[12/17/2026-05:03:32] [I] SMs: 110
+[12/17/2026-05:03:32] [I] Device Global Memory: 48465 MiB
+[12/17/2026-05:03:32] [I] Shared Memory per SM: 100 KiB
+[12/17/2026-05:03:32] [I] Memory Bus Width: 384 bits (ECC enabled)
+[12/17/2026-05:03:32] [I] Application Compute Clock Rate: 2.377 GHz
+[12/17/2026-05:03:32] [I] Application Memory Clock Rate: 14.001 GHz
+[12/17/2026-05:03:32] [I] 
+[12/17/2026-05:03:32] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/17/2026-05:03:32] [I] 
+[12/17/2026-05:03:32] [I] TensorRT version: 11.3.0
+[12/17/2026-05:03:32] [I] Loading standard plugins
+[12/17/2026-05:03:32] [I] [TRT] [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 34, GPU 378 (MiB)
+[12/17/2026-05:03:32] [I] Start parsing network model.
+[12/17/2026-05:03:32] [I] [TRT] ----------------------------------------------------------------
+[12/17/2026-05:03:32] [I] [TRT] Input filename:   /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+[12/17/2026-05:03:32] [I] [TRT] ONNX IR version:  0.0.10
+[12/17/2026-05:03:32] [I] [TRT] Opset version:    18
+[12/17/2026-05:03:32] [I] [TRT] Producer name:    pytorch
+[12/17/2026-05:03:32] [I] [TRT] Producer version: 2.13.0a0+8145d630e8.nv26.06
+[12/17/2026-05:03:32] [I] [TRT] Domain:           
+[12/17/2026-05:03:32] [I] [TRT] Model version:    0
+[12/17/2026-05:03:32] [I] [TRT] Doc string:       
+[12/17/2026-05:03:32] [I] [TRT] ----------------------------------------------------------------
+[12/17/2026-05:03:32] [W] [TRT] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/17/2026-05:03:32] [I] Finished parsing network model. Parse time: 0.0134377
+[12/17/2026-05:03:32] [W] Dynamic dimensions required for input: x, but no shapes were provided. Automatically overriding shape to: 1x1x28x28
+[12/17/2026-05:03:32] [I] Set shape of input tensor x for optimization profile 0 to: MIN=1x1x28x28 OPT=1x1x28x28 MAX=1x1x28x28
+[12/17/2026-05:03:32] [I] [TRT] [MemUsageChange] Init builder kernel library: CPU +296, GPU +4, now: CPU 609, GPU 384 (MiB)
+[12/17/2026-05:03:32] [I] [TRT] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/17/2026-05:03:32] [I] [TRT] Compiler backend is used during engine build.
+[12/17/2026-05:03:35] [I] [TRT] Detected 1 inputs and 2 output network tensors.
+[12/17/2026-05:03:35] [I] [TRT] Total Host Persistent Memory: 80 bytes
+[12/17/2026-05:03:35] [I] [TRT] Total Device Persistent Memory: 0 bytes
+[12/17/2026-05:03:35] [I] [TRT] Max Scratch Memory: 215552 bytes
+[12/17/2026-05:03:35] [I] [TRT] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
+[12/17/2026-05:03:35] [I] [TRT] [BlockAssignment] Algorithm ShiftNTopDown took 0.007068ms to assign 1 blocks to 1 nodes requiring 215552 bytes.
+[12/17/2026-05:03:35] [I] [TRT] Total Activation Memory: 215552 bytes
+[12/17/2026-05:03:35] [I] [TRT] Total Weights Memory: 13117888 bytes
+[12/17/2026-05:03:35] [I] [TRT] Compiler backend is used during engine execution.
+[12/17/2026-05:03:35] [I] [TRT] Engine generation completed in 2.80133 seconds.
+[12/17/2026-05:03:35] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 12 MiB
+[12/17/2026-05:03:35] [I] Created engine with size: 12.6369 MiB
+[12/17/2026-05:03:35] [I] Engine built in 3.21502 sec.
+[12/17/2026-05:03:35] [I] Engine deserialized in 0.0575354 sec.
+[12/17/2026-05:03:35] [I] Skipped inference phase since --skipInference is added.
+&&&& PASSED TensorRT.trtexec [TensorRT v110300] [b99] # trtexec --onnx=/work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx --saveEngine=model-trained-reference.trt --builderOptimizationLevel=1 --skipInference

@@ -1,8 +1,14 @@
 [TensorRT-Cookbook] Version: 2.0.0
-[12/10/2026-09:14:45] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-[12/10/2026-09:14:49] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/17/2026-05:14:51] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/17/2026-05:14:55] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
 ============================== Start [case_normal,(False,),{}]
 ============================== End   [case_normal]
 ============================== Start [case_normal,(True,),{}]
 ============================== End   [case_normal]
+============================== Start [case_profile_switch_cost,(),{}]
+MNIST stable: first host/event=26.21/41.97 us, repeated=26.05/41.97 us
+MNIST shape only: first host/event=43.56/52.74 us, repeated=25.23/42.13 us
+MNIST profile and shape: first host/event=73.60/82.37 us, repeated=26.11/42.22 us
+MNIST prewarmed contexts: first host/event=24.99/43.07 us, repeated=24.94/43.02 us
+============================== End   [case_profile_switch_cost]
 Finish

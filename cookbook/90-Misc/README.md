@@ -25,3 +25,7 @@
 ## Number
 
 + Get the range and layout information of floating data type.
+
+## PTX and SASS
+
++ [学习路线与 SAXPY 逐行解读](PTX/tutorial.md)

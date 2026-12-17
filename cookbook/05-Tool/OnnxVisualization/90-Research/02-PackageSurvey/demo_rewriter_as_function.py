@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """How far do the existing packages get us? -> `onnxscript.rewriter` with `as_function=True`.
 
 `RewriteRule(..., as_function=True)` turns every match of a *user written* pattern

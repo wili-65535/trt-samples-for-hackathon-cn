@@ -1,0 +1,83 @@
+CUDA 13 is not currently supported for TRT-LLM plugins. Please install pytorch with CUDA 12.x support
+[12/17/2026-05:22:18] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1217 05:22:20.657000 653963 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:22:20.719000 653963 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:22:21.791000 653963 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:22:21.791000 653963 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:22:21.791000 653963 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:22:21.792000 653963 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:22:21.794000 653963 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:22:21.794000 653963 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:22:21.795000 653963 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:22:21.797000 653963 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:22:21.797000 653963 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:22:21.798000 653963 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:22:21.799000 653963 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:22:21.799000 653963 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:55: UserWarning: transformers 5.27.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+W1217 05:22:23.988000 653963 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 05:22:23.989000 653963 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:22:23.990000 653963 torch/_library/opaque_object.py:207] typ='reference' is deprecated, use typ='symbolic' instead
+[TensorRT-Cookbook] Version: 2.0.0
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+Autotune Choices Stats:
+{"num_choices": 10, "num_triton_choices": 9, "best_kernel": "convolution", "best_time": 0.006144000217318535, "best_triton_pos": 1, "best_triton_time": 0.013728000223636627, "best_triton_kernel": "triton_convolution2d_7", "best_triton_kernel_desc": "ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=64, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4"}
+AUTOTUNE convolution(1x1x28x28, 32x1x5x5)
+strides: [784, 784, 28, 1], [25, 25, 5, 1]
+dtypes: torch.float32, torch.float32
+  convolution 0.0061 ms 100.0% 
+  triton_convolution2d_7 0.0137 ms 44.8% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=64, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4
+  triton_convolution2d_0 0.0163 ms 37.8% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=64, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_4 0.0174 ms 35.3% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=64, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_6 0.0180 ms 34.2% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=128, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=3, num_warps=4
+  triton_convolution2d_8 0.0184 ms 33.3% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=128, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4
+  triton_convolution2d_3 0.0242 ms 25.4% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=128, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_1 0.0307 ms 20.0% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=256, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_5 0.0312 ms 19.7% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=256, BLOCK_N=32, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_2 0.0446 ms 13.8% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8163 seconds and 0.0519 seconds precompiling for 10 choices
+Autotune Choices Stats:
+{"num_choices": 11, "num_triton_choices": 10, "best_kernel": "convolution", "best_time": 0.016383999958634377, "best_triton_pos": 1, "best_triton_time": 0.05734400078654289, "best_triton_kernel": "triton_convolution2d_17", "best_triton_kernel_desc": "ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4"}
+AUTOTUNE convolution(1x32x14x14, 64x32x5x5)
+strides: [6272, 1, 448, 32], [800, 1, 160, 32]
+dtypes: torch.float32, torch.float32
+  convolution 0.0164 ms 100.0% 
+  triton_convolution2d_17 0.0573 ms 28.6% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4
+  triton_convolution2d_14 0.0671 ms 24.4% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_13 0.0672 ms 24.4% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_11 0.0730 ms 22.4% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=4
+  triton_convolution2d_18 0.0771 ms 21.2% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=4, num_warps=4
+  triton_convolution2d_12 0.0793 ms 20.7% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_16 0.0794 ms 20.6% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=3, num_warps=4
+  triton_convolution2d_9 0.0804 ms 20.4% ALLOW_TF32=False, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_15 0.1746 ms 9.4% ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=5, KERNEL_W=5, PADDING_H=2, PADDING_W=2, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8394 seconds and 0.0014 seconds precompiling for 11 choices
+Autotune Choices Stats:
+{"num_choices": 13, "num_triton_choices": 12, "best_kernel": "addmm", "best_time": 0.00979200005531311, "best_triton_pos": 1, "best_triton_time": 0.021824000403285027, "best_triton_kernel": "triton_mm_29", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=1"}
+AUTOTUNE addmm(1x10, 1x1024, 1024x10)
+strides: [0, 1], [1024, 1], [1, 1024]
+dtypes: torch.float32, torch.float32, torch.float32
+  addmm 0.0098 ms 100.0% 
+  triton_mm_29 0.0218 ms 44.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=1
+  triton_mm_21 0.0219 ms 44.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=1
+  triton_mm_26 0.0220 ms 44.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=1
+  triton_mm_27 0.0220 ms 44.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=1
+  triton_mm_30 0.0220 ms 44.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=1
+  triton_mm_25 0.0224 ms 43.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=1
+  triton_mm_22 0.0246 ms 39.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=1
+  triton_mm_28 0.0246 ms 39.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=1
+  triton_mm_20 0.0279 ms 35.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=16, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=1
+SingleProcess AUTOTUNE benchmarking takes 0.5349 seconds and 0.0019 seconds precompiling for 13 choices
+Torch-TensorRT latency: 0.064 ms
+torch.compile latency: 0.057 ms
+Finish
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.

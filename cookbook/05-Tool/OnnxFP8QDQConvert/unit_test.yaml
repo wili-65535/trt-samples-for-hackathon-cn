@@ -7,5 +7,6 @@ tags:
   - qdq
 run:
   - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+  - python3 low_precision_bytes.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-low-precision-bytes.py.log" 2>&1
 clean:
   - rm -rf *.log *.onnx

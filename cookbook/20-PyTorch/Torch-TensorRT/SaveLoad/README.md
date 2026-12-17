@@ -67,3 +67,13 @@ to prefer it over writing a `torch.export.Dim` per axis:
 
 `output_format="torchscript"` does not accept `Input` objects in `arg_inputs`
 (`Tracer cannot infer type of Input(...)`); it needs real tensors.
+
+## 多输入、profile 与构建预算
+
+- `case_shared_dynamic_dimension` 用 `Input(shared_dims={0: "batch"})` 为两个输入声明同一个 batch 符号。
+- `case_multiple_profiles` 用 `Input(profiles=...)` 为一个 engine 设置两个 profile，并在已编译的模块上分别选择 profile 0、1。
+- `case_build_memory_budget` 演示 `enable_resource_partitioning=True` 和 `cpu_memory_budget`。预算用于分区估算，记录生成的 engine 数。
+
+## 多输入多输出
+
+`python3 main.py` 中的 `case_multiple_inputs_outputs` 将两个嵌套位置输入和一个关键字输入导出为命名 TensorRT bindings，模型返回两个字典输出。把原生 plan 写到 `output/named.plan` 后重新加载，用名字设置 tensor address，并校验输入输出名称、类型、形状和数值。

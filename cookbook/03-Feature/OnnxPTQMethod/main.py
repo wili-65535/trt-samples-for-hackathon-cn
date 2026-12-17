@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Calibration *method* on an ONNX model: entropy, max, and INT4-AWQ, plus per-node calibration.
 
 `06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT` covers FP8 PTQ with max calibration on a

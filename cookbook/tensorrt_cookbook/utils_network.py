@@ -17,6 +17,7 @@
 
 import tempfile
 from collections import OrderedDict
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Union
 
@@ -24,7 +25,6 @@ import numpy as np
 import onnx
 import onnx_graphsurgeon as gs
 import tensorrt as trt
-from polygraphy.backend.onnx.loader import fold_constants
 
 from .utils_cookbook import cookbook_path
 from .utils_function import print_array_information
@@ -135,6 +135,7 @@ def build_mnist_network_trt(
 
     return [layer.get_output(0), layer_topk.get_output(1)]
 
+@contextmanager
 def load_large_network_trt(
     tw=None,
     logger: trt.Logger | None = None,
@@ -142,10 +143,7 @@ def load_large_network_trt(
     network: trt.INetworkDefinition | None = None,
     profile: trt.IOptimizationProfile | None = None,
 ):
-    """
-    Build a TensorRT network with ONNX parser based on wenet
-    For internal unit tests since hard-code path is used.
-    """
+    """Parse the large test model and keep its external weights available within the context."""
     if tw is not None:
         logger = tw.logger
         builder_config = tw.builder_config
@@ -153,6 +151,8 @@ def load_large_network_trt(
         profile = tw.profile
     else:
         assert not (logger is None or builder_config is None or network is None or profile is None), "Either provide a TRTWrapperV1 or provide logger/builder_config/network/profile separately."
+
+    from polygraphy.backend.onnx.loader import fold_constants
 
     onnx_model = onnx.load(cookbook_path("00-Data", "model", "model-large.onnx"))
     onnx_model = fold_constants(onnx_model, allow_onnxruntime_shape_inference=True)
@@ -166,14 +166,17 @@ def load_large_network_trt(
             all_tensors_to_one_file=True,
             location=temp_onnx_path.name + ".weight",
         )
+        del onnx_model
 
-        parse_onnx(temp_onnx_path, logger, network, builder_config)
-
-    profile.set_shape("input_ids", [1, 4], [2, 32], [4, 128])
-    profile.set_shape("attention_mask", [1, 4], [2, 32], [4, 128])
-    # Do not call `builder_config.add_optimization_profile(profile)` in this function, `tw.build` will do this
-
-    return []
+        parser = trt.OnnxParser(network, logger)
+        try:
+            parse_onnx(temp_onnx_path, logger, network, builder_config, original_parser=parser)
+            profile.set_shape("input_ids", [1, 4], [2, 32], [4, 128])
+            profile.set_shape("attention_mask", [1, 4], [2, 32], [4, 128])
+            yield
+        finally:
+            # Drop these references before removing the parser's mapped external weights.
+            del parser, network, builder_config, profile, tw
 
 def load_mnist_network_trt(
     tw=None,

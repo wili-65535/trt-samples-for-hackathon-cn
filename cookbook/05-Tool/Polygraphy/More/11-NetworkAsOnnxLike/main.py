@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Dumping a parsed TensorRT network as an ONNX-like file, to look at it in Netron.
 
 `OnnxLikeFromNetwork` walks an `INetworkDefinition` and writes an ONNX file whose

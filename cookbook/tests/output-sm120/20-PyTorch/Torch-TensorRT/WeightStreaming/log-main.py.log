@@ -1,0 +1,66 @@
+CUDA 13 is not currently supported for TRT-LLM plugins. Please install pytorch with CUDA 12.x support
+[12/17/2026-05:32:12] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1217 05:32:15.426000 675246 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:32:15.485000 675246 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:32:16.559000 675246 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:32:16.559000 675246 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:32:16.559000 675246 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:32:16.560000 675246 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:32:16.560000 675246 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:32:16.560000 675246 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:32:16.561000 675246 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:32:16.561000 675246 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:32:16.561000 675246 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:32:16.562000 675246 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:32:16.562000 675246 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:32:16.562000 675246 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:55: UserWarning: transformers 5.27.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+W1217 05:32:18.788000 675246 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 05:32:18.789000 675246 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:32:18.791000 675246 torch/_library/opaque_object.py:207] typ='reference' is deprecated, use typ='symbolic' instead
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING: [Torch-TensorRT] - Providing user-owned deserialization memory with weight streaming enabled will increase peak CPU memory usage by 1X weights size. Please use IRuntime::deserializeCudaEngine(IStreamReaderV2&) instead.
+WARNING:torch_tensorrt.dynamo.runtime._TorchTensorRTModule:Weight streaming is disabled
+WARNING:torch_tensorrt.dynamo.runtime._TorchTensorRTModule:Weight streaming is disabled
+WARNING:torch_tensorrt.dynamo.runtime._TorchTensorRTModule:Weight streaming is disabled
+    model: 12 x Linear(4096, 4096) fp16 = 384 MiB of weights
+    compiled both: enable_weight_streaming=False and True
+    automatic budget :     384.0 MiB
+    total weight size:     384.0 MiB
+    automatic-mode budget from the API:     384.0 MiB
+    no weight streaming            :   0.418 ms
+    budget  100% =    384.0 MiB :   0.419 ms   max |diff| vs torch = 1.609e-06
+    budget   50% =    192.0 MiB :   4.241 ms   max |diff| vs torch = 1.609e-06
+    budget   25% =     96.0 MiB :   6.035 ms   max |diff| vs torch = 1.609e-06
+    budget   10% =     38.4 MiB :   6.620 ms   max |diff| vs torch = 1.609e-06
+    budget    0% =      0.0 MiB :   7.329 ms   max |diff| vs torch = 1.609e-06
+
+    ==========================================================================
+        budget    resident MiB    latency ms   vs no streaming
+    --------------------------------------------------------------------------
+    (disabled)           384.0         0.418             1.00x
+         100%           384.0         0.419             1.00x
+          50%           192.0         4.241            10.15x
+          25%            96.0         6.035            14.44x
+          10%            38.4         6.620            15.84x
+           0%             0.0         7.329            17.54x
+    ==========================================================================
+    A budget of 0 keeps no weights resident: every inference re-fetches all of them,
+    which is the configuration that lets a model larger than VRAM run at all.
+
+Finish
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.

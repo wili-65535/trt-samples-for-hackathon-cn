@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Data-parallel inference with Torch-TensorRT: one engine per GPU, the batch split across them.
 
 Upstream `examples/distributed_inference/` covers two different things under one heading, and

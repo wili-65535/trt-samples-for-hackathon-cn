@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Demo of the ONNX outliner (milestone 1).
 
 Folds the repeated sub-graphs of a flat ONNX into shared local functions, so the

@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Find *where* a reduced-precision graph goes wrong, by marking intermediate tensors as outputs.
 
 `tensorrt_cookbook.mark_graph_output` cuts the graph down to a node you name and makes that node's

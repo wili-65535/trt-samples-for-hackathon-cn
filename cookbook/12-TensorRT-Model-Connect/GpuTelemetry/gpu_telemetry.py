@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Sample GPU utilisation, memory and power beside a timed run, without being able to break it.
 
 Adapted from `apps/benchmark/trtmc_benchmark/telemetry.py` in

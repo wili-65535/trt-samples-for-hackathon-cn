@@ -1,0 +1,9 @@
+version: 1
+name: 11-TensorRT-RTX/09-EPContext
+enabled: true
+tags:
+  - tensorrt-rtx
+timeout: 180
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1
+  - python3 main.py --weightless > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-weightless.py.log" 2>&1

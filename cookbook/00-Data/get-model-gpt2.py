@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Fetch the `gpt2` checkpoint into `00-Data/model/gpt2/`.
 
 This is the **only** script in the cookbook that downloads a model, and it is deliberately here in

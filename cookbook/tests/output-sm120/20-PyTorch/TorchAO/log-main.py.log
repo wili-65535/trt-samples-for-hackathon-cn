@@ -1,15 +1,36 @@
 /opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
   """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
-W1211 07:55:19.123000 350596 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
-PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
-Live parameter allocation: BF16 32.01 MiB, INT8 16.03 MiB
-BF16 eager, 30 calls: 0.614 ms
-BF16 compiled, 30 calls: 1.384 ms
-INT8 weight-only eager, 30 calls: 1.925 ms
+W1217 05:32:37.077000 675896 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1217 05:32:39.826000 675925 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
 /usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/autograd_cache.py:700: UserWarning: Int8Tensor does not implement _stable_hash_for_caching. For PT2-compatible tensor subclasses, it is recommended to implement _stable_hash_for_caching(self) -> str for stable AOT autograd caching.
   warn_once(
-W1211 07:55:21.468000 350596 torch/_inductor/select_algorithm.py:3507] [0/1] Constructing input/output tensor meta failed for Extern Choice
-INT8 weight-only compiled, 30 calls: 20.917 ms
-INT8 eager: relative L2 error=0.0051, parity=PASS
-INT8 compiled: relative L2 error=0.0049, parity=PASS
+W1217 05:32:43.389000 675925 torch/_inductor/select_algorithm.py:3507] [0/1] Constructing input/output tensor meta failed for Extern Choice
+/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/autograd_cache.py:700: UserWarning: Float8Tensor does not implement _stable_hash_for_caching. For PT2-compatible tensor subclasses, it is recommended to implement _stable_hash_for_caching(self) -> str for stable AOT autograd caching.
+  warn_once(
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+FP32 eager, 30 calls: 3.177 ms
+FP32 with TF32 allowed, 30 calls: 1.002 ms
+TF32 vs FP32: output dtype=torch.float32, relative L2 error=0.0003, parity=PASS
+AMP torch.float16, 30 calls: 1.478 ms
+AMP torch.float16 vs FP32: output dtype=torch.float16, relative L2 error=0.0003, parity=PASS
+AMP torch.bfloat16, 30 calls: 1.647 ms
+AMP torch.bfloat16 vs FP32: output dtype=torch.bfloat16, relative L2 error=0.0028, parity=PASS
+BF16: live parameter allocation=32.01 MiB
+BF16 eager, 30 calls: 0.614 ms
+BF16 storage vs FP32: output dtype=torch.bfloat16, relative L2 error=0.0028, parity=PASS
+BF16 compiled, 30 calls: 1.729 ms
+INT8 weight-only: live parameter allocation=16.03 MiB
+INT8 weight-only eager, 30 calls: 1.914 ms
+INT8 weight-only compiled, 30 calls: 20.879 ms
+INT8 weight-only compiled vs eager: output dtype=torch.bfloat16, relative L2 error=0.0027, parity=PASS
+INT8 weight-only eager vs BF16: output dtype=torch.bfloat16, relative L2 error=0.0051, parity=PASS
+INT8 weight-only compiled vs BF16: output dtype=torch.bfloat16, relative L2 error=0.0049, parity=PASS
+FP8 dynamic activation and weight: live parameter allocation=16.01 MiB
+FP8 dynamic activation and weight eager, 30 calls: 9.055 ms
+FP8 dynamic activation and weight compiled, 30 calls: 2.118 ms
+FP8 dynamic activation and weight compiled vs eager: output dtype=torch.bfloat16, relative L2 error=0.0152, parity=PASS
+FP8 dynamic activation and weight eager vs BF16: output dtype=torch.bfloat16, relative L2 error=0.0368, parity=PASS
+FP8 dynamic activation and weight compiled vs BF16: output dtype=torch.bfloat16, relative L2 error=0.0369, parity=PASS
 Finish

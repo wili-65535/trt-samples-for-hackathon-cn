@@ -1,56 +1,56 @@
 [I] RUNNING | Command: /usr/local/bin/polygraphy debug repeat --until 6 --artifacts flaky-artifact.txt --check bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
 [I]     RUNNING | Iteration 1
 [I]     Running check command: bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
-[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-10-26_08-30-04_N0.txt
+[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-17-26_04-45-11_N0.txt
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 1 | Duration 1.7769441604614258s
+[I]     PASSED | Iteration 1 | Duration 1.655156135559082s
 [I]     RUNNING | Iteration 2
 [I]     Running check command: bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
-[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-10-26_08-30-04_N1.txt
+[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-17-26_04-45-11_N1.txt
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 2 | Duration 0.6408984661102295s
+[I]     PASSED | Iteration 2 | Duration 0.3211953639984131s
 [I]     RUNNING | Iteration 3
 [I]     Running check command: bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
 [I]     ========== CAPTURED STDOUT ==========
 [E]     ========== CAPTURED STDERR ==========
-[I]     Moving flaky-artifact.txt to polygraphy_artifacts/bad/flaky-artifact_12-10-26_08-30-04_N2.txt
+[I]     Moving flaky-artifact.txt to polygraphy_artifacts/bad/flaky-artifact_12-17-26_04-45-11_N2.txt
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[E]     FAILED | Iteration 3 | Duration 0.7291908264160156s
+[E]     FAILED | Iteration 3 | Duration 0.3142070770263672s
 [I]     RUNNING | Iteration 4
 [I]     Running check command: bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
-[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-10-26_08-30-04_N3.txt
+[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-17-26_04-45-11_N3.txt
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 4 | Duration 0.6422250270843506s
+[I]     PASSED | Iteration 4 | Duration 0.30277013778686523s
 [I]     RUNNING | Iteration 5
 [I]     Running check command: bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
-[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-10-26_08-30-04_N4.txt
+[I]     Moving flaky-artifact.txt to polygraphy_artifacts/good/flaky-artifact_12-17-26_04-45-11_N4.txt
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[I]     PASSED | Iteration 5 | Duration 0.6422214508056641s
+[I]     PASSED | Iteration 5 | Duration 0.3367140293121338s
 [I]     RUNNING | Iteration 6
 [I]     Running check command: bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
 [I]     ========== CAPTURED STDOUT ==========
 [E]     ========== CAPTURED STDERR ==========
-[I]     Moving flaky-artifact.txt to polygraphy_artifacts/bad/flaky-artifact_12-10-26_08-30-04_N5.txt
+[I]     Moving flaky-artifact.txt to polygraphy_artifacts/bad/flaky-artifact_12-17-26_04-45-11_N5.txt
 [I]     Saving debug replay to polygraphy_debug_replay.json
-[E]     FAILED | Iteration 6 | Duration 0.6427993774414062s
+[E]     FAILED | Iteration 6 | Duration 0.3496696949005127s
 [I] Finished 6 iteration(s) | Passed: 4/6 | Pass Rate: 66.66666666666667%
-[I] PASSED | Runtime: 5.165s | Command: /usr/local/bin/polygraphy debug repeat --until 6 --artifacts flaky-artifact.txt --check bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
+[I] PASSED | Runtime: 3.305s | Command: /usr/local/bin/polygraphy debug repeat --until 6 --artifacts flaky-artifact.txt --check bash -c n=$(($(cat iteration-counter.txt) + 1)); echo $n > iteration-counter.txt; echo "iteration $n" > flaky-artifact.txt; test $((n % 3)) -ne 0
 polygraphy_artifacts/:
 total 8
-drwxr-xr-x 2 wili dip 4096 Dec 10  2026 bad
-drwxr-xr-x 2 wili dip 4096 Dec 10  2026 good
+drwxr-xr-x 2 wili dip 4096 Dec 17 04:45 bad
+drwxr-xr-x 2 wili dip 4096 Dec 17 04:45 good
 
 polygraphy_artifacts/bad:
 total 0
--rw-r--r-- 1 wili dip 12 Dec 10 08:30 flaky-artifact_12-10-26_08-30-04_N2.txt
--rw-r--r-- 1 wili dip 12 Dec 10  2026 flaky-artifact_12-10-26_08-30-04_N5.txt
+-rw-r--r-- 1 wili dip 12 Dec 17 04:45 flaky-artifact_12-17-26_04-45-11_N2.txt
+-rw-r--r-- 1 wili dip 12 Dec 17 04:45 flaky-artifact_12-17-26_04-45-11_N5.txt
 
 polygraphy_artifacts/good:
-total 39016
--rw-r--r-- 1 wili dip       12 Dec 10 08:30 flaky-artifact_12-10-26_08-30-04_N0.txt
--rw-r--r-- 1 wili dip       12 Dec 10 08:30 flaky-artifact_12-10-26_08-30-04_N1.txt
--rw-r--r-- 1 wili dip       12 Dec 10  2026 flaky-artifact_12-10-26_08-30-04_N3.txt
--rw-r--r-- 1 wili dip       12 Dec 10  2026 flaky-artifact_12-10-26_08-30-04_N4.txt
--rw-r--r-- 1 wili dip 13260748 Dec 10 08:29 polygraphy_debug_12-10-26_08-29-51_N0.engine
--rw-r--r-- 1 wili dip 13257652 Dec 10 08:30 polygraphy_debug_12-10-26_08-29-51_N1.engine
--rw-r--r-- 1 wili dip 13255388 Dec 10 08:30 polygraphy_debug_12-10-26_08-29-51_N2.engine
+total 39012
+-rw-r--r-- 1 wili dip       12 Dec 17 04:45 flaky-artifact_12-17-26_04-45-11_N0.txt
+-rw-r--r-- 1 wili dip       12 Dec 17 04:45 flaky-artifact_12-17-26_04-45-11_N1.txt
+-rw-r--r-- 1 wili dip       12 Dec 17 04:45 flaky-artifact_12-17-26_04-45-11_N3.txt
+-rw-r--r-- 1 wili dip       12 Dec 17 04:45 flaky-artifact_12-17-26_04-45-11_N4.txt
+-rw-r--r-- 1 wili dip 13257948 Dec 17 04:45 polygraphy_debug_12-17-26_04-44-58_N0.engine
+-rw-r--r-- 1 wili dip 13255860 Dec 17 04:45 polygraphy_debug_12-17-26_04-44-58_N1.engine
+-rw-r--r-- 1 wili dip 13257948 Dec 17 04:45 polygraphy_debug_12-17-26_04-44-58_N2.engine

@@ -1,0 +1,27 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_unavailable_here,(),{}]
+    device      : NVIDIA RTX PRO 5000 Blackwell, 12.0
+    tensorrt_rtx: 1.7.1.116
+
+    a 4x4 MatMul, built with:
+      no flags               -> 136,412 bytes
+      REFIT                  -> 172,884 bytes
+      STRIP_PLAN + REFIT     -> 172,812 bytes
+      REFIT, target SM89     -> 163,508 bytes
+      REFIT, target SM120    -> 159,340 bytes
+    (each failure logs 'Myelin ... CUDA error 222 loading a module' on stderr)
+
+    get_engine_validity, on plans that all deserialize and run:
+      None       validity=(<EngineValidity.VALID: 0>, 0)           deserialize=ok
+      CURRENT    validity=(<EngineValidity.VALID: 0>, 0)           deserialize=ok
+[12/17/2026-05:30:33] [TRT] [E] IRuntime::deserializeCudaEngine: Error Code 6: API Usage Error (The engine cannot run on this GPU, which has compute capability 12.0. Supported compute capabilities: 8.9. Rebuild the engine for compute capability 12.0 with IBuilderConfig::setComputeCapability, or leave the compute capability unset so that the engine runs on every supported GPU. In throwUnlessComputeCapSupported at /_src/runtime/dispatch/runtime.cpp:84)
+      SM89       validity=(<EngineValidity.INVALID: 2>, 2)         deserialize=FAIL
+    runtime.engine_header_size = 64
+
+    So two things remain unavailable here. REFIT never builds, for any target, which
+    takes the whole weightless-engine story (STRIP_PLAN + REFIT, ship, refit at deploy)
+    with it. And get_engine_validity answers INVALID for every plan, including ones it
+    then deserializes and runs -- a false negative, so it cannot be used as a preflight.
+    TensorRT-RTX enumerates SM75/80/86/89/120/121 and this is an SM100 datacenter part,
+    outside the set it targets. Re-run on an actual RTX GPU before trusting this list.
+============================== End   [case_unavailable_here]

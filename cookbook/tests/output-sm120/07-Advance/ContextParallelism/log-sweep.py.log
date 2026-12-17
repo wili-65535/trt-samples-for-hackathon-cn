@@ -1,13 +1,22 @@
-Traceback (most recent call last):
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/ContextParallelism/sweep.py", line 80, in <module>
-    main()
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/ContextParallelism/sweep.py", line 47, in main
-    result = json.loads(result_file.read_text())
-                        ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/ContextParallelism/data-result.json'
+[sequence=  2048] single=  0.129 ms, parallel=  0.343 ms
+[sequence=  4096] single=  0.304 ms, parallel=  0.628 ms
+[sequence=  8192] single=  0.981 ms, parallel=  1.319 ms
+[sequence= 16384] single=  3.651 ms, parallel=  3.332 ms
+[sequence= 32768] single= 14.351 ms, parallel=  9.580 ms
+[sequence= 65536] single= 55.533 ms, parallel= 31.859 ms
+
+====================================================================================================
+  Sequence   SingleGPU(ms)     2xGPU(ms)   Speedup     RelDiff   SM-clock(MHz)           Verdict
+----------------------------------------------------------------------------------------------------
+      2048           0.129         0.343      0.38    0.00e+00       2377/2377        single GPU
+      4096           0.304         0.628      0.48    0.00e+00       2377/2377        single GPU
+      8192           0.981         1.319      0.74    0.00e+00       2377/2370        single GPU
+     16384           3.651         3.332      1.10    4.21e-03       2377/2377  context parallel
+     32768          14.351         9.580      1.50    0.00e+00       2197/2445  context parallel
+     65536          55.533        31.859      1.74    2.81e-03       2167/2400  context parallel
+====================================================================================================
+Crossover: context parallelism wins from sequence 16384 upwards.
+Below the crossover the two NCCL AllGathers on K/V cost more than the attention
+work they save, so a 2-GPU run is slower than just doing the whole thing on one.
+
+Finish

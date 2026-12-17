@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Compare FP32 and explicitly quantized ONNX models in TensorRT.
 
 The QAT model from 00-Data carries its scales in QuantizeLinear and

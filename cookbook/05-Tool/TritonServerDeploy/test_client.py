@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Exercise the client half of `main.py` without a Triton Inference Server.
 
 `tritonserver` only exists inside the Triton container, so on a plain TensorRT container stage 3 of

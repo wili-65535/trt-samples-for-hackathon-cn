@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Saving inference inputs and outputs, and the bridge between the CLI and Python.
 
 Two formats, and they are the same ones `polygraphy run --save-inputs` /

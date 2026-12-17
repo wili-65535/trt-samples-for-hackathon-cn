@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Compare the class map the C++ runtime wrote against the PyTorch reference.
 
 Without this the example would only prove that the C++ ran, not that its pre-processing

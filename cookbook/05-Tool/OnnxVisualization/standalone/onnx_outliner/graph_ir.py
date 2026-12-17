@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """P1 -- the read-only projection the mining algorithm works on.
 
 Deliberately independent of both `onnx` and `onnx_graphsurgeon`: the discovery

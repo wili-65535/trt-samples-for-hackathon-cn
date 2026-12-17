@@ -3,7 +3,7 @@
     onnxruntime 1.24.4, get_device() = GPU
     compiled with: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
     this container has TensorRT 11.3.0.99
-[1;31m2026-12-10 08:27:44.384539568 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[1;31m2026-12-17 04:42:56.690141357 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
 [m
 *************** EP Error ***************
 EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
@@ -11,7 +11,7 @@ EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 voi
 Falling back to ['CPUExecutionProvider'] and retrying.
 ****************************************
     TensorrtExecutionProvider    -> silently fell back: got ['CPUExecutionProvider']
-[1;31m2026-12-10 08:27:44.549660392 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[1;31m2026-12-17 04:42:56.725067605 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
 [m
     CUDAExecutionProvider        -> silently fell back: got ['CPUExecutionProvider']
     CPUExecutionProvider         -> ok
@@ -33,7 +33,7 @@ Falling back to ['CPUExecutionProvider'] and retrying.
     here, is unaffected - `case_reference_for_tensorrt` builds a real engine in this same process.
 
     latency of the providers that actually run (median of 30):
-        CPUExecutionProvider           0.106 ms
+        CPUExecutionProvider           0.094 ms
     -> always assert on `session.get_providers()`. A benchmark that silently ran on CPU is the
        single most common way an 'ORT with TensorRT EP is slow' report gets produced.
 ============================== End   [case_providers]
@@ -47,13 +47,13 @@ Falling back to ['CPUExecutionProvider'] and retrying.
        reads it straight from the ONNX file and accepts any batch (see `case_dynamic_shape`)
 ============================== End   [case_basic_inference]
 ============================== Start [case_reference_for_tensorrt,(),{}]
-[12/10/2026-08:27:45] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-[12/10/2026-08:27:48] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:42:57] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/17/2026-04:43:01] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
     default (TF32 allowed)   max|ORT - TRT| = 2.971e-03  (1.51e-04 relative), argmax equal: True
-[12/10/2026-08:27:49] [TRT] [W] WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
-[12/10/2026-08:27:49] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-[12/10/2026-08:27:49] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
-[12/10/2026-08:27:49] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+[12/17/2026-04:43:01] [TRT] [W] WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+[12/17/2026-04:43:01] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+[12/17/2026-04:43:02] [TRT] [W] WARNING The logger passed into createInferRuntime differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+[12/17/2026-04:43:02] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
     TF32 cleared             max|ORT - TRT| = 9.537e-06  (4.86e-07 relative), argmax equal: True
     -> clearing one flag moved the disagreement by 312x.
        `BuilderFlag.TF32` is on by default, so a TensorRT engine built with no precision flags at
@@ -72,12 +72,12 @@ Falling back to ['CPUExecutionProvider'] and retrying.
        plugins. Dump the optimized model to *read* it; always build TensorRT from the original.
 ============================== End   [case_graph_optimization]
 ============================== Start [case_profiling,(),{}]
-    ort_profile_2026-12-10_08-27-50.json: 122 events, 100 node kernel timings
-        Conv                739 us  49.6%
-        FusedGemm           440 us  29.5%
-        MaxPool             122 us   8.2%
-        Gemm                 51 us   3.4%
-        ReorderOutput        41 us   2.7%
+    ort_profile_2026-12-17_04-43-02.json: 122 events, 100 node kernel timings
+        Conv                580 us  38.0%
+        FusedGemm           469 us  30.8%
+        MaxPool             202 us  13.2%
+        ReorderOutput        72 us   4.7%
+        Gemm                 70 us   4.6%
     -> the op names are the *optimized* ones from the previous case, so this is what really ran.
        The file is Chrome-trace format: open it in `chrome://tracing` or Perfetto for a timeline.
 ============================== End   [case_profiling]

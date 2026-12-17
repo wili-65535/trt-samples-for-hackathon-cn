@@ -22,4 +22,4 @@ python3 main.py
 
 [PyTorch AMP](https://docs.pytorch.org/docs/stable/accelerator/amp.html) · [CUDA 精度设置](https://docs.pytorch.org/docs/stable/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices) · [TorchAO 量化推理](https://docs.pytorch.org/ao/stable/workflows/inference.html)
 
-[SM120 合并后的实测日志](../../tests/output-sm120/20-PyTorch/TorchAO/log-main.py.mixed-precision.log)
+[本轮 SM120 测试日志](../../tests/output-sm120/20-PyTorch/TorchAO/log-main.py.log)

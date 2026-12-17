@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Edit a parsed network at the `INetworkDefinition` level, then build and run it.
 
 ONNX-GraphSurgeon edits the ONNX *before* the parser; this edits what the parser *produced*. That

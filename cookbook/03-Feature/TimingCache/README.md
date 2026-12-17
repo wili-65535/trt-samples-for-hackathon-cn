@@ -15,6 +15,11 @@ python3 main.py
 | 0-8 | Building with / without a timing cache, and reusing one cache across two similar networks. Watch the reported build times and the growth of `model.TimingCache`. |
 | 9 `case_editable` | The editable-timing-cache **API**: `BuilderFlag.EDITABLE_TIMING_CACHE`, `queryKeys()`, `query()`, `update()`, then serialize and rebuild from the edited cache. |
 | 10 `case_force_tactic` | The editable-timing-cache **use case**: override which tactic a layer uses. |
+| 11 `case_merge_shards` | Build cache shards in separate processes, combine them with compatibility checks, and rebuild both shapes in fresh processes. |
+
+Run `python3 cache_shards.py` to exercise the merge by itself. Each shard contains a key absent from
+the other, and the merged cache must contain exactly the union. Fresh-process builds enable
+`ERROR_ON_TIMING_CACHE_MISS` and validate the output for both matrix shapes.
 
 ## Forcing a tactic (`case_force_tactic`)
 

@@ -1,5 +1,7 @@
 # Torch-TensorRT
 
+[PartitionDryRun](PartitionDryRun/README.md) shows how to inspect proposed TRT partitions and PyTorch fallback before building engines.
+
 + Use Torch-TensorRT (PyTorch 2.x Dynamo path) to compile a torch network and run it.
 + The sample also includes a `torch.compile` path and prints latency comparison between the two.
 
@@ -16,6 +18,9 @@ python3 main.py
 | [`EngineCaching/`](EngineCaching/README.md) | Reuse built engines across compilations, sessions and weight changes |
 | [`DynamicShapes/`](DynamicShapes/README.md) | One engine for a range of input shapes; AOT vs JIT out of range |
 | [`SaveLoad/`](SaveLoad/README.md) | Persist a compiled module and keep its dynamic shapes |
+| [`GraphBreak/`](GraphBreak/README.md) | Inspect a PyTorch fallback and load the mixed AOTI package in Python and C++ |
+| [`DataDependentCompute/`](DataDependentCompute/README.md) | Allocate `nonzero` output at execution time |
+| [`HierarchicalPartitioning/`](HierarchicalPartitioning/README.md) | Assign regions to TensorRT and TorchInductor |
 | [`TorchCompileBackend/`](TorchCompileBackend/README.md) | AOT (`ir="dynamo"`) vs JIT (`torch.compile`), and how to choose |
 | [`CudaGraphs/`](CudaGraphs/README.md) | Replay as a CUDA graph, and when it is worth anything |
 | [`MixedPrecisionAutocast/`](MixedPrecisionAutocast/README.md) | FP16/BF16 on a strongly typed TensorRT 11 network |

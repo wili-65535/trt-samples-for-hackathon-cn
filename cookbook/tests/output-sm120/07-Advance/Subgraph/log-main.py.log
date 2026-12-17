@@ -1,7 +1,7 @@
 [TensorRT-Cookbook] Version: 2.0.0
 /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
   warnings.warn(
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/Subgraph/main.py:64: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+/work/trt-samples-for-hackathon-cn-wili/cookbook/07-Advance/Subgraph/main.py:65: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
   torch.onnx.export(
 /usr/local/lib/python3.12/dist-packages/torch/onnx/_internal/torchscript_exporter/utils.py:664: UserWarning: ONNX Preprocess - Removing mutation from node aten::add_ on block input: 's.21'. This changes graph semantics. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/jit/passes/onnx/remove_inplace_ops_for_onnx.cpp:345.)
   _C._jit_pass_onnx_remove_inplace_ops_for_onnx(graph, module)
@@ -124,7 +124,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_ranks:1
     type:LayerType.TRIP_LIMIT
     kind: TripLimit.COUNT
-    loop: <tensorrt.tensorrt.ILoop object at 0x78ad3b96ef30>
+    loop: <tensorrt.tensorrt.ILoop object at 0x74a73def2df0>
     type: LayerType.TRIP_LIMIT
    8->[     CONSTANT     ]->(Unnamed Layer* 8) [Constant]
     Out 0:(1,),INT64,DEVICE,(Unnamed Layer* 8) [Constant]_output
@@ -158,7 +158,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_outputs:1
     num_ranks:1
     type:LayerType.RECURRENCE
-    loop: <tensorrt.tensorrt.ILoop object at 0x78ad3ae9dbb0>
+    loop: <tensorrt.tensorrt.ILoop object at 0x74a73ec72030>
     type: LayerType.RECURRENCE
   11->[   ELEMENTWISE    ]->(Unnamed Layer* 11) [ElementWise]
     In  0:(1,),INT64,DEVICE,(Unnamed Layer* 10) [Recurrence]_output
@@ -218,7 +218,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_outputs:1
     num_ranks:1
     type:LayerType.RECURRENCE
-    loop: <tensorrt.tensorrt.ILoop object at 0x78ad302320f0>
+    loop: <tensorrt.tensorrt.ILoop object at 0x74a524217c70>
     type: LayerType.RECURRENCE
   16->[       CAST       ]->ONNXTRT_castHelper_2
     In  0:(),INT64,DEVICE,9
@@ -356,7 +356,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_outputs:0
     num_ranks:1
     type:LayerType.CONDITION
-    conditional: <tensorrt.tensorrt.IIfConditional object at 0x78ad301f2730>
+    conditional: <tensorrt.tensorrt.IIfConditional object at 0x74a73e4f9270>
     type: LayerType.CONDITION
   28->[     SHUFFLE      ]->ONNXTRT_Broadcast
     In  0:(),FLOAT,DEVICE,c_InputLayer_output
@@ -403,7 +403,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_outputs:1
     num_ranks:1
     type:LayerType.CONDITIONAL_INPUT
-    conditional: <tensorrt.tensorrt.IIfConditional object at 0x78ad3038bef0>
+    conditional: <tensorrt.tensorrt.IIfConditional object at 0x74a73dee64b0>
     type: LayerType.CONDITIONAL_INPUT
   32->[CONDITIONAL_INPUT ]->s.22_InputLayer
     In  0:(1,),FLOAT,DEVICE,s.22
@@ -414,7 +414,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_outputs:1
     num_ranks:1
     type:LayerType.CONDITIONAL_INPUT
-    conditional: <tensorrt.tensorrt.IIfConditional object at 0x78ad3be21a30>
+    conditional: <tensorrt.tensorrt.IIfConditional object at 0x74a5242150b0>
     type: LayerType.CONDITIONAL_INPUT
   33->[CONDITIONAL_OUTPUT]->If_22_OutputLayer
     In  0:(1,),FLOAT,DEVICE,23
@@ -426,7 +426,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_outputs:1
     num_ranks:1
     type:LayerType.CONDITIONAL_OUTPUT
-    conditional: <tensorrt.tensorrt.IIfConditional object at 0x78ad303896f0>
+    conditional: <tensorrt.tensorrt.IIfConditional object at 0x74a73dedac70>
     type: LayerType.CONDITIONAL_OUTPUT
   34->[     IDENTITY     ]->Identity_25
     In  0:(),BOOL,DEVICE,cond
@@ -448,7 +448,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_outputs:1
     num_ranks:1
     type:LayerType.RECURRENCE
-    loop: <tensorrt.tensorrt.ILoop object at 0x78ad30231eb0>
+    loop: <tensorrt.tensorrt.ILoop object at 0x74a524224bb0>
     type: LayerType.RECURRENCE
   36->[    TRIP_LIMIT    ]->(Unnamed Layer* 36) [TripLimit]
     In  0:(),BOOL,DEVICE,(Unnamed Layer* 35) [Recurrence]_output
@@ -459,7 +459,7 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     num_ranks:1
     type:LayerType.TRIP_LIMIT
     kind: TripLimit.WHILE
-    loop: <tensorrt.tensorrt.ILoop object at 0x78ad3ab61470>
+    loop: <tensorrt.tensorrt.ILoop object at 0x74a73e2376f0>
     type: LayerType.TRIP_LIMIT
   37->[   LOOP_OUTPUT    ]->(Unnamed Layer* 37) [LoopOutput]
     In  0:(1,),FLOAT,DEVICE,s.22
@@ -472,18 +472,18 @@ Output  0:(1,),FLOAT,DEVICE,sum_even
     type:LayerType.LOOP_OUTPUT
     axis: 0
     kind: LoopOutput.LAST_VALUE
-    loop: <tensorrt.tensorrt.ILoop object at 0x78ad30366c70>
+    loop: <tensorrt.tensorrt.ILoop object at 0x74a734054b30>
     type: LayerType.LOOP_OUTPUT
 ============================== End   [case_print_network]
 ============================== Start [case_export_network_as_onnx,(),{}]
-[ExportONNX]The operators in exported /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/08-Advance/Subgraph/network.onnx might have different meaning than ONNX framework.
+[ExportONNX]The operators in exported /work/trt-samples-for-hackathon-cn-wili/cookbook/07-Advance/Subgraph/network.onnx might have different meaning than ONNX framework.
 [ExportONNX]Layer input tensor not in global_tensor_map: (Unnamed Layer* 11) [ElementWise]_output
 [ExportONNX]Layer input tensor not in global_tensor_map: s.26
 [ExportONNX]Layer input tensor not in global_tensor_map: c_InputLayer_output
 [ExportONNX]Layer input tensor not in global_tensor_map: s.22_InputLayer_output
 [W] Found distinct tensors that share the same name:
-[id: 132685232254576] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
-[id: 132685232250784] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
+[id: 128252624623024] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
+[id: 128261481404976] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -497,8 +497,8 @@ Producer node(s) of second tensor:
 	]
 Attributes: OrderedDict({'metadata': '', 'name': '(Unnamed Layer* 11) [ElementWise]', 'num_inputs': '2', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.ELEMENTWISE', 'op': 'ElementWiseOperation.SUM'})]
 [W] Found distinct tensors that share the same name:
-[id: 132685230298208] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
-[id: 132685232949584] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
+[id: 128252624765680] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
+[id: 128252624766880] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -509,10 +509,10 @@ Producer node(s) of second tensor:
 	Outputs: [
 		Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
 	]
-Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 'c_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x78ad30046cb0>'})]
+Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 'c_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x74a73404c9f0>'})]
 [W] Found distinct tensors that share the same name:
-[id: 132685230298640] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
-[id: 132685234051968] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624766112] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624365824] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -523,10 +523,10 @@ Producer node(s) of second tensor:
 	Outputs: [
 		Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
 	]
-Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 's.22_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x78ad3beef130>'})]
+Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 's.22_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x74a73def27f0>'})]
 [W] Found distinct tensors that share the same name:
-[id: 132685232255584] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
-[id: 132685410172128] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624623408] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624767312] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -538,10 +538,10 @@ Producer node(s) of second tensor:
 	Outputs: [
 		Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
 	]
-Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22]', 'name': 'If_22_OutputLayer', 'num_inputs': '2', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_OUTPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x78ad3039d370>'})]
+Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22]', 'name': 'If_22_OutputLayer', 'num_inputs': '2', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_OUTPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x74a73deda9b0>'})]
 [W] Found distinct tensors that share the same name:
-[id: 132685232254576] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
-[id: 132685232250784] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
+[id: 128252624623024] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
+[id: 128261481404976] Variable ((Unnamed Layer* 11) [ElementWise]_output): (shape=(1,), dtype=<class 'numpy.int64'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -555,8 +555,8 @@ Producer node(s) of second tensor:
 	]
 Attributes: OrderedDict({'metadata': '', 'name': '(Unnamed Layer* 11) [ElementWise]', 'num_inputs': '2', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.ELEMENTWISE', 'op': 'ElementWiseOperation.SUM'})]
 [W] Found distinct tensors that share the same name:
-[id: 132685230298208] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
-[id: 132685232949584] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
+[id: 128252624765680] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
+[id: 128252624766880] Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -567,10 +567,10 @@ Producer node(s) of second tensor:
 	Outputs: [
 		Variable (c_InputLayer_output): (shape=(), dtype=<class 'numpy.float32'>)
 	]
-Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 'c_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x78ad30046cb0>'})]
+Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 'c_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x74a73404c9f0>'})]
 [W] Found distinct tensors that share the same name:
-[id: 132685230298640] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
-[id: 132685234051968] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624766112] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624365824] Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -581,10 +581,10 @@ Producer node(s) of second tensor:
 	Outputs: [
 		Variable (s.22_InputLayer_output): (shape=(1,), dtype=<class 'numpy.float32'>)
 	]
-Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 's.22_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x78ad3beef130>'})]
+Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22 | sub_graph1 (then_branch) | If_22 (If)]', 'name': 's.22_InputLayer', 'num_inputs': '1', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_INPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x74a73def27f0>'})]
 [W] Found distinct tensors that share the same name:
-[id: 132685232255584] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
-[id: 132685410172128] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624623408] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
+[id: 128252624767312] Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 []
 Producer node(s) of second tensor:
@@ -596,7 +596,7 @@ Producer node(s) of second tensor:
 	Outputs: [
 		Variable (s.26): (shape=(1,), dtype=<class 'numpy.float32'>)
 	]
-Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22]', 'name': 'If_22_OutputLayer', 'num_inputs': '2', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_OUTPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x78ad3039d370>'})]
+Attributes: OrderedDict({'metadata': '[ONNX Layer: If_22]', 'name': 'If_22_OutputLayer', 'num_inputs': '2', 'num_outputs': '1', 'num_ranks': '1', 'type': 'LayerType.CONDITIONAL_OUTPUT', 'conditional': '<tensorrt.tensorrt.IIfConditional object at 0x74a73deda9b0>'})]
 Succeed saving network.onnx:    38 Nodes,    36 tensors
     exported network.onnx: 38 nodes, 0 of them hold a sub-graph
     node types: {'SHAPE': 1, 'CAST': 4, 'CONSTANT': 9, 'GATHER': 2, 'SQUEEZE': 1, 'TRIP_LIMIT': 2, 'RECURRENCE': 3, 'ELEMENTWISE': 6, 'SHUFFLE': 2, 'UNARY': 1, 'CONDITION': 1, 'IDENTITY': 2, 'CONDITIONAL_INPUT': 2, 'CONDITIONAL_OUTPUT': 1, 'LOOP_OUTPUT': 1}

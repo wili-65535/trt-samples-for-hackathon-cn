@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Draw an engine layer-info JSON as Graphviz, Dagre HTML or yEd GraphML.
 
 `trtexec --exportLayerInfo` (or `IEngineInspector`) writes a JSON description of the *final* engine

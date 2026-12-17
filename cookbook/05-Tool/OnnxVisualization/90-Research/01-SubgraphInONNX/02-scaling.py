@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """What does it cost / save to fold N repeated blocks into one ONNX `Loop`?
 
 `main.py` shows that TensorRT can build both the flat graph and the equivalent

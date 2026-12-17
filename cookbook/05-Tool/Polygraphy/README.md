@@ -17,7 +17,7 @@ pip install polygraphy
   + Analyze the failure of parsing ONNX model into TensorRT, and save the subgraphs that can / cannot be converted to TensorRT.
   + Bisect a failing model or a failing build down to the responsible node / tactic (`debug`).
 
-+ One directory per subtool, each of them is driven by `main.sh`:
++ Examples by subtool:
 
 | Directory | Subtool | Note |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ pip install polygraphy
 | `Debug/` | `polygraphy debug` | `reduce` / `build` / `repeat` |
 | `Data/` | `polygraphy data` | `merge` / `concat` |
 | `Plugin/` | `polygraphy plugin` | match a subgraph against a plugin pattern and replace it |
+| [`Autotune/`](Autotune/README.md) | `polygraphy plugin autotune` | select a plugin replacement by measuring validated TensorRT plans |
 | `MultiDevice/` | `polygraphy multi-device` + `template shard-hints` | rewrite a single-device ONNX into a CP / TP sharded one (the rewrite runs on one GPU, executing it does not) |
 | `API/`, `More/` | Python API | `More/` holds 18 focused examples, see [`More/`](./More/) |
 | `TensorRTRTX/` | (all subtools) | `POLYGRAPHY_USE_TENSORRT_RTX=1` points polygraphy at TensorRT-RTX; four places where the two backends are not interchangeable |

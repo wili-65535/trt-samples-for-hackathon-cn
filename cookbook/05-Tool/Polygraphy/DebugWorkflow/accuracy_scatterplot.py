@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """One max-abs-diff is not an accuracy report. Plot every output element instead.
 
 The usual reduced-precision check produces a single number -- `max |a - b| = 0.031` -- and

@@ -1,17 +1,17 @@
 [TensorRT-Cookbook] Version: 2.0.0
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/02-ComparingBackends/main.py:97: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/02-ComparingBackends/main.py:98: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
   verdict(results, "simple(atol=1e-8)            default rtol", CompareFunc.simple(atol=1e-8))
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/02-ComparingBackends/main.py:98: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/02-ComparingBackends/main.py:99: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
   verdict(results, "simple(atol=1e-9)            default rtol", CompareFunc.simple(atol=1e-9))
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/02-ComparingBackends/main.py:99: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/02-ComparingBackends/main.py:100: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
   verdict(results, "simple(atol=1e-8, rtol=0)  above real diff", CompareFunc.simple(atol=1e-8, rtol=0))
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/02-ComparingBackends/main.py:100: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/02-ComparingBackends/main.py:101: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
   verdict(results, "simple(atol=1e-9, rtol=0)  below real diff", CompareFunc.simple(atol=1e-9, rtol=0))
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/02-ComparingBackends/main.py:161: DeprecationWarning: CompareFunc.indices is deprecated and will be removed in Polygraphy 0.60.0. Use IndicesCompareFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/02-ComparingBackends/main.py:162: DeprecationWarning: CompareFunc.indices is deprecated and will be removed in Polygraphy 0.60.0. Use IndicesCompareFunc instead.
   verdict(results, "indices() straight on the raw outputs", CompareFunc.indices(index_tolerance=0))
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/02-ComparingBackends/main.py:165: DeprecationWarning: PostprocessFunc.top_k is deprecated and will be removed in Polygraphy 0.60.0. Use TopKPostprocessFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/02-ComparingBackends/main.py:166: DeprecationWarning: PostprocessFunc.top_k is deprecated and will be removed in Polygraphy 0.60.0. Use TopKPostprocessFunc instead.
   top_k = Comparator.postprocess(run_both(), PostprocessFunc.top_k(k={"y": (5, 1)}))
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/02-ComparingBackends/main.py:166: DeprecationWarning: CompareFunc.indices is deprecated and will be removed in Polygraphy 0.60.0. Use IndicesCompareFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/02-ComparingBackends/main.py:167: DeprecationWarning: CompareFunc.indices is deprecated and will be removed in Polygraphy 0.60.0. Use IndicesCompareFunc instead.
   verdict(top_k, "indices() after PostprocessFunc.top_k", CompareFunc.indices(index_tolerance=0))
 [!] fp16 in CreateConfig is not available on TensorRT version 11.3.0.99.
 ============================== Start [case_run_and_measure,(),{}]
@@ -63,7 +63,7 @@
     the second one is the useful question: same ranking, regardless of rounding
 ============================== End   [case_indices_needs_indices]
 ============================== Start [case_fp16_is_refused_not_ignored,(),{}]
-[E]
+[E] 
     PolygraphyException: fp16 in CreateConfig is not available on TensorRT version 11.3.0.99.
     loud refusal beats silent no-op
 ============================== End   [case_fp16_is_refused_not_ignored]

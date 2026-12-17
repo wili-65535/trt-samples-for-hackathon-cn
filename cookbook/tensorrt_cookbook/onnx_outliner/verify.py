@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """P3 -- everything a candidate has to survive before it may be outlined.
 
 The 1-D search only compares op labels, so it can hand us garbage. Three checks

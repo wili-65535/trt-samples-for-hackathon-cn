@@ -1,0 +1,52 @@
+=== 01 module selection ===
+  POLYGRAPHY_USE_TENSORRT_RTX=0 -> [V] Loaded Module: tensorrt | Version: 11.3.0.99 | Path: ['/usr/local/lib/python3.12/dist-packages/tensorrt']
+  POLYGRAPHY_USE_TENSORRT_RTX=1 -> [V] Loaded Module: tensorrt_rtx | Version: 1.7.1.116 | Path: ['/home/wili/.local/lib/python3.12/site-packages/tensorrt_rtx']
+
+=== 02 Python API, without and with the variable ===
+    polygraphy 0.53.4
+    POLYGRAPHY_USE_TENSORRT_RTX at import : <unset>
+    os.environ set to 1 after the import  : config.USE_TENSORRT_RTX = False
+    module polygraphy resolved            : tensorrt 11.3.0.99
+    CreateConfig(fp16=True)  -> accepted
+    CreateConfig(int8=True)  -> accepted
+    CreateConfig(bf16=True)  -> accepted
+    CreateConfig(fp8=True)   -> accepted
+    ------------------------------------------------------------
+[!] Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORRT_RTX=1.
+[!] Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORRT_RTX=1.
+[!] Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORRT_RTX=1.
+[!] Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORRT_RTX=1.
+    polygraphy 0.53.4
+    POLYGRAPHY_USE_TENSORRT_RTX at import : 1
+    os.environ set to 1 after the import  : config.USE_TENSORRT_RTX = True
+    module polygraphy resolved            : tensorrt_rtx 1.7.1.116
+    CreateConfig(fp16=True)  -> PolygraphyException: Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORR
+    CreateConfig(int8=True)  -> PolygraphyException: Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORR
+    CreateConfig(bf16=True)  -> PolygraphyException: Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORR
+    CreateConfig(fp8=True)   -> PolygraphyException: Precision flags (fp16, int8, bf16, fp8) are not supported with USE_TENSORR
+    ------------------------------------------------------------
+
+=== 03 --fp16 through the CLI, under TensorRT-RTX ===
+  requested --fp16, engine built with: [TF32, STRONGLY_TYPED]
+  and the command still PASSED
+
+=== 04 accuracy against onnxruntime, both backends ===
+  tensorrt      tol 1e-5 -> Pass Rate: 100.00%
+  tensorrt      tol 1e-4 -> Pass Rate: 100.00%
+                
+  tensorrt_rtx  tol 1e-5 -> Pass Rate: 100.00%
+  tensorrt_rtx  tol 1e-4 -> Pass Rate: 100.00%
+                
+
+=== 05 --compute-capabilities (polygraphy convert only) ===
+  run     --compute-capabilities 8.9  -> [E] Unrecognized Options: ['--compute-capabilities', '8.9']
+  convert --compute-capabilities 10.0 -> [!] Compute capability 10.0 (SM100) not supported by this TensorRT-RTX version.
+  convert --compute-capabilities 8.9  -> 13906780 bytes
+  convert --compute-capabilities 12.0 -> 13907852 bytes
+  plans for the two accepted targets are different
+
+=== 06 concurrent builds, one shared timing cache ===
+  4 builds finished, failures: 0
+  shared.cache 172 bytes, lock file present: yes
+
+Finish

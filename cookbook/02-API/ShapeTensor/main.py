@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Shape tensors: the input whose *values* are shapes, and everything that follows from that.
 
 TensorRT has two kinds of input, and almost every rule differs between them:

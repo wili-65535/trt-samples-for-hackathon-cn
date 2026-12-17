@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """One plugin, three kernels, no new plugin class per kernel.
 
 Run `python3 main.py` and compare with `04-Plugin/QuickDeployablePlugin/`, which registers one

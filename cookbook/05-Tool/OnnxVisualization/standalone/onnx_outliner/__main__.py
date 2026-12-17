@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Command line entrance: `python3 -m onnx_outliner model.onnx -o out.onnx`."""
 
 import argparse

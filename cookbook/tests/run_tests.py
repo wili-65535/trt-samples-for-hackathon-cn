@@ -15,6 +15,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """
 Unified example runner for cookbook.
 """
@@ -32,6 +33,7 @@ import time
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
+from tempfile import TemporaryDirectory
 from typing import Any
 from uuid import uuid4
 
@@ -40,7 +42,6 @@ DEFAULT_SKIP_DIRS = {
     ".git",
     ".pytest_cache",
     ".venv",
-    "10-TensorRT-LLM",
     "91-OldStuff",
     "99-Todo",
     "dist",
@@ -395,13 +396,15 @@ def _case_logs(case_dir: Path, log_root: Path) -> dict[Path, tuple[int, int, int
             logs[path] = (stat.st_ino, stat.st_mtime_ns, stat.st_size)
     return logs
 
-def _run_case(spec: ExampleSpec, args: argparse.Namespace) -> CaseResult:
+def _run_case(spec: ExampleSpec, args: argparse.Namespace, temp_dir: str | None) -> CaseResult:
     start = time.perf_counter()
     merged_env = dict(root_env)
     merged_env.update(spec.env)
     log_dir = args.log_root / spec.relpath
     merged_env[LOG_DIRECTORY_ENV] = str(log_dir)
     merged_env[LOG_ROOT_ENV] = str(args.log_root)
+    if temp_dir is not None:
+        merged_env.update(TMPDIR=temp_dir, TMP=temp_dir, TEMP=temp_dir)
     if not args.dry_run:
         log_dir.mkdir(parents=True, exist_ok=True)
         original_logs = _case_logs(spec.path, args.log_root)
@@ -585,16 +588,18 @@ def main() -> int:
     with lock:
         if full_sweep and not override_log_root and not args.dry_run:
             _archive_log_root(args.log_root)
-        return _run_specs(specs, args)
+        temporary = nullcontext() if args.dry_run else TemporaryDirectory(prefix=".tmp-", dir=ROOT / "tests")
+        with temporary as temp_dir:
+            return _run_specs(specs, args, temp_dir)
 
-def _run_specs(specs: list[ExampleSpec], args: argparse.Namespace) -> int:
+def _run_specs(specs: list[ExampleSpec], args: argparse.Namespace, temp_dir: str | None) -> int:
     if not args.dry_run:
         print(f"Test logs: {args.log_root}")
     results: list[CaseResult] = []
     t0 = time.perf_counter()
 
     for spec in specs:
-        result = _run_case(spec, args)
+        result = _run_case(spec, args, temp_dir)
         results.append(result)
 
         if result.status == "failed":

@@ -1,4 +1,4 @@
-[I] Loading model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/MultiDevice/model-transformer-block.onnx
+[I] Loading model: /work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/MultiDevice/model-transformer-block.onnx
 [''][I] Start a subgraph matching...
 [''][I] 	Checking node: node_qk against pattern node: MatMul1.
 [''][I] 	Single node is matched: MatMul, node_qk
@@ -75,6 +75,12 @@
     },
     "inputs": [
         {
+            "name": "v",
+            "seq_len_idx": 0,
+            "rank": 3,
+            "polygraphy_class": "ShardTensor"
+        },
+        {
             "name": "q",
             "seq_len_idx": 0,
             "rank": 3,
@@ -82,12 +88,6 @@
         },
         {
             "name": "k",
-            "seq_len_idx": 0,
-            "rank": 3,
-            "polygraphy_class": "ShardTensor"
-        },
-        {
-            "name": "v",
             "seq_len_idx": 0,
             "rank": 3,
             "polygraphy_class": "ShardTensor"
@@ -106,7 +106,7 @@
     "kv_rank": 3,
     "polygraphy_class": "ShardHints"
 }
-[I] Loading model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/MultiDevice/model-transformer-block.onnx
+[I] Loading model: /work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/MultiDevice/model-transformer-block.onnx
 [''][I] Start a subgraph matching...
 [''][I] 	Checking node: node_qk against pattern node: MatMul1.
 [''][I] 	Single node is matched: MatMul, node_qk
@@ -183,12 +183,6 @@
     },
     "inputs": [
         {
-            "name": "q",
-            "seq_len_idx": 0,
-            "rank": 3,
-            "polygraphy_class": "ShardTensor"
-        },
-        {
             "name": "k",
             "seq_len_idx": 0,
             "rank": 3,
@@ -196,6 +190,12 @@
         },
         {
             "name": "v",
+            "seq_len_idx": 0,
+            "rank": 3,
+            "polygraphy_class": "ShardTensor"
+        },
+        {
+            "name": "q",
             "seq_len_idx": 0,
             "rank": 3,
             "polygraphy_class": "ShardTensor"

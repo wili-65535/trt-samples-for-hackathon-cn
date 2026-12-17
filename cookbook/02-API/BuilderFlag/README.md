@@ -79,10 +79,9 @@ the embedded runtime, and a 66,812 B plan with the runtime excluded. The case fa
 10,712 B difference from the baseline exceeded the former 4,096 B tolerance. The current check
 requires the remaining difference to be below 1% of the measured runtime surcharge. That compares
 the effect of the flag at the scale of the embedded runtime while allowing tactic selection to
-change the small plan. See the [B200 reference log](../../tests/output-sm100/02-API/BuilderFlag/log-main.py.log)
-and the [original SM120 run log](../../tests/output-sm120/02-API/BuilderFlag/log-main.py.log).
-The same 10,712 B difference was 0.010% of the surcharge in the
-[passing SM120 rerun](../../tests/output-sm120/02-API/BuilderFlag/log-main.py.fixed.log).
+change the small plan. In the retest, the 10,712 B difference was 0.010% of the surcharge.
+[B200 reference log](../../tests/output-sm100/02-API/BuilderFlag/log-main.py.log) ·
+[Latest SM120 test log](../../tests/output-sm120/02-API/BuilderFlag/log-main.py.log)
 
 ## 4. `STRIP_PLAN` can make the engine bigger
 

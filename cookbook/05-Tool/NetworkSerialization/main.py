@@ -84,18 +84,18 @@ def case_large_model():
     }
 
     tw = TRTWrapperV1(logger="VERBOSE")
-
-    load_large_network_trt(tw)
-
-    tw.build()
-    tw.setup(data, b_print_io=False)
-    tw.infer(b_print_io=False)
-
-    output_ref = {name: tw.buffer[name][0] for name in tw.buffer.keys() if tw.engine.get_tensor_mode(name) == trt.TensorIOMode.OUTPUT}
-
+    # Compare two independently built FP32 engines without TF32 rounding in their tactics.
+    tw.builder_config.clear_flag(trt.BuilderFlag.TF32)
     ns = NetworkSerialization(json_file, para_file)
-    ns.serialize(tw=tw, optimization_profile_list=[tw.profile])
-    del tw, ns
+    with load_large_network_trt(tw):
+        try:
+            tw.build()
+            tw.setup(data, b_print_io=False)
+            tw.infer(b_print_io=False)
+            output_ref = {name: tw.buffer[name][0] for name in tw.buffer.keys() if tw.engine.get_tensor_mode(name) == trt.TensorIOMode.OUTPUT}
+            ns.serialize(tw=tw, optimization_profile_list=[tw.profile])
+        finally:
+            del tw, ns
 
     ns = NetworkSerialization(json_file, para_file)
     ns.deserialize()

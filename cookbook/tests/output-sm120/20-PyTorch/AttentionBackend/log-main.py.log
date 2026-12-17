@@ -1,38 +1,14 @@
 PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
-MATH, sequence=128, causal=False, 30 calls: 3.518 ms
-USDT:2026-12-11 07:21:29 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:29 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-MATH profiler operators: aten::_scaled_dot_product_attention_math
-FLASH_ATTENTION, sequence=128, causal=False, 30 calls: 0.261 ms
-USDT:2026-12-11 07:21:29 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:29 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-FLASH_ATTENTION profiler operators: aten::_scaled_dot_product_flash_attention
-sequence=128, causal=False, parity=PASS
-MATH, sequence=128, causal=True, 30 calls: 3.617 ms
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-MATH profiler operators: aten::_scaled_dot_product_attention_math
-FLASH_ATTENTION, sequence=128, causal=True, 30 calls: 0.262 ms
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-FLASH_ATTENTION profiler operators: aten::_scaled_dot_product_flash_attention
-sequence=128, causal=True, parity=PASS
-MATH, sequence=512, causal=False, 30 calls: 4.159 ms
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-MATH profiler operators: aten::_scaled_dot_product_attention_math
-FLASH_ATTENTION, sequence=512, causal=False, 30 calls: 0.597 ms
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-FLASH_ATTENTION profiler operators: aten::_scaled_dot_product_flash_attention
-sequence=512, causal=False, parity=PASS
-MATH, sequence=512, causal=True, 30 calls: 4.968 ms
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-MATH profiler operators: aten::_scaled_dot_product_attention_math
-FLASH_ATTENTION, sequence=512, causal=True, 30 calls: 0.596 ms
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:39] profiler_start
-USDT:2026-12-11 07:21:30 341569:341569 SyncActivityProfilerHandler.cpp:46] profiler_stop
-FLASH_ATTENTION profiler operators: aten::_scaled_dot_product_flash_attention
-sequence=512, causal=True, parity=PASS
-Finish
+Traceback (most recent call last):
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/AttentionBackend/main.py", line 69, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/AttentionBackend/main.py", line 63, in main
+    baseline = run_backend(SDPBackend.MATH, q, k, v, causal)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/AttentionBackend/main.py", line 39, in run_backend
+    assert FUSED_BACKENDS.get(backend)(params, debug=True), f"SKIP {backend.name}, sequence={q.size(2)}, causal={causal}"
+           ^^^^^^^^^^^^^^
+NameError: name 'FUSED_BACKENDS' is not defined

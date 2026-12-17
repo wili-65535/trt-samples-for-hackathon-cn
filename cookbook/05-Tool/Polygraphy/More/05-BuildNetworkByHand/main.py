@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Building a TensorRT network by hand, then handing it back to Polygraphy.
 
 `CreateNetwork()` produces an empty network; `@func.extend` (see

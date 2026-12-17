@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Put an ahead-of-time compiled OpenAI-Triton kernel inside a TensorRT plugin.
 
 `../PythonPlugin/add_scalar_triton.py` already runs a Triton kernel from a plugin, but it is
@@ -34,6 +35,7 @@ stable symbol names, and an ordinary C++ `IPluginV3` calls the generated launche
 
 import ctypes
 import json
+import multiprocessing
 import os
 import re
 import subprocess
@@ -112,46 +114,59 @@ def case_the_fp32_argument_trap():
 
     Both variants are built here and called directly through ctypes, no TensorRT involved.
     """
+    # The worker owns the dlopen handles. On NFS, unlinking a loaded .so before the
+    # process exits can leave a .nfs file behind and prevent temporary directory cleanup.
     with tempfile.TemporaryDirectory() as temp_dir:
-        temp_path = Path(temp_dir)
-        subprocess.run([sys.executable, "-m", "triton.tools.compile", str(current_path / "kernel.py"), "--kernel-name", "add_scalar_kernel", "--out-name", "k", "-o", str(temp_path / "k"), "--signature", "*fp32:16, *fp32:16, fp32, i32, 256", "--grid", "(n_element + 255) / 256, 1, 1"], check=True, capture_output=True)
-        source_file = next(temp_path.glob("k.*.c"))
-        header_file = next(temp_path.glob("k.*.h"))
-        entry_point = re.search(r"CUresult (\w+)\(CUstream", header_file.read_text()).group(1)
-        print(f"    generated C prototype: {re.search(r'CUresult .*', header_file.read_text()).group(0)}")
-
-        n_element = 8
-        host_input = np.arange(n_element, dtype=np.float32)
-        for tag, b_patch in [("as generated (double)", False), ("after the sed (float) ", True)]:
-            if b_patch:
-                source_file.write_text(source_file.read_text().replace("double scalar", "float scalar"))
-            library_file = temp_path / f"k-{b_patch}.so"
-            subprocess.run(["gcc", "-shared", "-fPIC", "-O2", "-I/usr/local/cuda/include", str(source_file), "-o", str(library_file), "-L/usr/local/cuda/lib64/stubs", "-lcuda"], check=True, capture_output=True)
-
-            launch = getattr(ctypes.CDLL(str(library_file)), entry_point)
-            launch.restype = ctypes.c_int
-            # The caller must match whatever the generated prototype says: `c_double` before the
-            # patch, `c_float` after it. Getting this pair out of step is the same bug one level up.
-            scalar_type = ctypes.c_float if b_patch else ctypes.c_double
-            launch.argtypes = [ctypes.c_void_p, ctypes.c_ulonglong, ctypes.c_ulonglong, scalar_type, ctypes.c_int32]
-
-            _, device_input = cudart.cudaMalloc(n_element * 4)
-            _, device_output = cudart.cudaMalloc(n_element * 4)
-            cudart.cudaMemcpy(device_input, host_input.ctypes.data, n_element * 4, cudart.cudaMemcpyKind.cudaMemcpyHostToDevice)
-            return_code = launch(None, device_input, device_output, SCALAR, n_element)
-            cudart.cudaDeviceSynchronize()
-            host_output = np.empty(n_element, dtype=np.float32)
-            cudart.cudaMemcpy(host_output.ctypes.data, device_output, n_element * 4, cudart.cudaMemcpyKind.cudaMemcpyDeviceToHost)
-            cudart.cudaFree(device_input)
-            cudart.cudaFree(device_output)
-
-            print(f"    {tag}: launch returned {return_code}, x + {SCALAR} = {host_output}")
-            if b_patch:
-                assert np.allclose(host_output, host_input + SCALAR), "the patched launcher is still wrong"
-            else:
-                assert np.allclose(host_output, host_input), "the bug did not reproduce -- has Triton fixed it?"
+        worker = multiprocessing.get_context("spawn").Process(target=_compare_fp32_launchers, args=(Path(temp_dir), ))
+        worker.start()
+        try:
+            worker.join()
+        finally:
+            if worker.is_alive():
+                worker.terminate()
+                worker.join()
+        if worker.exitcode != 0:
+            raise RuntimeError(f"FP32 ABI subprocess failed (exit {worker.exitcode})")
     print("    -> the launch succeeds either way; only the numbers differ, which is the dangerous part")
     return
+
+def _compare_fp32_launchers(temp_path: Path):
+    subprocess.run([sys.executable, "-m", "triton.tools.compile", str(current_path / "kernel.py"), "--kernel-name", "add_scalar_kernel", "--out-name", "k", "-o", str(temp_path / "k"), "--signature", "*fp32:16, *fp32:16, fp32, i32, 256", "--grid", "(n_element + 255) / 256, 1, 1"], check=True, capture_output=True)
+    source_file = next(temp_path.glob("k.*.c"))
+    header_file = next(temp_path.glob("k.*.h"))
+    entry_point = re.search(r"CUresult (\w+)\(CUstream", header_file.read_text()).group(1)
+    print(f"    generated C prototype: {re.search(r'CUresult .*', header_file.read_text()).group(0)}")
+
+    n_element = 8
+    host_input = np.arange(n_element, dtype=np.float32)
+    for tag, b_patch in [("as generated (double)", False), ("after the sed (float) ", True)]:
+        if b_patch:
+            source_file.write_text(source_file.read_text().replace("double scalar", "float scalar"))
+        library_file = temp_path / f"k-{b_patch}.so"
+        subprocess.run(["gcc", "-shared", "-fPIC", "-O2", "-I/usr/local/cuda/include", str(source_file), "-o", str(library_file), "-L/usr/local/cuda/lib64/stubs", "-lcuda"], check=True, capture_output=True)
+
+        launch = getattr(ctypes.CDLL(str(library_file)), entry_point)
+        launch.restype = ctypes.c_int
+        # The caller must match whatever the generated prototype says: `c_double` before the
+        # patch, `c_float` after it. Getting this pair out of step is the same bug one level up.
+        scalar_type = ctypes.c_float if b_patch else ctypes.c_double
+        launch.argtypes = [ctypes.c_void_p, ctypes.c_ulonglong, ctypes.c_ulonglong, scalar_type, ctypes.c_int32]
+
+        _, device_input = cudart.cudaMalloc(n_element * 4)
+        _, device_output = cudart.cudaMalloc(n_element * 4)
+        cudart.cudaMemcpy(device_input, host_input.ctypes.data, n_element * 4, cudart.cudaMemcpyKind.cudaMemcpyHostToDevice)
+        return_code = launch(None, device_input, device_output, SCALAR, n_element)
+        cudart.cudaDeviceSynchronize()
+        host_output = np.empty(n_element, dtype=np.float32)
+        cudart.cudaMemcpy(host_output.ctypes.data, device_output, n_element * 4, cudart.cudaMemcpyKind.cudaMemcpyDeviceToHost)
+        cudart.cudaFree(device_input)
+        cudart.cudaFree(device_output)
+
+        print(f"    {tag}: launch returned {return_code}, x + {SCALAR} = {host_output}")
+        if b_patch:
+            assert np.allclose(host_output, host_input + SCALAR), "the patched launcher is still wrong"
+        else:
+            assert np.allclose(host_output, host_input), "the bug did not reproduce -- has Triton fixed it?"
 
 @case_mark
 def case_no_python_no_triton_at_runtime():

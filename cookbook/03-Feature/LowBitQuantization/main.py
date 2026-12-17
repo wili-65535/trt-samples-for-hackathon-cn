@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """NVFP4, MXFP8 and INT4-AWQ from PyTorch to a strongly-typed TensorRT engine.
 
 Below 8 bits the interesting question stops being "does it run" and becomes "what actually

@@ -10,9 +10,9 @@ python3 main.py
 
 + Packages `nccl4py` (imported as `nccl`) and at least 2 GPUs are needed.
 
-+ On the single-GPU RTX PRO 5000 run, the script printed the enum values and exited successfully
-  after skipping the collective operation. See the [two-GPU reference log](../../../tests/output-sm100/02-API/Layer/DistCollective/log-main.py.log)
-  and the [single-GPU SM120 run log](../../../tests/output-sm120/02-API/Layer/DistCollective/log-main.py.log).
++ On the dual-GPU RTX PRO 5000 run, both ranks passed the collective checks.
+  [B200 reference log](../../../tests/output-sm100/02-API/Layer/DistCollective/log-main.py.log) ·
+  [Dual-GPU SM120 test log](../../../tests/output-sm120/02-API/Layer/DistCollective/log-main.py.log)
 
 + Available values of `trt.CollectiveOperation`.
 

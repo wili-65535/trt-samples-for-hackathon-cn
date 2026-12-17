@@ -47,6 +47,8 @@ Graph break 会把执行切成编译区域和 Python 片段。Guard 失败会检
 
 ## 实测记录
 
+[本轮 SM120 测试报告](../tests/output-sm120/README.md)
+
 2026-12-11，RTX PRO 5000（SM120）、AMD Ryzen 7 7800X3D、PyTorch `2.14.0a0+b2c75dd062.nv26.09`、CUDA 13.4。当时的 11 个 PyTorch 核心示例均通过统一回归，用时 278.30 秒。
 
 ### FP32 门控残差模型六路推理（历史测量）
@@ -62,27 +64,27 @@ Graph break 会把执行切成编译区域和 Python 片段。Guard 失败会检
 | AOTI                       |           0.085 / 0.090 |           0.084 / 0.087 |
 | AOTI + CUDA Graph          |           0.072 / 0.073 |           0.074 / 0.075 |
 
-CUDA Graph 降低 eager 和 AOTI 的请求延迟，torch.compile 开启后本轮略慢。一次性编译、打包、加载和 capture 时间另见[六路日志](../tests/output-sm120/20-PyTorch/InferenceComparison/log-main.py.log)。
+CUDA Graph 降低 eager 和 AOTI 的请求延迟，torch.compile 开启后本轮略慢。
 
 ### 精度、量化、Triton 与 CPU
 
 | 示例                 | 代表性结果                                                                                                                                                                              |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PrecisionAndLayout` | 四条精度和布局路线完成测量，Top-1 一致，最大概率绝对差约 `2e-5`。[日志](../tests/output-sm120/20-PyTorch/PrecisionAndLayout/log-main.py.log)                                            |
-| `TorchAO`            | BF16 与 INT8 的参数活跃分配分别为 32.01 和 16.03 MiB。INT8 相对 L2 误差约 0.5%，本配置下 INT8 两条路线耗时均高于 BF16。[日志](../tests/output-sm120/20-PyTorch/TorchAO/log-main.py.log) |
-| `TritonKernel`       | ATen、Inductor 和手写 Triton 的结果通过对照，注册后的算子也通过全图编译校验。[日志](../tests/output-sm120/20-PyTorch/TritonKernel/log-main.py.log)                                      |
-| `CpuInference`       | 4 线程下，eager 和 CPU Inductor 的稳态中位数分别为 2.436 和 1.468 ms。1 线程的结果及首调用耗时也已记录。[日志](../tests/output-sm120/20-PyTorch/CpuInference/log-main.py.log)           |
+| `PrecisionAndLayout` | 四条精度和布局路线完成测量，Top-1 一致，最大概率绝对差约 `2e-5`。                                            |
+| `TorchAO`            | BF16 与 INT8 的参数活跃分配分别为 32.01 和 16.03 MiB。INT8 相对 L2 误差约 0.5%，本配置下 INT8 两条路线耗时均高于 BF16。 |
+| `TritonKernel`       | ATen、Inductor 和手写 Triton 的结果通过对照，注册后的算子也通过全图编译校验。                                      |
+| `CpuInference`       | 4 线程下，eager 和 CPU Inductor 的稳态中位数分别为 2.436 和 1.468 ms。1 线程的结果及首调用耗时也已记录。           |
 
 ### 手动 CUDA Graph、Attention、缓存与训练
 
-该轮四个用例通过，用时 36.57 秒。CudaGraph 和 CompileCache 在加入稠密瓶颈前测量，混合模型的复验输出也已单独保留。
+该轮四个用例通过，用时 36.57 秒。CudaGraph 和 CompileCache 在加入稠密瓶颈前测量。
 
 | 示例               | 结果                                                                                                                                                                                                                                                                                                     |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CudaGraph`        | 两个输入复用同一张图，Top-1 均通过。Capture 为 1.037 ms，100 次 replay 合计 8.877 ms，输入缓冲区已预先填充。[日志](../tests/output-sm120/20-PyTorch/CudaGraph/log-main.py.log) · [混合模型](../tests/output-sm120/20-PyTorch/CudaGraph/log-main.py.hybrid.log)                                           |
-| `AttentionBackend` | 两种长度和两种 mask 设置均通过。序列 512、有 causal mask 时，Math 和 FlashAttention 的 30 次调用合计分别为 4.968 ms 和 0.596 ms。[日志](../tests/output-sm120/20-PyTorch/AttentionBackend/log-main.py.log)                                                                                               |
-| `CompileCache`     | 冷进程的编译和首调用合计 3752.476 ms。新进程恢复缓存耗时 53.325 ms，随后编译和首调用合计 2260.954 ms，Inductor 与 AOTAutograd 的缓存各命中一次。[日志](../tests/output-sm120/20-PyTorch/CompileCache/log-main.py.log) · [混合模型](../tests/output-sm120/20-PyTorch/CompileCache/log-main.py.hybrid.log) |
-| `CompiledTraining` | 首末步 loss、末步梯度和参数通过对照。预热后 20 步在 eager 下耗时 6.996 ms，在编译路径下耗时 8.046 ms。[日志](../tests/output-sm120/20-PyTorch/CompiledTraining/log-main.py.log)                                                                                                                          |
+| `CudaGraph`        | 两个输入复用同一张图，Top-1 均通过。Capture 为 1.037 ms，100 次 replay 合计 8.877 ms，输入缓冲区已预先填充。                                           |
+| `AttentionBackend` | 两种长度和两种 mask 设置均通过。序列 512、有 causal mask 时，Math 和 FlashAttention 的 30 次调用合计分别为 4.968 ms 和 0.596 ms。                                                                                               |
+| `CompileCache`     | 冷进程的编译和首调用合计 3752.476 ms。新进程恢复缓存耗时 53.325 ms，随后编译和首调用合计 2260.954 ms，Inductor 与 AOTAutograd 的缓存各命中一次。 |
+| `CompiledTraining` | 首末步 loss、末步梯度和参数通过对照。预热后 20 步在 eager 下耗时 6.996 ms，在编译路径下耗时 8.046 ms。                                                                                                                          |
 
 ### MNIST 的编译与部署记录
 
@@ -100,14 +102,12 @@ CUDA Graph 降低 eager 和 AOTI 的请求延迟，torch.compile 开启后本轮
 | `max-autotune`     |   11833.523 |                 0.159 |               12 |                  153.05 |
 
 默认模式把 kernel 事件从 17 个降到 11 个。此次 batch 16 的同步单请求测量中，eager 的稳态延迟最低，
-`reduce-overhead` 在三个编译模式中最低。参见 [MNIST CNN 日志](../tests/output-sm120/20-PyTorch/TorchCompile/log-main.py.mnist.log)
-和 [原 MLP 日志](../tests/output-sm120/20-PyTorch/TorchCompile/log-main.py.log)。
+`reduce-overhead` 在三个编译模式中最低。
 
 #### 动态形状
 
 `TorchCompile` 在同一 batch 序列 `4, 8, 4, 12, 8, 16` 上对比 `dynamic=False`、`None` 和 `True` 的累计编译次数。
 在上述 SM120 环境复验，三种配置分别编译 4、2、1 次，每次推理均通过 eager 对照。
-此前显式标记 batch 范围的测量保存在[历史日志](../tests/output-sm120/20-PyTorch/GraphBreakAndDynamicShape/log-main.py.mnist.log)。
 
 #### AOTInductor 部署（原 FP32 MNIST CNN 的历史测量）
 
@@ -122,7 +122,7 @@ CUDA Graph 降低 eager 和 AOTI 的请求延迟，torch.compile 开启后本轮
 | LibTorch C++ |       7.757 |               135.656 |               0.353 |                0.244 |
 
 加载计时前已初始化 CUDA。这组数值说明编译可以移到部署前，两个进程的首次推理仍有明显开销。
-各 batch 只测一次，后两次读数用于展示执行顺序。参见 [部署日志](../tests/output-sm120/20-PyTorch/AOTInductor/log-main.py.mnist.log)。
+各 batch 只测一次，后两次读数用于展示执行顺序。
 
 ### 纯逐元素门控残差原型的历史测量
 

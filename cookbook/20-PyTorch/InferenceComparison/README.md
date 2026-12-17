@@ -26,4 +26,4 @@ RTX PRO 5000 Blackwell，batch 16，稳态 P50 / P95 的单位为 ms。
 | AOTInductor | 0.146 / 0.153 | 0.146 / 0.164 | 0 |
 | AOTInductor + CUDA Graph | 0.108 / 0.109 | 0.111 / 0.113 | 1 |
 
-[完整测试日志](../../tests/output-sm120/20-PyTorch/InferenceComparison/log-main.py.gated-gemm.log)
+[本轮 SM120 测试日志](../../tests/output-sm120/20-PyTorch/InferenceComparison/log-main.py.log)

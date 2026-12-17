@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Write every model of the zoo to `model/`, plus a `manifest.json` index.
 
 The models and their expected outliner results live in `model_zoo.py`, which is

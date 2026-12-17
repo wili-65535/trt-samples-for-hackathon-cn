@@ -5,9 +5,17 @@
 + Steps to run.
 
 ```shell
-python3 main.py             # engine bytes are portable across devices, engines are not
+python3 main.py             # run all supported Python cases
+python3 main.py PlanSharing # deserialize the same plan on both GPUs
+python3 main.py MLP --graph # shard SwiGLU weights across GPUs and replay the collective
+python3 main.py BufferTransfer # transfer buffers between two engines
 cd C++ && make build && ./main.exe   # loading one plan onto N GPUs: sequential vs std::async
 ```
+
+`PlanSharing` builds one plan and deserializes it on both GPUs. Each engine runs the same inputs and is checked against NumPy.
+
+`MLP` puts half the SwiGLU weights on each GPU and merges partial results with TensorRT DistCollective and NCCL AllReduce.
+Each rank validates three inputs against the unsharded MLP. With `--graph`, each rank also captures the fixed-address enqueue and verifies replay with different inputs.
 
 ## Loading one plan onto N GPUs (`C++/main.exe`)
 
@@ -43,3 +51,12 @@ signature of a shared resource rather than four independent loads.
 
 Re-expressed from the idea in the internal `samples_internal/deserializeTimer`; no code was taken
 from it.
+
+## BufferTransfer
+
+`python3 main.py BufferTransfer` 在两个独立流上串联两个 TensorRT engine，各执行一次取负。单卡时比较同卡 DtoD 复制和锁页主存中转。双卡时把两个 engine 放在 GPU 0 和 GPU 1，检查从 GPU 1 到 GPU 0 的 peer 访问能力，验证锁页主存中转以及硬件允许时的直接 P2P 复制。每条路线检查 256 个元素。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python3 main.py BufferTransfer
+python3 main.py BufferTransfer
+```

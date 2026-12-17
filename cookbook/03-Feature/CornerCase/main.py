@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Corner cases the rest of the cookbook does not reach: UINT8, BOOL, NaN, and fan-out.
 
 Each case here is a question whose answer is easy to assume and easy to get wrong, and

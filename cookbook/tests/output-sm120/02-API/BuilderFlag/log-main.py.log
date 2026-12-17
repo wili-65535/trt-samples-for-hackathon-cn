@@ -12,47 +12,124 @@
 
     flag                              plan size            delta
     DEBUG                                66,812          +10,712
-    GPU_FALLBACK                         56,100               +0
+    GPU_FALLBACK                         66,812          +10,712
     REFIT                               104,916          +48,816
-    DISABLE_TIMING_CACHE                 56,100               +0
+    DISABLE_TIMING_CACHE                 66,812          +10,712
     EDITABLE_TIMING_CACHE                66,812          +10,712
     TF32                                 66,812          +10,712
     SPARSE_WEIGHTS                       56,100               +0
     SAFETY_SCOPE                         66,812          +10,712
     DIRECT_IO                            56,100               +0
-    VERSION_COMPATIBLE              104,822,012     +104,765,912
-[12/10/2026-07:16:32] [TRT] [E] IBuilderConfig::setFlag: Error Code 3: API Usage Error (Parameter check failed, condition: builderFlag != BuilderFlag::kEXCLUDE_LEAN_RUNTIME || flags[BuilderFlag::kVERSION_COMPATIBLE]. kEXCLUDE_LEAN_RUNTIME can only be set if kVERSION_COMPATIBLE is set. In apiCheckAndSetFlag at /_src/optimizer/api/builderConfig.cpp:185)
-    EXCLUDE_LEAN_RUNTIME                 56,100               +0
+    VERSION_COMPATIBLE              104,811,300     +104,755,200
+    EXCLUDE_LEAN_RUNTIME                      -   requires VERSION_COMPATIBLE
     ERROR_ON_TIMING_CACHE_MISS           66,812          +10,712
-    DISABLE_COMPILATION_CACHE            56,100               +0
-    STRIP_PLAN                           79,876          +23,776
-    REFIT_IDENTICAL                      83,188          +27,088
+    DISABLE_COMPILATION_CACHE            66,812          +10,712
+    STRIP_PLAN                           92,004          +35,904
+    REFIT_IDENTICAL                     104,916          +48,816
     WEIGHT_STREAMING                     66,812          +10,712
     REFIT_INDIVIDUAL                     67,084          +10,984
-    STRICT_NANS                          56,100               +0
-    MONITOR_MEMORY                       56,100               +0
+    STRICT_NANS                          66,812          +10,712
+    MONITOR_MEMORY                       66,812          +10,712
     DISTRIBUTIVE_INDEPENDENCE            66,812          +10,712
 
-    only 12 of 20 flags changed the plan at all: ['DEBUG', 'DISTRIBUTIVE_INDEPENDENCE', 'EDITABLE_TIMING_CACHE', 'ERROR_ON_TIMING_CACHE_MISS', 'REFIT', 'REFIT_IDENTICAL', 'REFIT_INDIVIDUAL', 'SAFETY_SCOPE', 'STRIP_PLAN', 'TF32', 'VERSION_COMPATIBLE', 'WEIGHT_STREAMING']
-    -> every flag was *accepted*; none of them failed the build. Acceptance is not effect.
-       The other flags are not no-ops - they act at runtime, or in the build log, or on
-       hardware this machine does not have. A plan-size diff is simply the wrong probe for them.
+    only 17 of 19 flags changed the plan at all: ['DEBUG', 'DISABLE_COMPILATION_CACHE', 'DISABLE_TIMING_CACHE', 'DISTRIBUTIVE_INDEPENDENCE', 'EDITABLE_TIMING_CACHE', 'ERROR_ON_TIMING_CACHE_MISS', 'GPU_FALLBACK', 'MONITOR_MEMORY', 'REFIT', 'REFIT_IDENTICAL', 'REFIT_INDIVIDUAL', 'SAFETY_SCOPE', 'STRICT_NANS', 'STRIP_PLAN', 'TF32', 'VERSION_COMPATIBLE', 'WEIGHT_STREAMING']
+    -> the table measures serialized plan size. Other effects appear at runtime,
+       in build diagnostics, or on hardware with the relevant capability.
 ============================== End   [case_flag_matrix]
-============================== Start [case_version_compatible_and_lean_runtime,(56100,),{}]
-    baseline                                             56,100 B
+============================== Start [case_version_compatible_and_lean_runtime,(),{}]
+    baseline                                             66,812 B
     VERSION_COMPATIBLE                              104,822,012 B
     VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME            66,812 B
-[12/10/2026-07:17:01] [TRT] [E] IBuilderConfig::setFlag: Error Code 3: API Usage Error (Parameter check failed, condition: builderFlag != BuilderFlag::kEXCLUDE_LEAN_RUNTIME || flags[BuilderFlag::kVERSION_COMPATIBLE]. kEXCLUDE_LEAN_RUNTIME can only be set if kVERSION_COMPATIBLE is set. In apiCheckAndSetFlag at /_src/optimizer/api/builderConfig.cpp:185)
-    EXCLUDE_LEAN_RUNTIME alone                           56,100 B
 
-    the embedded lean runtime costs 100 MiB on a 55 KiB engine
-Traceback (most recent call last):
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/02-API/BuilderFlag/main.py", line 337, in <module>
-    case_version_compatible_and_lean_runtime(baseline_size)
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/tensorrt_cookbook/utils_cookbook.py", line 583, in f_with_mark
-    result = f(*args, **kargs)
-             ^^^^^^^^^^^^^^^^^
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/02-API/BuilderFlag/main.py", line 206, in case_version_compatible_and_lean_runtime
-    assert difference < TOLERANCE, \
-           ^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: VERSION_COMPATIBLE + EXCLUDE_LEAN_RUNTIME should land back on the baseline: 66,812 B vs 56,100 B (differ by 10,712 B)
+    the embedded lean runtime costs 100 MiB on a 65 KiB engine
+    excluding it leaves a 0 B difference (0.000% of the surcharge)
+    ship the compatible runtime separately (03-Feature/LeanAndDispatchRuntime).
+[12/17/2026-03:53:41] [TRT] [E] IBuilderConfig::setFlag: Error Code 3: API Usage Error (Parameter check failed, condition: builderFlag != BuilderFlag::kEXCLUDE_LEAN_RUNTIME || flags[BuilderFlag::kVERSION_COMPATIBLE]. kEXCLUDE_LEAN_RUNTIME can only be set if kVERSION_COMPATIBLE is set. In apiCheckAndSetFlag at /_src/optimizer/api/builderConfig.cpp:185)
+    TensorRT rejects EXCLUDE_LEAN_RUNTIME without VERSION_COMPATIBLE.
+============================== End   [case_version_compatible_and_lean_runtime]
+============================== Start [case_strip_plan,(),{}]
+    small network (32 conv filters)                      56,100 ->       92,004 B  (BIGGER)
+    weight-heavy network (+2.4 M matmul weights)      9,518,780 ->      122,276 B  (78x smaller)
+    -> the flag is worth it exactly when weights dominate the plan, and counterproductive when
+       they do not. Check the ratio before adopting it; and remember the weights have to come
+       back via a refit at load time (03-Feature/WeightStripping).
+============================== End   [case_strip_plan]
+============================== Start [case_cache_flags,(),{}]
+    flags                                 build   timing cache after the build
+    (none)                                2.48s                     28,253 B
+    DISABLE_TIMING_CACHE                  2.61s                        198 B
+    DISABLE_COMPILATION_CACHE             2.62s                        377 B
+
+    -> **both** flags leave the cache essentially empty (143x and 75x smaller).
+       That is the surprise, and it says what a `timing` cache actually holds. Reading the three
+       sizes as header + timings + compiled kernels:
+           header alone                  ~    198 B  (timing cache off)
+           + tactic timings              ~    179 B
+           + JIT-compiled kernels        ~ 27,876 B  (98.7% of the file)
+       So the thing everyone calls `the timing cache` is overwhelmingly a *compilation* cache;
+       the tactic timings it is named after are a rounding error. That is also why
+       `DISABLE_COMPILATION_CACHE` shrinks a file that has `timing` in its name.
+    Turn either off to make a build reproducible (05-Tool/Polygraphy/More/12-TacticsAndReproducibility)
+    or to prove a stale cache is the culprit. Build time is the cost, and on a real model it is minutes.
+============================== End   [case_cache_flags]
+============================== Start [case_monitor_memory,(),{}]
+[My Logger] In input (x), minShape is not the same as maxShape.
+[My Logger] [MemUsageChange] Init builder kernel library: CPU -289, GPU +0, now: CPU 4009, GPU 970 (MiB)
+[My Logger] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[My Logger] Compiler backend is used during engine build.
+[My Logger] Detected 1 inputs and 1 output network tensors.
+[My Logger] Total Host Persistent Memory: 80 bytes
+[My Logger] Total Device Persistent Memory: 0 bytes
+[My Logger] Max Scratch Memory: 690176 bytes
+[My Logger] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
+[My Logger] [BlockAssignment] Algorithm ShiftNTopDown took 0.007231ms to assign 1 blocks to 1 nodes requiring 690176 bytes.
+[My Logger] Total Activation Memory: 690176 bytes
+[My Logger] Total Weights Memory: 13184 bytes
+[My Logger] Compiler backend is used during engine execution.
+[My Logger] Engine generation completed in 2.11119 seconds.
+[My Logger] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 10 MiB
+[My Logger] In input (x), minShape is not the same as maxShape.
+[My Logger] [MemUsageChange] Init builder kernel library: CPU -289, GPU +0, now: CPU 4013, GPU 988 (MiB)
+[My Logger] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[My Logger] Compiler backend is used during engine build.
+[My Logger] Detected 1 inputs and 1 output network tensors.
+[My Logger] Total Host Persistent Memory: 80 bytes
+[My Logger] Total Device Persistent Memory: 0 bytes
+[My Logger] Max Scratch Memory: 690176 bytes
+[My Logger] [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
+[My Logger] [BlockAssignment] Algorithm ShiftNTopDown took 0.009339ms to assign 1 blocks to 1 nodes requiring 690176 bytes.
+[My Logger] Total Activation Memory: 690176 bytes
+[My Logger] Total Weights Memory: 13184 bytes
+[My Logger] Compiler backend is used during engine execution.
+[My Logger] Engine generation completed in 2.10331 seconds.
+[My Logger] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 10 MiB
+[My Logger] [MemUsageStats] Peak memory usage during Engine building and serialization: CPU: 3948 MiB
+    plan size without / with MONITOR_MEMORY: 66,812 / 66,812 B (differ by 0)
+    -> only the monitored build emits the peak-memory report, visible at INFO severity.
+       Reach for it when a build OOMs and you need to know which phase asked for the memory.
+============================== End   [case_monitor_memory]
+============================== Start [case_coverage_map,(),{}]
+     2 DEBUG                        listed only - build-time debug sync, no artifact to show; debug *tensors* are 03-Feature/DebugTensor
+     3 GPU_FALLBACK                 03-Feature/DLAStandalone - needs a DLA core, absent on this GPU
+     4 REFIT                        03-Feature/Refit
+     5 DISABLE_TIMING_CACHE         here (case_cache_flags) + 03-Feature/TimingCache
+    26 EDITABLE_TIMING_CACHE        03-Feature/TimingCache (queryKeys / query / update)
+     6 TF32                         05-Tool/Onnxruntime - clearing it moves TRT-vs-ORT agreement by 644x
+     7 SPARSE_WEIGHTS               03-Feature/Sparsity
+     8 SAFETY_SCOPE                 03-Feature/Safety, 07-Advance/Safety - QNX / DRIVE only
+    11 DIRECT_IO                    03-Feature/DataFormat
+    12 VERSION_COMPATIBLE           here (case_version_compatible_and_lean_runtime) + 03-Feature/VersionCompatibility
+    13 EXCLUDE_LEAN_RUNTIME         here (case_version_compatible_and_lean_runtime) + 03-Feature/LeanAndDispatchRuntime
+    15 ERROR_ON_TIMING_CACHE_MISS   05-Tool/Polygraphy/More/12-TacticsAndReproducibility
+    17 DISABLE_COMPILATION_CACHE    here (case_cache_flags)
+    18 STRIP_PLAN                   here (case_strip_plan) + 03-Feature/WeightStripping
+    19 REFIT_IDENTICAL              03-Feature/WeightStripping
+    20 WEIGHT_STREAMING             03-Feature/WeightStreaming
+    22 REFIT_INDIVIDUAL             03-Feature/Refit
+    23 STRICT_NANS                  listed only - needs a NaN-producing graph; no dedicated example yet
+    24 MONITOR_MEMORY               here (case_monitor_memory)
+    27 DISTRIBUTIVE_INDEPENDENCE    listed only - needs a tensor-parallel group to mean anything
+
+    all 20 flags of TensorRT 11.3.0.99 are accounted for
+============================== End   [case_coverage_map]
+Finish

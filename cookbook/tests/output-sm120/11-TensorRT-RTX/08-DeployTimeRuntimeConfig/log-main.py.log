@@ -1,82 +1,26 @@
 [TensorRT-Cookbook] Version: 2.0.0
-[12/10/2026-09:18:22] [TRT] [E] IBuilderConfig::setComputeCapability: Error Code 3: API Usage Error (Parameter check failed, condition: index >= 0 && index < std::ssize(mConfig.computeCapabilities). Index of compute capability is not in a valid range. In setComputeCapability at /_src/optimizer/api/builderConfig.cpp:796)
-[12/10/2026-09:18:22] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 1: Myelin ([pass.cpp:337: check_turing_op_compatibility] Cannot compile operation '(Unnamed Layer* 1) [Matrix Multiply]' for Turing (SM75): FP32 GEMM is not supported. In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:2012)
-plan: 1,062,548 bytes
+plan: 1,062,332 bytes
 ============================== Start [case_runtime_cache_across_processes,(),{}]
-    clock now: 180 MHz / 50.39 C
+    clock now: 187 MHz / 43.70 C
     driver cache   run                    loaded   first inference   cache blob
     ----------------------------------------------------------------------------
-    enabled        cold, no cache file   False         792.1 ms      470,482
-    enabled        warm, cache file      True           14.9 ms      470,482
-    DISABLED       cold, no cache file   False         603.7 ms      470,482
-    DISABLED       warm, cache file      True           26.1 ms      470,482
-
-    driver cache enabled   -> runtime cache is worth  53.0x
-    driver cache DISABLED  -> runtime cache is worth  23.1x
-
-    With the driver cache disabled the numbers are reproducible: a 470,482 byte
-    runtime-cache file turns a 604 ms first inference into 26 ms.
-    With it enabled the cold number is whatever the shared on-disk cache happens to hold
-    (155 to 654 ms across repeated runs here), so the ratio moves between ~7x and ~28x
-    without anything about TensorRT changing. The warm number is stable either way --
-    that is the one to quote. A server that restarts without shipping this file pays the
-    compile again, and cannot rely on the driver cache to hide it.
-============================== End   [case_runtime_cache_across_processes]
-============================== Start [case_dynamic_shape_specialization,(),{}]
-    Each row is its own process, with an empty runtime cache.
-    n=8 is the profile's opt shape, n=13 has never been seen.
-
-    strategy   rep     n=8 first     n=13 first     n=13 again
-    ------------------------------------------------------------------
-    NONE       0          215.0 ms        9.2 ms       10.1 ms
-    NONE       1          186.7 ms       10.7 ms        9.4 ms
-    NONE       2          204.6 ms       10.5 ms        9.8 ms
-
-    LAZY       0          190.8 ms       10.4 ms       11.4 ms
-    LAZY       1          191.6 ms       11.0 ms       11.1 ms
-    LAZY       2          209.0 ms       10.6 ms       10.9 ms
-
-    EAGER      0          255.3 ms       44.3 ms       15.0 ms
-    EAGER      1          231.1 ms       49.2 ms       13.5 ms
-    EAGER      2          250.2 ms       55.3 ms       13.2 ms
-
-    median first inference at the unseen shape: NONE 10.5 ms, LAZY 10.6 ms, EAGER 49.2 ms
-    EAGER is 4.7x *slower* than NONE at a shape the engine has
-    not seen, which is the opposite of what the name suggests. Eager specialization
-    compiles a shape-specialized kernel up front; on this engine that costs more than
-    the generic kernel it replaces saves. All three agree numerically.
-============================== End   [case_dynamic_shape_specialization]
-============================== Start [case_cuda_graph_strategy,(),{}]
-    clock now: 2392 MHz / 49.01 C
-    strategy               steady state   checksum
-    --------------------------------------------------
-    DISABLED                  0.3271 ms   139181.6875
-    WHOLE_GRAPH_CAPTURE       0.3252 ms   139181.6875
-
-    ratio 1.01x, clock now 2385 MHz / 54.21 C
-    6 convolutions at 8x64x64x64 are compute bound, so there is no launch
-    overhead left for graph capture to remove. Reach for it when the engine is many
-    small kernels, not when it is a few large ones.
-============================== End   [case_cuda_graph_strategy]
-============================== Start [case_compute_capability_targeting,(),{}]
-    ComputeCapability enumerators: ['SM120', 'SM121', 'SM75', 'SM80', 'SM86', 'SM89']
-    a fresh builder_config has num_compute_capabilities = 0
-    set_compute_capability(SM89, 0) with 0 slots -> False   <- a False return, not an exception
-    after num_compute_capabilities = 2           -> True
-
-    target        set_compute_capability   plan sha256[:16]
-    ------------------------------------------------------------
-    None          None                     37d3aa2e134614bb
-    CURRENT       True                     e2623dcde3ebb236
 Traceback (most recent call last):
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/10-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 344, in <module>
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 344, in <module>
     main()
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/10-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 336, in main
-    case_compute_capability_targeting()
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/tensorrt_cookbook/utils_cookbook.py", line 583, in f_with_mark
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 333, in main
+    case_runtime_cache_across_processes()
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/tensorrt_cookbook/utils_cookbook.py", line 590, in f_with_mark
     result = f(*args, **kargs)
              ^^^^^^^^^^^^^^^^^
-  File "/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/10-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 291, in case_compute_capability_targeting
-    digest[str(name)] = hashlib.sha256(bytes(plan)).hexdigest()[:16]
-                                       ^^^^^^^^^^^
-TypeError: cannot convert 'NoneType' object to bytes
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 186, in case_runtime_cache_across_processes
+    result = spawn("cache", argument, env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 165, in spawn
+    raise RuntimeError(f"child({mode},{argument}) failed rc={process.returncode}: {process.stderr[-400:]}")
+RuntimeError: child(cache,fill) failed rc=1: 8-DeployTimeRuntimeConfig/main.py", line 342, in <module>
+    child(sys.argv[2], sys.argv[3])
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 140, in child
+    runtime_config = engine.create_runtime_config()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'create_runtime_config'
+

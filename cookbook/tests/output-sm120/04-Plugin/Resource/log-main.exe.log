@@ -1,6 +1,6 @@
-INFO: [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 33, GPU 356 (MiB)
+INFO: [MemUsageChange] Init CUDA: CPU +0, GPU +0, now: CPU 38, GPU 378 (MiB)
 INFO: In input (inputT0), minShape is not the same as maxShape.
-INFO: [MemUsageChange] Init builder kernel library: CPU +295, GPU +4, now: CPU 531, GPU 362 (MiB)
+INFO: [MemUsageChange] Init builder kernel library: CPU +295, GPU +4, now: CPU 532, GPU 384 (MiB)
 INFO: Local timing cache in use. Profiling results in this builder pass will not be stored.
 INFO: Compiler backend is used during engine build.
 INFO: Detected 1 inputs and 1 output network tensors.
@@ -8,11 +8,11 @@ INFO: Total Host Persistent Memory: 80 bytes
 INFO: Total Device Persistent Memory: 0 bytes
 INFO: Max Scratch Memory: 2048 bytes
 INFO: [BlockAssignment] Started assigning block shifts. This will take 1 steps to complete.
-INFO: [BlockAssignment] Algorithm ShiftNTopDown took 0.00664ms to assign 1 blocks to 1 nodes requiring 2048 bytes.
+INFO: [BlockAssignment] Algorithm ShiftNTopDown took 0.004975ms to assign 1 blocks to 1 nodes requiring 2048 bytes.
 INFO: Total Activation Memory: 2048 bytes
 INFO: Total Weights Memory: 0 bytes
 INFO: Compiler backend is used during engine execution.
-INFO: Engine generation completed in 0.0888596 seconds.
+INFO: Engine generation completed in 0.0392875 seconds.
 INFO: [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 4 MiB
 INFO: Loaded engine size: 0 MiB
 INFO: [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +0, now: CPU 0, GPU 0 (MiB)
@@ -21,24 +21,24 @@ WARNING: Using default stream in enqueueV3() may lead to performance issues due 
 [ResourceReader] read shared resource: seed=2026, writeCount=1
 
 inputT0: f, (2, 3, 4)
- 0.000  1.000  2.000  3.000
- 4.000  5.000  6.000  7.000
- 8.000  9.000 10.000 11.000
+ 0.000  1.000  2.000  3.000 
+ 4.000  5.000  6.000  7.000 
+ 8.000  9.000 10.000 11.000 
 
-12.000 13.000 14.000 15.000
-16.000 17.000 18.000 19.000
-20.000 21.000 22.000 23.000
+12.000 13.000 14.000 15.000 
+16.000 17.000 18.000 19.000 
+20.000 21.000 22.000 23.000 
 
 
 
 outputT0: f, (2, 3, 4)
- 0.000  1.000  2.000  3.000
- 4.000  5.000  6.000  7.000
- 8.000  9.000 10.000 11.000
+ 0.000  1.000  2.000  3.000 
+ 4.000  5.000  6.000  7.000 
+ 8.000  9.000 10.000 11.000 
 
-12.000 13.000 14.000 15.000
-16.000 17.000 18.000 19.000
-20.000 21.000 22.000 23.000
+12.000 13.000 14.000 15.000 
+16.000 17.000 18.000 19.000 
+20.000 21.000 22.000 23.000 
 
 
 INFO: Loaded engine size: 0 MiB
@@ -48,21 +48,23 @@ WARNING: Using default stream in enqueueV3() may lead to performance issues due 
 [ResourceReader] read shared resource: seed=2026, writeCount=1
 
 inputT0: f, (2, 3, 4)
- 0.000  1.000  2.000  3.000
- 4.000  5.000  6.000  7.000
- 8.000  9.000 10.000 11.000
+ 0.000  1.000  2.000  3.000 
+ 4.000  5.000  6.000  7.000 
+ 8.000  9.000 10.000 11.000 
 
-12.000 13.000 14.000 15.000
-16.000 17.000 18.000 19.000
-20.000 21.000 22.000 23.000
+12.000 13.000 14.000 15.000 
+16.000 17.000 18.000 19.000 
+20.000 21.000 22.000 23.000 
 
 
 
 outputT0: f, (2, 3, 4)
- 0.000  1.000  2.000  3.000
- 4.000  5.000  6.000  7.000
- 8.000  9.000 10.000 11.000
+ 0.000  1.000  2.000  3.000 
+ 4.000  5.000  6.000  7.000 
+ 8.000  9.000 10.000 11.000 
 
-12.000 13.000 14.000 15.000
-16.000 17.000 18.000 19.000
-20.000 21.000 22.000 23.000
+12.000 13.000 14.000 15.000 
+16.000 17.000 18.000 19.000 
+20.000 21.000 22.000 23.000 
+
+

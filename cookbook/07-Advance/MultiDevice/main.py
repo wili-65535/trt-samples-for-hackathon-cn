@@ -15,60 +15,79 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from collections import OrderedDict  # keep the order of the tensors implicitly
+import argparse
 
-import cuda.bindings.runtime as cudart
 import numpy as np
 import tensorrt as trt
-from tensorrt_cookbook import TRTWrapperV1, datatype_cast
+import torch
+from tensorrt_cookbook import TRTWrapperV1, case_mark
 
-REQUIRED_WORLD_SIZE = 2
+@case_mark
+def case_plan_sharing():
+    data = np.arange(60, dtype=np.float32).reshape(1, 3, 4, 5)
+    weights = np.ones((1, 3, 5, 4), dtype=np.float32)
+    expected = data @ weights
+    logger = trt.Logger(trt.Logger.WARNING)
+    with torch.cuda.device(0):
+        builder = TRTWrapperV1(logger=logger)
+        x = builder.network.add_input("x", trt.float32, data.shape)
+        w = builder.network.add_constant(weights.shape, weights).get_output(0)
+        operation = trt.MatrixOperation.NONE
+        y = builder.network.add_matrix_multiply(x, operation, w, operation).get_output(0)
+        y.name = "y"
+        assert builder.build([y])
+        plan = bytes(builder.engine_bytes)
+        del builder
 
-data = {"tensor": np.arange(60, dtype=np.float32).reshape(1, 3, 4, 5)}
+    for device in (0, 1):
+        with torch.cuda.device(device):
+            runner = TRTWrapperV1(logger=logger)
+            runner.engine_bytes = plan
+            stream = torch.cuda.Stream()
+            runner.setup({"x": data}, b_print_io=False)
+            runner.infer(b_print_io=False, stream=stream.cuda_stream)
+            np.testing.assert_array_equal(runner.buffer["y"][0], expected)
+            del runner
+            print(f"GPU {device}: a separate engine loaded from the same plan bytes")
+
+
+@case_mark
+def case_mlp(graph=False):
+    from mlp import run_mlp
+
+    run_mlp(graph)
+
+
+@case_mark
+def case_buffer_transfer():
+    from buffer_transfer import run_buffer_transfer
+
+    run_buffer_transfer()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("case", nargs="?", choices=("PlanSharing", "MLP", "BufferTransfer"))
+    parser.add_argument("--graph", action="store_true", help="also capture and replay the MLP collective")
+    args = parser.parse_args()
+    if args.case not in (None, "MLP") and args.graph:
+        parser.error("--graph applies to MLP")
+    devices = torch.cuda.device_count()
+    if devices == 0:
+        print("Skip: a visible CUDA device is required")
+        return
+    if args.case in (None, "PlanSharing", "MLP"):
+        if devices < 2:
+            print("Skip PlanSharing and MLP: two visible CUDA devices are required")
+        else:
+            if args.case in (None, "PlanSharing"):
+                case_plan_sharing()
+            if args.case in (None, "MLP"):
+                case_mlp(args.graph)
+    if args.case in (None, "BufferTransfer"):
+        case_buffer_transfer()
+    print("Finish")
+
 
 if __name__ == "__main__":
-
-    _, device_count = cudart.cudaGetDeviceCount()
-    if device_count < REQUIRED_WORLD_SIZE:
-        print(f"Skip since no enough GPU is ready (need {REQUIRED_WORLD_SIZE}, get {device_count})")
-        exit(0)
-
-    # Always use device 0 to build engine
-    cudart.cudaSetDevice(0)
-    print(f"Dvice = {cudart.cudaGetDevice()[1]}")
-
-    tw = TRTWrapperV1()
-    tensor = tw.network.add_input("tensor", datatype_cast(data["tensor"].dtype, "trt"), data["tensor"].shape)
-    weight_shape = data["tensor"].transpose(0, 1, 3, 2).shape
-    layer_weight = tw.network.add_constant(weight_shape, trt.Weights(np.ascontiguousarray(np.ones(weight_shape, dtype=np.float32))))
-    layer = tw.network.add_matrix_multiply(tensor, trt.MatrixOperation.NONE, layer_weight.get_output(0), trt.MatrixOperation.NONE)
-
-    tw.build([layer.get_output(0)])
-
-    # Use device 0 to do normal inference once
-    tw.setup(data)
-    tw.infer()
-
-    # Try to run on device 1
-    cudart.cudaSetDevice(1)
-    print(f"Dvice = {cudart.cudaGetDevice()[1]}")
-
-    print(f"Use tw.engine_bytes")  # OK
-    tw_device1 = TRTWrapperV1()
-    tw_device1.runtime = trt.Runtime(tw.logger)
-    tw_device1.engine = tw_device1.runtime.deserialize_cuda_engine(tw.engine_bytes)
-    tw_device1.context = tw_device1.engine.create_execution_context()
-    tw_device1.setup(data)
-    tw_device1.infer()
-
-    # print(f"Use tw.engine")
-    # Get error information like below, so we know the engine cannot be shared across devices
-    # [TRT] [E] [graphContext.cpp::~MyelinGraphContext::101] Error Code 1: Myelin ([impl.cpp:675: unload_cuda] Error 700 destroying event '0x4e0828c0'. In ~MyelinGraphContext at /_src/runtime/myelin/graphContext.cpp:101)
-    # tw_device1 = TRTWrapperV1()
-    # tw_device1.runtime = trt.Runtime(tw.logger)
-    # tw_device1.engine = tw.engine
-    # tw_device1.context = tw_device1.engine.create_execution_context()
-    # tw_device1.setup(data)
-    # tw_device1.infer()
-
-    print("Finish")
+    main()

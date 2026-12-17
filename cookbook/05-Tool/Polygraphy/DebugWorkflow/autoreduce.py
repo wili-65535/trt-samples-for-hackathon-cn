@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Make `polygraphy debug reduce` auditable: keep every iteration, not just the answer.
 
 `polygraphy debug reduce` bisects a failing model down to a minimal failing subgraph and

@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """`ITopKLayer` against the `TopkLastDim` plugin that ships with TensorRT.
 
 `main.py` is about the layer's API. This file answers a different question: TensorRT 11.1

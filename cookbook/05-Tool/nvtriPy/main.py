@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """nvtripy: an eager-mode Python frontend that compiles to TensorRT.
 
 Tripy (package `nvtripy`, from NVIDIA/TensorRT-Incubator) lets you write a model as a `tp.Module`,
@@ -59,7 +60,7 @@ def prepare_venv() -> bool:
     print(f"    creating {venv_path.name}/ and installing nvtripy (first run only, needs network)")
     try:
         subprocess.run([sys.executable, "-m", "venv", str(venv_path)], check=True, capture_output=True)
-        subprocess.run([str(venv_path / "bin" / "pip"), "install", "-q", f"nvtripy=={NVTRIPY_VERSION}", "-f", PACKAGE_INDEX], check=True, capture_output=True, timeout=1800)
+        subprocess.run([str(venv_python), "-m", "pip", "install", "-q", f"nvtripy=={NVTRIPY_VERSION}", "-f", PACKAGE_INDEX], check=True, capture_output=True, timeout=1800)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
         print(f"    could not install nvtripy ({type(e).__name__}); this example needs network access")
         return False
@@ -150,7 +151,7 @@ def _latest_available_version():
     """
     try:
         process = subprocess.run(
-            [str(venv_path / "bin" / "pip"), "index", "versions", "nvtripy", "-f", PACKAGE_INDEX],
+            [str(venv_python), "-m", "pip", "index", "versions", "nvtripy", "-f", PACKAGE_INDEX],
             capture_output=True,
             text=True,
             timeout=120,

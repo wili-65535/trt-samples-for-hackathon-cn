@@ -1,0 +1,22 @@
+[TensorRT-Cookbook] Version: 2.0.0
+============================== Start [case_compute_capability_targeting,(),{}]
+    ComputeCapability enumerators: ['SM120', 'SM121', 'SM75', 'SM80', 'SM86', 'SM89']
+    a fresh builder_config has num_compute_capabilities = 0
+[12/17/2026-05:30:22] [TRT] [E] IBuilderConfig::setComputeCapability: Error Code 3: API Usage Error (Parameter check failed, condition: index >= 0 && index < std::ssize(mConfig.computeCapabilities). Index of compute capability is not in a valid range. In setComputeCapability at /_src/optimizer/api/builderConfig.cpp:796)
+    set_compute_capability(SM89, 0) with 0 slots -> False   <- a False return, not an exception
+    after num_compute_capabilities = 2           -> True
+
+    target        set_compute_capability   plan sha256[:16]
+    ------------------------------------------------------------
+    None          None                     37d3aa2e134614bb
+    CURRENT       True                     e2623dcde3ebb236
+[12/17/2026-05:30:22] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 1: Myelin ([pass.cpp:337: check_turing_op_compatibility] Cannot compile operation '(Unnamed Layer* 1) [Matrix Multiply]' for Turing (SM75): FP32 GEMM is not supported. In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:2012)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/tensorrt_cookbook/utils_cookbook.py", line 590, in f_with_mark
+    result = f(*args, **kargs)
+             ^^^^^^^^^^^^^^^^^
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 295, in case_compute_capability_targeting
+    digest[str(name)] = hashlib.sha256(bytes(plan)).hexdigest()[:16]
+                                       ^^^^^^^^^^^
+TypeError: cannot convert 'NoneType' object to bytes

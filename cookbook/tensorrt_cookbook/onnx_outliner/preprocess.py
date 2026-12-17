@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """P0 -- fold away the shape-computation plumbing before mining.
 
 On a 6-layer TransformerEncoder this halves the graph, 522 nodes / 21 op types

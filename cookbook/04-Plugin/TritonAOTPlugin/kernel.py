@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """The Triton kernels that get compiled ahead of time into the two plugins.
 
 Nothing here is TensorRT-aware: these are ordinary `@triton.jit` kernels, and `triton.tools.compile`

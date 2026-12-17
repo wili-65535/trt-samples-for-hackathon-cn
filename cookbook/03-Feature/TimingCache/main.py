@@ -280,4 +280,8 @@ if __name__ == "__main__":
     # Case 10, force a specific (non-fastest) tactic through the editable timing cache
     case_force_tactic()
 
+    from cache_shards import case_merge_shards
+
+    case_merge_shards()
+
     print("Finish")

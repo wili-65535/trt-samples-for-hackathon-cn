@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Build the toy model that `main.sh` matches against `match_and_replace_plug/plugins/toyPlugin`.
 
 The upstream Polygraphy example ships a `toy_subgraph.onnx`, which this cookbook does not carry

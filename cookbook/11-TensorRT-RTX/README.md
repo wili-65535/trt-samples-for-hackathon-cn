@@ -52,8 +52,7 @@ python3 07-Enums/main.py
 python3 08-DeployTimeRuntimeConfig/main.py
 ```
 
-+ [`08-DeployTimeRuntimeConfig/`](08-DeployTimeRuntimeConfig/README.md) is the only one with its own
-  README, because it reports measurements rather than API calls: the runtime cache is worth
++ [`08-DeployTimeRuntimeConfig/`](08-DeployTimeRuntimeConfig/README.md) reports runtime measurements. The runtime cache is worth
   **17.7x** on the first inference in a fresh process (and the CUDA driver's own `~/.nv/ComputeCache`
   has to be pinned before that number means anything), `EAGER` kernel specialization is **2.8x
   slower** than `NONE` at an unseen shape, and `WHOLE_GRAPH_CAPTURE` changes nothing on a
@@ -62,3 +61,5 @@ python3 08-DeployTimeRuntimeConfig/main.py
   anything, which otherwise returns `False` and silently builds for the current device -- and records
   which RTX features do **not** work on this B200: `REFIT` / `STRIP_PLAN` cannot build at all, and
   `get_engine_validity` rejects plans it then runs. TensorRT-RTX enumerates SM75-SM121, this is SM100.
+
++ [`09-EPContext/`](09-EPContext/README.md) compiles and reloads ONNX Runtime models with the TensorRT-RTX plugin provider. It includes embedded, external, and weightless workflows.

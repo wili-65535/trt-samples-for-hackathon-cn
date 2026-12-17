@@ -27,9 +27,9 @@ skip line and exits 0.
 
 In the single-GPU RTX PRO 5000 sweep, `main.py` skipped as described above. The runner then invoked
 `sweep.py`, which failed when it tried to read the absent `data-result.json`. The context-parallel
-benchmark requires two visible GPUs. See the [B200 sweep log](../../tests/output-sm100/07-Advance/ContextParallelism/log-sweep.py.log),
-[single-GPU skip](../../tests/output-sm120/07-Advance/ContextParallelism/log-main.py.log) and
-[single-GPU sweep error](../../tests/output-sm120/07-Advance/ContextParallelism/log-sweep.py.log).
+benchmark requires two visible GPUs. The latest SM120 run completed all six sequence lengths.
+[B200 sweep log](../../tests/output-sm100/07-Advance/ContextParallelism/log-sweep.py.log) ·
+[Dual-GPU SM120 sweep log](../../tests/output-sm120/07-Advance/ContextParallelism/log-sweep.py.log)
 
 ## The pipeline
 

@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Export a small FCN-shaped segmentation model, and the test image the C++ side reads.
 
 The upstream `quickstart/SemanticSegmentation` tutorial runs FCN-ResNet101 on a downloaded

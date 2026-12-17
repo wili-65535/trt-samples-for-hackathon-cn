@@ -80,13 +80,20 @@ def print_engine_io_information(
     trt_file: Path = Path(),
     engine: trt.ICudaEngine = None,
     plugin_file_list: list | None = None,
-) -> None:
-    """Print tensor IO and optimization-profile shapes for an engine."""
+    allow_host_code: bool = False,
+) -> bool:
+    """Print tensor I/O and profile shapes, returning False if the engine cannot be opened.
+
+    Set allow_host_code only for a trusted plan that embeds executable code.
+    """
     plugin_file_list = plugin_file_list or []
 
     if engine is None:
-        with open(trt_file, "rb") as f:
-            engine_bytes = f.read()
+        try:
+            engine_bytes = Path(trt_file).read_bytes()
+        except OSError as error:
+            print(f"Failed to read TensorRT plan {trt_file}: {error}")
+            return False
 
         logger = trt.Logger(trt.Logger.Severity.ERROR)
         # Load TenorRT native and customer's plugins
@@ -95,13 +102,20 @@ def print_engine_io_information(
             if plugin_file.exists():
                 ctypes.cdll.LoadLibrary(plugin_file)
         runtime = trt.Runtime(logger)
+        runtime.engine_host_code_allowed = allow_host_code
         try:
             engine = runtime.deserialize_cuda_engine(engine_bytes)
-        except RuntimeError:
-            print("Failed loading engine, `print_engine_io_information()` is only supported when TRT version of engine and runtime is the same.")
-            return
+        except RuntimeError as error:
+            print(f"TensorRT could not deserialize {trt_file}: {error}")
+            return False
+        if engine is None:
+            print(f"TensorRT could not deserialize {trt_file}. See the TensorRT error above.")
+            return False
 
     context = engine.create_execution_context(trt.ExecutionContextAllocationStrategy.USER_MANAGED)
+    if context is None:
+        print(f"TensorRT could not create an execution context for engine {engine.name!r}.")
+        return False
 
     tensor_name_list = [engine.get_tensor_name(i) for i in range(engine.num_io_tensors)]
     n_optimization_profile = engine.num_optimization_profiles
@@ -169,7 +183,7 @@ def print_engine_io_information(
             info += f"{str(tensor['profile_list'][i][2]):^{max_shape_width}}|"
             print(info)
         print(f"{'='*(max_name_width + max_shape_width * 3 + 4)}")
-    return
+    return True
 
 def print_context_io_information(context: trt.IExecutionContext = None, ) -> None:
     """Print input/output tensor shapes currently bound in an execution context."""

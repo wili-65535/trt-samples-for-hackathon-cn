@@ -7,3 +7,5 @@
 ```bash
 python3 main.py
 ```
+
++ [DequantizeLayout](DequantizeLayout/README.md) verifies the blocked INT4 weight layout before and after a ModelOpt graph rewrite.

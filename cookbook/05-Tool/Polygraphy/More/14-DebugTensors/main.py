@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Reading an intermediate tensor without turning it into an engine output.
 
 `MarkDebug` marks tensors in the network; at run time a `trt.IDebugListener` is

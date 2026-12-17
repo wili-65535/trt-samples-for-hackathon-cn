@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Find the layers an FP16 engine should keep in FP32, one layer at a time.
 
 `FP16Tuning` lives in `tensorrt_cookbook/utils_class.py`; what is here is the two ways of feeding it

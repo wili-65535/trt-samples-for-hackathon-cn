@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Comparing one model across backends, and picking a comparison that means something.
 
 `Comparator.run` executes several runners on the same synthetic inputs;

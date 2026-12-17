@@ -1,34 +1,34 @@
 [TensorRT-Cookbook] Version: 2.0.0
 ============================== Start [case_partition_scaling,(),{}]
     device: 110 SM, minSmPartitionSize=8, smCoscheduledAlignment=8
-    default stream (all 110 SM):   0.233 ms
-    green stream,  16 SM         :   1.046 ms  (4.50x of the whole GPU, SM ratio 6.88x)
-    green stream,  32 SM         :   0.549 ms  (2.36x of the whole GPU, SM ratio 3.44x)
-    green stream,  64 SM         :   0.300 ms  (1.29x of the whole GPU, SM ratio 1.72x)
-    green stream, 110 SM         :   0.233 ms  (1.00x of the whole GPU, SM ratio 1.00x)
+    default stream (all 110 SM):   0.239 ms
+    green stream,  16 SM         :   1.048 ms  (4.38x of the whole GPU, SM ratio 6.88x)
+    green stream,  32 SM         :   0.549 ms  (2.29x of the whole GPU, SM ratio 3.44x)
+    green stream,  64 SM         :   0.300 ms  (1.25x of the whole GPU, SM ratio 1.72x)
+    green stream, 110 SM         :   0.238 ms  (0.99x of the whole GPU, SM ratio 1.00x)
     -> a partition of every SM costs nothing, so the mechanism itself is free
 ============================== End   [case_partition_scaling]
 ============================== Start [case_noisy_neighbour,(),{}]
-    alone, default stream                     : median  0.035 ms, p95  0.038 ms
-    background job, both on default stream    : median  0.318 ms, p95  0.469 ms  ( 8.97x / 12.38x)
-    background job, green 32 SM / 78 SM        : median  0.066 ms, p95  0.081 ms  ( 1.85x /  2.14x)
+    alone, default stream                     : median  0.036 ms, p95  0.038 ms
+    background job, both on default stream    : median  0.036 ms, p95  0.301 ms  ( 1.00x /  7.91x)
+    background job, green 32 SM / 78 SM        : median  0.069 ms, p95  0.125 ms  ( 1.89x /  3.28x)
     -> this is the MIG experiment, without MIG: same process, no root, no restart
 ============================== End   [case_noisy_neighbour]
 ============================== Start [case_auxiliary_streams_escape_the_partition,(),{}]
     partitions: latency job 32 SM, background job 78 SM (disjoint)
-    background idle                              : median  0.061 ms, p95  0.066 ms
-    background on its partition, max_aux_streams=0      : median  0.066 ms ( 1.09x), p95  0.082 ms ( 1.23x)
-    background on its partition, max_aux_streams=4      : median  0.070 ms ( 1.15x), p95  0.086 ms ( 1.30x)
-    background on its partition, default (-1, TRT decides): median  0.070 ms ( 1.15x), p95  0.081 ms ( 1.21x)
+    background idle                              : median  0.061 ms, p95  0.063 ms
+    background on its partition, max_aux_streams=0      : median  0.066 ms ( 1.07x), p95  0.113 ms ( 1.79x)
+    background on its partition, max_aux_streams=4      : median  0.063 ms ( 1.02x), p95  0.109 ms ( 1.73x)
+    background on its partition, default (-1, TRT decides): median  0.070 ms ( 1.14x), p95  0.105 ms ( 1.66x)
     -> build with `max_aux_streams = 0` or the isolation is a p95 illusion
 ============================== End   [case_auxiliary_streams_escape_the_partition]
 ============================== Start [case_build_is_not_partition_aware,(),{}]
     primary context: cudaGetDeviceProperties.multiProcessorCount=110, cuCtxGetDevResource=110
     green context  : cudaGetDeviceProperties.multiProcessorCount=110, cuCtxGetDevResource=32
-    built on the whole GPU (1), run on 32 SM:   0.550 ms
-    built on the whole GPU (2), run on 32 SM:   0.557 ms
-    built inside the partition, run on 32 SM:   0.459 ms
-    build-to-build spread of two identical builds: 0.007 ms; partition effect: 0.092 ms
+    built on the whole GPU (1), run on 32 SM:   0.549 ms
+    built on the whole GPU (2), run on 32 SM:   0.541 ms
+    built inside the partition, run on 32 SM:   0.458 ms
+    build-to-build spread of two identical builds: 0.008 ms; partition effect: 0.083 ms
     -> the tactic search is empirical, so it adapts to the partition even though the reported
        device properties do not: build where you will run
 ============================== End   [case_build_is_not_partition_aware]

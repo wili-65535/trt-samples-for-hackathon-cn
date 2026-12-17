@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Change a network you did not build, at the last moment before it is compiled.
 
 `build_mnist_network_trt` is somebody else's builder as far as this example is concerned: it is

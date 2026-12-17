@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """The Tripy half of the example -- **this file runs inside the private virtual environment**.
 
 It cannot be imported by the cookbook's interpreter: `nvtripy` drags in its own `tensorrt-cu12`

@@ -87,3 +87,7 @@ Both failures are invisible if you only test with TensorRT, which parses the bro
 + [`../../06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT/`](../../06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT/README.md)
   — the sanctioned way to *produce* FP8 Q/DQ under TensorRT 11 strong typing.
 + [`../OnnxGraphSurgeon/`](../OnnxGraphSurgeon/README.md) — the general graph-rewriting toolbox.
+
+## 保留低精度常量字节
+
+`python3 low_precision_bytes.py` 单独演示 BF16 与 FP8 常量的字节经 ONNX GraphSurgeon 导入和导出后保持一致。运行 TensorRT 和 ONNX Runtime 并与 NumPy 核对，FP8 路径使用显式反量化。

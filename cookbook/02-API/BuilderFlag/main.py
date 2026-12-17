@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Every `trt.BuilderFlag`, and what it actually does to the build.
 
 `02-API/BuilderConfig` shows the *shape* of the flag API - `set_flag` / `get_flag` / `clear_flag` /

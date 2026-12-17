@@ -10,9 +10,9 @@
     view.dtype returns dtype('float32') and warns: Using NumPy data types in DeviceView/DeviceArray is deprecated and will be removed in Polygraphy 0.55.0.
 ============================== End   [case_owning_versus_borrowing]
 ============================== Start [case_feeding_the_runner_without_a_copy,(),{}]
-    our DeviceArray lives at        : 0x1aca000000
-    bound address after NumPy feed  : 0x1aca020800  -> runner's own buffer
-    bound address after view feed   : 0x1aca000000  -> ours (True)
+    our DeviceArray lives at        : 0x1bcc000000
+    bound address after NumPy feed  : 0x1bcc020800  -> runner's own buffer
+    bound address after view feed   : 0x1bcc000000  -> ours (True)
     outputs identical               : True
     a DeviceArray works as a feed too -- it is a DeviceView subclass
 ============================== End   [case_feeding_the_runner_without_a_copy]
@@ -27,31 +27,31 @@
 ============================== End   [case_keeping_outputs_on_the_device]
 ============================== Start [case_what_the_round_trip_actually_costs,(),{}]
     MNIST  3 KB (0.003 MB in)
-      host in, host out  :   0.284 ms
-      host in, device out:   0.232 ms
-      device in, host out:   0.254 ms
-      device in, dev out :   0.195 ms
-      staying on the device is  1.46x, saving 0.089 ms -- 31% of the round trip was copying
+      host in, host out  :   0.331 ms
+      host in, device out:   0.259 ms
+      device in, host out:   0.281 ms
+      device in, dev out :   0.206 ms
+      staying on the device is  1.60x, saving 0.125 ms -- 38% of the round trip was copying
     synthetic 25 MB (25.166 MB in)
-      host in, host out  :   2.965 ms
-      host in, device out:   1.237 ms
-      device in, host out:   1.879 ms
-      device in, dev out :   0.131 ms
-      staying on the device is 22.64x, saving 2.834 ms -- 96% of the round trip was copying
+      host in, host out  :   3.494 ms
+      host in, device out:   1.829 ms
+      device in, host out:   1.779 ms
+      device in, dev out :   0.143 ms
+      staying on the device is 24.43x, saving 3.351 ms -- 96% of the round trip was copying
 ============================== End   [case_what_the_round_trip_actually_costs]
 ============================== Start [case_a_view_does_not_keep_the_memory_alive,(),{}]
-    view of a live array at 0x1aca01fa00 reads [1.0, 1.0, 1.0, 1.0]
-    after free(): owner ptr is 0, the view still says 0x1aca01fa00
-    a fresh allocation landed at 0x1aca01fa00 -- same address: True
+    view of a live array at 0x1bcc01fa00 reads [1.0, 1.0, 1.0, 1.0]
+    after free(): owner ptr is 0, the view still says 0x1bcc01fa00
+    a fresh allocation landed at 0x1bcc01fa00 -- same address: True
     the stale view now reads [9.0, 9.0, 9.0, 9.0] and reports no error at all
     reading a view across resize(), in a child process: returncode -11 (-11 is SIGSEGV)
     stdout '', python-level traceback: False
 ============================== End   [case_a_view_does_not_keep_the_memory_alive]
 ============================== Start [case_the_stream_that_is_not_asynchronous,(),{}]
-    H2D 256 MB, pageable (numpy): copy_from returned after 17.663 ms, synchronized at 17.687 ms
-    H2D 256 MB, pinned   (torch): copy_from returned after  0.069 ms, synchronized at  5.731 ms
+    H2D 256 MB, pageable (numpy): copy_from returned after 27.475 ms, synchronized at 27.494 ms
+    H2D 256 MB, pinned   (torch): copy_from returned after  0.062 ms, synchronized at  4.824 ms
     D2H pageable (numpy): 100.0% of the data was there before synchronize(), 100.0% after
-    D2H pinned   (torch):  71.9% of the data was there before synchronize(), 100.0% after
+    D2H pinned   (torch):  85.2% of the data was there before synchronize(), 100.0% after
 ============================== End   [case_the_stream_that_is_not_asynchronous]
 
 Finish

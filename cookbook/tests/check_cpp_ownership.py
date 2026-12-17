@@ -15,6 +15,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Check that every C++ example deletes the TensorRT objects it owns.
 
 The cookbook deliberately does **not** use RAII wrappers in its C++ examples (that was tried and

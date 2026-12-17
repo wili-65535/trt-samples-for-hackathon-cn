@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Per-layer precision and per-tensor formats, against a strongly-typed network.
 
 Polygraphy has four network post-processing loaders in this area. On TensorRT 11

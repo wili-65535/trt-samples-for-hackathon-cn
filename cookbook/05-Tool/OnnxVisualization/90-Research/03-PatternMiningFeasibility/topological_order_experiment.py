@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Does a parallel branch break the "repeated substring of the topological order" trick?
 
 `graph_statistics.py` showed that a 6-layer TransformerEncoder flattens into a

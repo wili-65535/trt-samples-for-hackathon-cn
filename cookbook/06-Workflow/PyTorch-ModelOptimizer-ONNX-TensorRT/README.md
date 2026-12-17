@@ -114,7 +114,7 @@ with the exported graph and the TensorRT build.
 
 With ModelOptimizer 0.46.0 on the RTX PRO 5000, `data_max=1` kept four FP32 initializers versus
 zero at the high threshold. Both exports had two `Cast` nodes, which triggered the former assertion.
-See the [historical reference log](../../tests/output-sm100/06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT/log-main.py.log)
-and the [original SM120 run log](../../tests/output-sm120/06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT/log-main.py.log).
-The [replay on the same FP32 ONNX](../../tests/output-sm120/06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT/log-node-sensitivity.original-onnx.log)
-again produced two Casts at each threshold and passed the precision and graph checks.
+The replay on the same FP32 ONNX again produced two Casts at each threshold and passed the
+precision and graph checks.
+[B200 reference log](../../tests/output-sm100/06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT/log-main.py.log) ·
+[Latest SM120 test log](../../tests/output-sm120/06-Workflow/PyTorch-ModelOptimizer-ONNX-TensorRT/log-main.py.log)

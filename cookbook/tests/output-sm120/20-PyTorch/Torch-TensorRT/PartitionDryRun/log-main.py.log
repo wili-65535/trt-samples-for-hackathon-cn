@@ -1,0 +1,103 @@
+CUDA 13 is not currently supported for TRT-LLM plugins. Please install pytorch with CUDA 12.x support
+[12/17/2026-05:30:10] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1217 05:30:12.878000 671896 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:30:12.935000 671896 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:30:14.049000 671896 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:30:14.050000 671896 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:30:14.050000 671896 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:30:14.051000 671896 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:30:14.052000 671896 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:30:14.052000 671896 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:30:14.053000 671896 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:30:14.053000 671896 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:30:14.053000 671896 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:30:14.055000 671896 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:30:14.055000 671896 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:30:14.055000 671896 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:55: UserWarning: transformers 5.27.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+W1217 05:30:16.288000 671896 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 05:30:16.289000 671896 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:30:16.291000 671896 torch/_library/opaque_object.py:207] typ='reference' is deprecated, use typ='symbolic' instead
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt.dynamo._compiler:4 supported operations detected in subgraph containing 5 computational nodes. Skipping this subgraph, since min_block_size was detected to be 16
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+Torch-TensorRT 2.14.0a0
+
+++++++++++++++++++++++++++++++++++++++++++++++++++ Dry-Run Results for Graph ++++++++++++++++++++++++++++++++++++++++++++++++++
+
+The graph consists of 5 Total Operators, of which 4 operators are supported, 80.0% coverage
+
+The following ops are currently unsupported or excluded from conversion, and are listed with their op-count in the graph:
+ torch.ops.aten.sin.default: 1
+
+The following nodes are currently set to run in Torch:
+Node: torch.ops.aten.sin.default, with layer location: /sin
+Note: Some of the above nodes may be supported, but were not included in a TRT graph by the partitioner
+
+Compiled with: CompilationSettings(workspace_size=0, min_block_size=1, torch_executed_ops={<OpOverload(op='aten.sin', overload='default')>}, pass_through_build_failures=False, max_aux_streams=None, version_compatible=False, optimization_level=None, truncate_double=False, use_fast_partitioner=True, enable_experimental_decompositions=False, device=Device(type=DeviceType.GPU, gpu_id=0), require_full_compilation=False, disable_tf32=True, assume_dynamic_shape_support=False, sparse_weights=False, engine_capability=<EngineCapability.STANDARD: 1>, num_avg_timing_iters=1, dla_sram_size=1048576, dla_local_dram_size=1073741824, dla_global_dram_size=536870912, dryrun='/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/Torch-TensorRT/PartitionDryRun/output/min-block-1.txt', hardware_compatible=False, timing_cache_path='/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/Torch-TensorRT/PartitionDryRun/output/timing.cache', lazy_engine_init=False, cache_built_engines=False, reuse_cached_engines=False, use_fp32_acc=False, refit_identical_engine_weights=False, strip_engine_weights=False, immutable_weights=True, enable_weight_streaming=False, enable_cross_compile_for_windows=False, tiling_optimization_level='none', l2_limit_for_tiling=-1, use_distributed_mode_trace=False, offload_module_to_cpu=False, enable_autocast=False, autocast_low_precision_type=None, autocast_excluded_nodes=set(), autocast_excluded_ops=set(), autocast_max_output_threshold=512, autocast_max_depth_of_reduction=None, autocast_calibration_dataloader=None, enable_resource_partitioning=False, cpu_memory_budget=None, dynamically_allocate_resources=False, decompose_attention=False, attn_bias_is_causal=True, fallback_data_dependent_ops=False)
+
+  Graph Structure:
+
+   Inputs: List[Tensor: (4, 32)@float32]
+    ...
+    TRT Engine #1 - Submodule name: _run_on_acc_0
+     Engine Inputs: List[Tensor: (4, 32)@float32]
+     Number of Operators in Engine: 2
+     Engine Outputs: List[Tensor: (4, 32)@float32]
+    ...
+    TRT Engine #2 - Submodule name: _run_on_acc_2
+     Engine Inputs: List[Tensor: (4, 32)@float32]
+     Number of Operators in Engine: 2
+     Engine Outputs: List[Tensor: (4, 16)@float32]
+    ...
+   Outputs: List[Tensor: (4, 16)@float32]
+
+  ------------------------- Aggregate Stats -------------------------
+
+   Average Number of Operators per TRT Engine: 2.0
+   Most Operators in a TRT Engine: 2
+
+  ********** Recommendations **********
+
+   - For minimal graph segmentation, select min_block_size=2 which would generate 2 TRT engine(s)
+   - The current level of graph segmentation is equivalent to selecting min_block_size=2 which generates 2 TRT engine(s)
+min_block_size=1: proposed=2, built=2, PyTorch sin and numerical parity verified
+
+++++++++++++++++++++++++++++++++++++++++++++++++++ Dry-Run Results for Graph ++++++++++++++++++++++++++++++++++++++++++++++++++
+
+The graph consists of 5 Total Operators, of which 4 operators are supported, 80.0% coverage
+
+The following ops are currently unsupported or excluded from conversion, and are listed with their op-count in the graph:
+ torch.ops.aten.sin.default: 1
+
+The following nodes are currently set to run in Torch:
+Node: torch.ops.aten.linear.default, with layer location: first/linear
+Node: torch.ops.aten.relu.default, with layer location: /relu
+Node: torch.ops.aten.sin.default, with layer location: /sin
+Node: torch.ops.aten.linear.default, with layer location: last/linear_1
+Node: torch.ops.aten.relu.default, with layer location: /relu_1
+Note: Some of the above nodes may be supported, but were not included in a TRT graph by the partitioner
+
+Compiled with: CompilationSettings(workspace_size=0, min_block_size=16, torch_executed_ops={<OpOverload(op='aten.sin', overload='default')>}, pass_through_build_failures=False, max_aux_streams=None, version_compatible=False, optimization_level=None, truncate_double=False, use_fast_partitioner=True, enable_experimental_decompositions=False, device=Device(type=DeviceType.GPU, gpu_id=0), require_full_compilation=False, disable_tf32=True, assume_dynamic_shape_support=False, sparse_weights=False, engine_capability=<EngineCapability.STANDARD: 1>, num_avg_timing_iters=1, dla_sram_size=1048576, dla_local_dram_size=1073741824, dla_global_dram_size=536870912, dryrun='/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/Torch-TensorRT/PartitionDryRun/output/min-block-16.txt', hardware_compatible=False, timing_cache_path='/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/Torch-TensorRT/PartitionDryRun/output/timing.cache', lazy_engine_init=False, cache_built_engines=False, reuse_cached_engines=False, use_fp32_acc=False, refit_identical_engine_weights=False, strip_engine_weights=False, immutable_weights=True, enable_weight_streaming=False, enable_cross_compile_for_windows=False, tiling_optimization_level='none', l2_limit_for_tiling=-1, use_distributed_mode_trace=False, offload_module_to_cpu=False, enable_autocast=False, autocast_low_precision_type=None, autocast_excluded_nodes=set(), autocast_excluded_ops=set(), autocast_max_output_threshold=512, autocast_max_depth_of_reduction=None, autocast_calibration_dataloader=None, enable_resource_partitioning=False, cpu_memory_budget=None, dynamically_allocate_resources=False, decompose_attention=False, attn_bias_is_causal=True, fallback_data_dependent_ops=False)
+
+  Graph Structure:
+
+   Inputs: List[Tensor: (4, 32)@float32]
+    ...
+   Outputs: List[Tensor: (4, 16)@float32]
+
+  Aggregate stats not available since no TRT Engines were generated.
+min_block_size=16: proposed=0, built=0, PyTorch sin and numerical parity verified
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.

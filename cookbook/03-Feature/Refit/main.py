@@ -15,12 +15,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import argparse
 import hashlib
 import shutil
+import subprocess
+import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import tensorrt as trt
+import torch
 from cuda.bindings import runtime as cudart
 from tensorrt_cookbook import case_mark, cookbook_path, datatype_cast, parse_onnx, TRTWrapperV1, print_enumerated_members
 
@@ -309,7 +314,142 @@ def case_other_api():
     tw.setup(data)
     tw.infer()
 
-if __name__ == "__main__":
+ASYNC_WIDTH = 8
+
+
+def build_projection_plan(logger, name, matrix, *, strip=False):
+    wrapper = TRTWrapperV1(logger=logger)
+    wrapper.builder_config.set_flag(trt.BuilderFlag.REFIT)
+    wrapper.builder_config.clear_flag(trt.BuilderFlag.TF32)
+    if strip:
+        wrapper.builder_config.set_flag(trt.BuilderFlag.STRIP_PLAN)
+
+    network = wrapper.network
+    weights = trt.Weights(matrix)
+    kernel = network.add_constant(matrix.shape, weights).get_output(0)
+    assert network.set_weights_name(weights, name)
+    x = network.add_input("x", trt.float32, (1, matrix.shape[0]))
+    y = network.add_matrix_multiply(x, trt.MatrixOperation.NONE, kernel, trt.MatrixOperation.NONE).get_output(0)
+    y.name = "y"
+    assert wrapper.build([y])
+    return bytes(wrapper.engine_bytes)
+
+
+def check_async_device_refit(runtime, logger, plan, separate):
+    engine = runtime.deserialize_cuda_engine(plan)
+    assert engine is not None
+    context = engine.create_execution_context()
+    refitter = trt.Refitter(engine, logger)
+    producer = torch.cuda.Stream()
+    refit_stream = torch.cuda.Stream() if separate else producer
+    inference = torch.cuda.Stream() if separate else producer
+    x = torch.arange(1, ASYNC_WIDTH + 1, dtype=torch.float32, device="cuda")[None]
+    y = torch.empty_like(x)
+    identity = torch.eye(ASYNC_WIDTH, device="cuda")
+    staging = torch.empty_like(identity)
+    inference.wait_stream(torch.cuda.current_stream())
+    producer.wait_stream(torch.cuda.current_stream())
+    assert context.set_tensor_address("x", x.data_ptr())
+    assert context.set_tensor_address("y", y.data_ptr())
+    assert context.execute_async_v3(inference.cuda_stream)
+    inference.synchronize()
+    torch.testing.assert_close(y, x)
+    # The staging tensor remains alive until the refit and its reuse are done.
+    weights = trt.Weights(trt.float32, staging.data_ptr(), staging.numel())
+    assert refitter.set_named_weights("kernel", weights, trt.TensorLocation.DEVICE)
+    for scale in (2.0, 3.0):
+        with torch.cuda.stream(producer):
+            torch.mul(identity, scale, out=staging)
+            produced = producer.record_event()
+        refit_stream.wait_event(produced)
+        assert refitter.refit_cuda_engine_async(refit_stream.cuda_stream)
+        refitted = refit_stream.record_event()
+        # GPU staging storage may be reused after refit on its own stream.
+        with torch.cuda.stream(refit_stream):
+            staging.fill_(0)
+        inference.wait_event(refitted)
+        assert context.execute_async_v3(inference.cuda_stream)
+        inference.synchronize()
+        refit_stream.synchronize()
+        torch.testing.assert_close(y, x * scale)
+    print(f"{'cross-stream events' if separate else 'single stream'}: original and both refits verified; GPU staging reused")
+
+
+@case_mark
+def case_async_device_refit():
+    logger = trt.Logger(trt.Logger.WARNING)
+    runtime = trt.Runtime(logger)
+    plan = build_projection_plan(logger, "kernel", np.eye(ASYNC_WIDTH, dtype=np.float32))
+    check_async_device_refit(runtime, logger, plan, False)
+    check_async_device_refit(runtime, logger, plan, True)
+
+
+DETACHED_WIDTH = 128
+DETACHED_SHAPE = (DETACHED_WIDTH, DETACHED_WIDTH)
+DETACHED_NAME = "projection.weight"
+
+
+def checkpoint_weight(variant):
+    row, col = np.indices(DETACHED_SHAPE)
+    return np.ascontiguousarray(((row * 3 + col * 5 + variant) % 9 - 4).astype(np.float32))
+
+
+def check_detached_weights(plan, archive, variant):
+    wrapper = TRTWrapperV1(logger=trt.Logger.ERROR, trt_file=plan)
+    wrapper.runtime = trt.Runtime(wrapper.logger)
+    wrapper.engine = wrapper.runtime.deserialize_cuda_engine(wrapper.engine_bytes)
+    assert wrapper.engine is not None
+    refitter = trt.Refitter(wrapper.engine, wrapper.logger)
+    needed = set(refitter.get_all_weights())
+    assert needed == {DETACHED_NAME}, needed
+    with np.load(archive, allow_pickle=False) as supplied:
+        if set(supplied.files) != needed:
+            raise ValueError(f"Unexpected refit keys: need {sorted(needed)}, got {sorted(supplied.files)}")
+        array = np.ascontiguousarray(supplied[DETACHED_NAME])
+    prototype = refitter.get_weights_prototype(DETACHED_NAME)
+    if array.shape != DETACHED_SHAPE or array.dtype != trt.nptype(prototype.dtype) or array.size != prototype.size:
+        raise ValueError(f"Invalid shape or dtype for {DETACHED_NAME}: {array.shape}, {array.dtype}")
+    assert refitter.set_named_weights(DETACHED_NAME, trt.Weights(array))
+    assert not refitter.get_missing_weights()
+    assert refitter.refit_cuda_engine()
+    x = (np.arange(DETACHED_WIDTH, dtype=np.float32) % 7 - 3).reshape(1, DETACHED_WIDTH)
+    wrapper.setup({"x": x})
+    wrapper.infer(b_print_io=False)
+    result = wrapper.buffer["y"][0]
+    np.testing.assert_array_equal(result, x @ checkpoint_weight(variant))
+    np.testing.assert_raises(AssertionError, np.testing.assert_array_equal, result, x @ checkpoint_weight(1 - variant))
+    print(f"{archive.name}: detached weights restored and alternate checkpoint distinguished", flush=True)
+
+
+@case_mark
+def case_detached_weights():
+    with TemporaryDirectory(prefix="detached_refit_") as directory:
+        root = Path(directory)
+        plan = root / "stripped.plan"
+        logger = trt.Logger(trt.Logger.ERROR)
+        plan.write_bytes(build_projection_plan(logger, DETACHED_NAME, checkpoint_weight(0), strip=True))
+        print(f"Saved stripped plan: {plan.stat().st_size} B", flush=True)
+        child = [sys.executable, __file__, "--load", str(plan)]
+        for variant in (0, 1):
+            checkpoint = root / f"weights-{variant}.npz"
+            np.savez(checkpoint, **{DETACHED_NAME: checkpoint_weight(variant)})
+            subprocess.run([*child, str(checkpoint), str(variant)], check=True)
+        invalid = root / "wrong-name.npz"
+        np.savez(invalid, wrong=checkpoint_weight(0))
+        mismatch = subprocess.run([*child, str(invalid), "0"], capture_output=True, text=True)
+        assert mismatch.returncode != 0 and "Unexpected refit keys" in mismatch.stderr, mismatch.stderr
+        print("Mismatched checkpoint keys rejected before refit")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--load", nargs=3, metavar=("PLAN", "WEIGHTS", "VARIANT"), help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.load:
+        plan, archive, variant = args.load
+        check_detached_weights(Path(plan), Path(archive), int(variant))
+        return
+
     for trt_path in Path(".").glob("*/trt"):
         if trt_path.is_dir():
             shutil.rmtree(trt_path, ignore_errors=True)
@@ -321,6 +461,12 @@ if __name__ == "__main__":
     case_set_weights_gpu()
     case_from_onnx()
     case_refit_only_what_changed()
+    case_async_device_refit()
+    case_detached_weights()
     #case_other_api()
 
     print("Finish")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,25 @@
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+single TensorRT engine, full prefill and incremental decode
+prefill: profile=0, tokens=4, KV=4
+decode: profile=1, token=9, KV=5
+decode: profile=1, token=11, KV=6
+decode: profile=1, token=13, KV=7
+logits and K/V match eager full-sequence replay and ONNX Runtime
+two requests share a read-only prefix
+prefix miss: (2, 4, 6, 8), prefilled tokens=4
+prefix hit: (2, 4, 6, 8), skipped prefill tokens=4
+prefix miss: (2, 4, 6, 9), prefilled tokens=4
+processed=8, saved=4 prefill tokens; both continuations match full TensorRT replay
+greedy speculative verification and KV rollback
+accepted=3/3, target calls=1 (greedy=3), tokens and K/V verified
+accepted=1/3, target calls=3 (greedy=3), tokens and K/V verified
+accepted=0/3, target calls=4 (greedy=3), tokens and K/V verified
+JSON token grammar and KV catch-up
+catch_up=False, target calls=5, JSON={'value': True}
+catch_up=True, target calls=3, JSON={'value': True}
+Guided decoding: JSON, logits and KV match across both routes

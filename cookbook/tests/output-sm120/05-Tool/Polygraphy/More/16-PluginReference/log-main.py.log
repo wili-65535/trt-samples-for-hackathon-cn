@@ -1,7 +1,7 @@
 [TensorRT-Cookbook] Version: 2.0.0
 [!] Op: AddScalar does not have a reference implementation registered!
 [!] Op: Conv does not have a reference implementation registered!
-/work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/Polygraphy/More/16-PluginReference/main.py:226: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
+/work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/Polygraphy/More/16-PluginReference/main.py:227: DeprecationWarning: CompareFunc.simple is deprecated and will be removed in Polygraphy 0.60.0. Use SimpleCompareFunc instead.
   passed = bool(Comparator.compare_accuracy(results, compare_func=CompareFunc.simple(atol=1e-6)))
 [!] Op: Mul does not have a reference implementation registered!
 ============================== Start [case_the_registry_is_the_whole_story,(),{}]
@@ -30,7 +30,7 @@
     hard-coded 1.0, model attribute is 1.0 -> passes: True
 [E]         FAILED | Output: 'CustomOpModel-V-0-AddScalar-0' | Difference exceeds tolerance (rel=1e-05, abs=1e-06)
 [E]     FAILED | simple | Mismatched outputs: ['CustomOpModel-V-0-AddScalar-0']
-[E] Accuracy Summary | trt-runner-N2-12/10/26-08:35:35 vs. pluginref-runner-N4-12/10/26-08:35:35 | Passed: 0/1 iterations | Pass Rate: 0.00%
+[E] Accuracy Summary | trt-runner-N2-12/17/26-04:50:30 vs. pluginref-runner-N4-12/17/26-04:50:30 | Passed: 0/1 iterations | Pass Rate: 0.00%
     same reference, model attribute is 5.0 -> passes: False
     plugin says [5. 6. 7. 8.], reference says [1. 2. 3. 4.], max |diff| = 4.0
     the bug was in the reference the whole time -- the first comparison just could not see it

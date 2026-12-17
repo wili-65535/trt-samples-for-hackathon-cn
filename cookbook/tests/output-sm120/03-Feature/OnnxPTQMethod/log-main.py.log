@@ -6,24 +6,24 @@
 ============================== Start [case_calibration_method,(),{}]
     method        seconds    error on outlier input    error on typical input
     --------------------------------------------------------------------------
-2026-12-10 07:43:43,019 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:43:43,020 - [modelopt][onnx] - INFO - Quantization mode: int8
-2026-12-10 07:43:43,020 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:43:45,279 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
-[12/10/2026-07:43:45] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-2026-12-10 07:43:45,615 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
-2026-12-10 07:43:45,973 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
-2026-12-10 07:43:46,249 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
-2026-12-10 07:43:46,250 - [modelopt][onnx] - INFO - Duplicating shared constants
-2026-12-10 07:43:46,287 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
-2026-12-10 07:43:46,427 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
-2026-12-10 07:43:46,463 - [modelopt][onnx] - INFO - No MHA partitions found in the model
-2026-12-10 07:43:46,464 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
-2026-12-10 07:43:46,540 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
-2026-12-10 07:43:46,582 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
-2026-12-10 07:43:46,582 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:46,583 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:46,618 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:13:13,914 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:13,914 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-17 04:13:13,914 - [modelopt][onnx] - INFO - Preprocessing the model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:14,101 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
+[12/17/2026-04:13:14] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+2026-12-17 04:13:14,359 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
+2026-12-17 04:13:14,428 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-17 04:13:14,488 - [modelopt][onnx] - INFO - Model is cloned to /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
+2026-12-17 04:13:14,489 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-17 04:13:14,492 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-17 04:13:14,502 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-17 04:13:14,507 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-17 04:13:14,507 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-17 04:13:14,516 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-17 04:13:14,528 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
+2026-12-17 04:13:14,528 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:14,528 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:14,529 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -31,11 +31,11 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:43:46,652 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:46,652 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:43:46,686 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:46,721 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:46,756 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:13:14,529 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:14,529 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:13:14,530 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:14,530 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:14,530 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -43,24 +43,24 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:43:46,790 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:46,790 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-[1;31m2026-12-10 07:43:46.825862738 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+2026-12-17 04:13:14,531 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:14,531 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+[1;31m2026-12-17 04:13:14.531555605 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
 [m
-[1;31m2026-12-10 07:43:46.868129657 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[1;31m2026-12-17 04:13:14.539353855 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
 [m
-[0;93m2026-12-10 07:43:46.896581530 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+[0;93m2026-12-17 04:13:14.539374089 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
 *************** EP Error ***************
 EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
  when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
 Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
 ****************************************
-2026-12-10 07:43:46,900 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
-2026-12-10 07:43:46,931 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
-2026-12-10 07:43:46,966 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
-2026-12-10 07:43:46,966 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:47,000 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:47,035 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:13:14,546 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-17 04:13:14,546 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-17 04:13:14,546 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-17 04:13:14,546 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:14,547 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:14,548 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -68,11 +68,11 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:43:47,069 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:47,069 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:43:47,104 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:47,139 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:47,174 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:13:14,548 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:14,548 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:13:14,549 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:14,549 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:14,549 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -80,365 +80,99 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:43:47,208 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Quantizable op types: ['Gemm', 'Conv', 'MaxPool']
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Finding nodes to quantize
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Building non-residual Add input map
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Classifying partition nodes
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 4
-2026-12-10 07:43:47,243 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
-2026-12-10 07:43:47,244 - [modelopt][onnx] - INFO - Starting static quantization
-[1;31m2026-12-10 07:43:47.342078768 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Quantizable op types: ['MaxPool', 'Conv', 'Gemm']
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-17 04:13:14,550 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-17 04:13:14,551 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-17 04:13:14,551 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-17 04:13:14,551 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
+2026-12-17 04:13:14,551 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
+2026-12-17 04:13:14,552 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
+2026-12-17 04:13:14,552 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 4
+2026-12-17 04:13:14,552 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-17 04:13:14,554 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-17 04:13:14.621347462 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
 [m
-[1;31m2026-12-10 07:43:47.343655803 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[1;31m2026-12-17 04:13:14.627036706 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
 [m
-[0;93m2026-12-10 07:43:47.377143428 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+[0;93m2026-12-17 04:13:14.627057049 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
 *************** EP Error ***************
 EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
  when using [('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'}), 'TensorrtExecutionProvider']
 Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
 ****************************************
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 6379.86it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 5279.65it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9288.24it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7208.48it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10017.10it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7750.83it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9747.72it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10003.45it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10219.33it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10415.09it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10538.45it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10418.78it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10470.80it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10180.35it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10400.33it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10334.43it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10338.07it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10426.18it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 10478.28it/s]
-Finding optimal threshold for each tensor using 'entropy' algorithm ...
-Number of tensors : 7
-Number of histogram bins : 128 (The number may increase depends on the data it collects)
-Number of quantized bins : 128
-2026-12-10 07:43:47,451 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
-2026-12-10 07:43:47,458 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
-2026-12-10 07:43:47,460 - [modelopt][onnx] - INFO - Quantization completed successfully in 0.9623763561248779 seconds
-2026-12-10 07:43:47,461 - [modelopt][onnx] - INFO - Total number of nodes: 24
-2026-12-10 07:43:47,461 - [modelopt][onnx] - INFO - Total number of quantized nodes: 4
-2026-12-10 07:43:47,714 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-int8-entropy.onnx
-2026-12-10 07:43:47,714 - [modelopt][onnx] - INFO - Cleaning up intermediate files
-2026-12-10 07:43:47,785 - [modelopt][onnx] - INFO - Validating quantized model
-2026-12-10 07:43:47,941 - [modelopt][onnx] - INFO - Quantization process completed
-    entropy           4.9                   21.89%                     6.04%
-2026-12-10 07:43:48,030 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:43:48,030 - [modelopt][onnx] - INFO - Quantization mode: int8
-2026-12-10 07:43:48,030 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:43:50,287 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
-[12/10/2026-07:43:50] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-2026-12-10 07:43:50,360 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
-2026-12-10 07:43:50,625 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
-2026-12-10 07:43:50,872 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
-2026-12-10 07:43:50,873 - [modelopt][onnx] - INFO - Duplicating shared constants
-2026-12-10 07:43:50,909 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
-2026-12-10 07:43:51,049 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
-2026-12-10 07:43:51,086 - [modelopt][onnx] - INFO - No MHA partitions found in the model
-2026-12-10 07:43:51,086 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: max
-2026-12-10 07:43:51,157 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
-2026-12-10 07:43:51,200 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
-2026-12-10 07:43:51,200 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:51,200 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:51,235 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:51,270 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:51,304 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:43:51,339 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:51,339 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:51,374 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:51,408 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:51,443 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-[1;31m2026-12-10 07:43:51.478317656 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
-[m
-[1;31m2026-12-10 07:43:51.519067900 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
-[m
-[0;93m2026-12-10 07:43:51.547169507 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
-*************** EP Error ***************
-EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
- when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
-****************************************
-2026-12-10 07:43:51,551 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
-2026-12-10 07:43:51,582 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
-2026-12-10 07:43:51,616 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
-2026-12-10 07:43:51,651 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:51,686 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:51,721 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:51,755 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:51,790 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:43:51,824 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:51,824 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:51,859 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:51,893 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:51,928 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-2026-12-10 07:43:51,963 - [modelopt][onnx] - INFO - Quantizable op types: ['Gemm', 'Conv', 'MaxPool']
-2026-12-10 07:43:51,997 - [modelopt][onnx] - INFO - Finding nodes to quantize
-2026-12-10 07:43:52,032 - [modelopt][onnx] - INFO - Building non-residual Add input map
-2026-12-10 07:43:52,032 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
-2026-12-10 07:43:52,067 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
-2026-12-10 07:43:52,102 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
-2026-12-10 07:43:52,136 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
-2026-12-10 07:43:52,171 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
-2026-12-10 07:43:52,206 - [modelopt][onnx] - INFO - Classifying partition nodes
-2026-12-10 07:43:52,240 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
-2026-12-10 07:43:52,275 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
-2026-12-10 07:43:52,309 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
-2026-12-10 07:43:52,344 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
-2026-12-10 07:43:52,378 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
-2026-12-10 07:43:52,413 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 4
-2026-12-10 07:43:52,413 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
-2026-12-10 07:43:52,448 - [modelopt][onnx] - INFO - Starting static quantization
-[1;31m2026-12-10 07:43:52.582697457 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
-[m
-[1;31m2026-12-10 07:43:52.584669568 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
-[m
-[0;93m2026-12-10 07:43:52.617732576 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
-*************** EP Error ***************
-EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
- when using [('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'}), 'TensorrtExecutionProvider']
-Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
-****************************************
-2026-12-10 07:43:52,641 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
-2026-12-10 07:43:52,659 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
-2026-12-10 07:43:52,689 - [modelopt][onnx] - INFO - Quantization completed successfully in 1.5680558681488037 seconds
-2026-12-10 07:43:52,722 - [modelopt][onnx] - INFO - Total number of nodes: 24
-2026-12-10 07:43:52,756 - [modelopt][onnx] - INFO - Total number of quantized nodes: 4
-2026-12-10 07:43:52,946 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-int8-max.onnx
-2026-12-10 07:43:52,947 - [modelopt][onnx] - INFO - Cleaning up intermediate files
-2026-12-10 07:43:53,017 - [modelopt][onnx] - INFO - Validating quantized model
-2026-12-10 07:43:53,174 - [modelopt][onnx] - INFO - Quantization process completed
-    max               5.1                    5.44%                     5.68%
-============================== End   [case_calibration_method]
-============================== Start [case_per_node_calibration,(),{}]
-2026-12-10 07:43:53,261 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:43:53,261 - [modelopt][onnx] - INFO - Quantization mode: int8
-2026-12-10 07:43:53,261 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:43:55,474 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
-[12/10/2026-07:43:55] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-2026-12-10 07:43:55,513 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
-2026-12-10 07:43:55,809 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
-2026-12-10 07:43:56,082 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
-2026-12-10 07:43:56,083 - [modelopt][onnx] - INFO - Duplicating shared constants
-2026-12-10 07:43:56,119 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
-2026-12-10 07:43:56,260 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
-2026-12-10 07:43:56,297 - [modelopt][onnx] - INFO - No MHA partitions found in the model
-2026-12-10 07:43:56,297 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
-2026-12-10 07:43:56,370 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
-2026-12-10 07:43:56,413 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
-2026-12-10 07:43:56,413 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:56,413 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:56,448 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:56,482 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:56,482 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:43:56,517 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:56,517 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:56,552 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:56,586 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:56,586 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-[1;31m2026-12-10 07:43:56.621713260 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
-[m
-[1;31m2026-12-10 07:43:56.662275946 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
-[m
-[0;93m2026-12-10 07:43:56.691039546 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
-*************** EP Error ***************
-EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
- when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
-****************************************
-2026-12-10 07:43:56,695 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
-2026-12-10 07:43:56,725 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
-2026-12-10 07:43:56,760 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
-2026-12-10 07:43:56,760 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:56,795 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:56,829 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:56,864 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:56,864 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:43:56,898 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:43:56,899 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:43:56,934 - [modelopt][onnx] - WARNING - preload_dlls() output:
-Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
-Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
-Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
-Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
-Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
-Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
-
-2026-12-10 07:43:56,968 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:43:56,968 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-2026-12-10 07:43:56,968 - [modelopt][onnx] - INFO - Quantizable op types: ['Gemm', 'Conv', 'MaxPool']
-2026-12-10 07:43:57,003 - [modelopt][onnx] - INFO - Finding nodes to quantize
-2026-12-10 07:43:57,003 - [modelopt][onnx] - INFO - Building non-residual Add input map
-2026-12-10 07:43:57,003 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
-2026-12-10 07:43:57,037 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
-2026-12-10 07:43:57,072 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
-2026-12-10 07:43:57,107 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
-2026-12-10 07:43:57,107 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
-2026-12-10 07:43:57,142 - [modelopt][onnx] - INFO - Classifying partition nodes
-2026-12-10 07:43:57,177 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
-2026-12-10 07:43:57,211 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
-2026-12-10 07:43:57,246 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
-2026-12-10 07:43:57,246 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
-2026-12-10 07:43:57,281 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
-2026-12-10 07:43:57,315 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 4
-2026-12-10 07:43:57,350 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
-2026-12-10 07:43:57,351 - [modelopt][onnx] - INFO - Starting static quantization
-[1;31m2026-12-10 07:43:57.494832080 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
-[m
-[1;31m2026-12-10 07:43:57.496491414 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
-[m
-[0;93m2026-12-10 07:43:57.529580102 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
-*************** EP Error ***************
-EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
- when using [('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'}), 'TensorrtExecutionProvider']
-Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
-****************************************
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 6407.71it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9229.84it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7952.36it/s]
 Collecting tensor data and making histogram ...
   0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7669.83it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9731.56it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7856.60it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7722.29it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7537.90it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9715.46it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 8021.89it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9434.49it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7180.27it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9619.96it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7570.95it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9689.81it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 5515.71it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9760.68it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7812.70it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 8348.06it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7312.61it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9203.80it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7643.88it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9563.56it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7518.60it/s]
 Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9449.67it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9789.97it/s]
-Collecting tensor data and making histogram ...
-  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 9744.48it/s]
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7641.89it/s]
 Finding optimal threshold for each tensor using 'entropy' algorithm ...
 Number of tensors : 7
 Number of histogram bins : 128 (The number may increase depends on the data it collects)
 Number of quantized bins : 128
-2026-12-10 07:43:59,045 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
-2026-12-10 07:43:59,049 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
-2026-12-10 07:43:59,082 - [modelopt][onnx] - INFO - Quantization completed successfully in 2.751197576522827 seconds
-2026-12-10 07:43:59,116 - [modelopt][onnx] - INFO - Total number of nodes: 24
-2026-12-10 07:43:59,150 - [modelopt][onnx] - INFO - Total number of quantized nodes: 4
-2026-12-10 07:43:59,404 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-int8-per_node_False.onnx
-2026-12-10 07:43:59,404 - [modelopt][onnx] - INFO - Cleaning up intermediate files
-2026-12-10 07:43:59,509 - [modelopt][onnx] - INFO - Validating quantized model
-2026-12-10 07:43:59,655 - [modelopt][onnx] - INFO - Quantization process completed
-    calibrate_per_node=False :    6.4 s, max abs diff 1.623e-02 (21.89%)
-2026-12-10 07:43:59,699 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:43:59,699 - [modelopt][onnx] - INFO - Quantization mode: int8
-2026-12-10 07:43:59,699 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:44:01,947 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
-[12/10/2026-07:44:02] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-2026-12-10 07:44:02,055 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
-2026-12-10 07:44:02,348 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
-2026-12-10 07:44:02,620 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
-2026-12-10 07:44:02,621 - [modelopt][onnx] - INFO - Duplicating shared constants
-2026-12-10 07:44:02,623 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
-2026-12-10 07:44:02,732 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
-2026-12-10 07:44:02,769 - [modelopt][onnx] - INFO - No MHA partitions found in the model
-2026-12-10 07:44:02,805 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
-2026-12-10 07:44:02,873 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
-2026-12-10 07:44:02,950 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
-2026-12-10 07:44:02,965 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
-2026-12-10 07:44:02,965 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
-2026-12-10 07:44:02,965 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:44:02,965 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:44:02,965 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:13:14,736 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-17 04:13:14,777 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-17 04:13:14,780 - [modelopt][onnx] - INFO - Quantization completed successfully in 0.27230405807495117 seconds
+2026-12-17 04:13:14,781 - [modelopt][onnx] - INFO - Total number of nodes: 24
+2026-12-17 04:13:14,781 - [modelopt][onnx] - INFO - Total number of quantized nodes: 4
+2026-12-17 04:13:14,813 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-int8-entropy.onnx
+2026-12-17 04:13:14,813 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-17 04:13:14,815 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-17 04:13:14,951 - [modelopt][onnx] - INFO - Quantization process completed
+    entropy           1.0                   21.89%                     6.04%
+2026-12-17 04:13:14,985 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:14,985 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-17 04:13:14,985 - [modelopt][onnx] - INFO - Preprocessing the model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:15,159 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
+[12/17/2026-04:13:15] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+2026-12-17 04:13:15,166 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
+2026-12-17 04:13:15,212 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-17 04:13:15,281 - [modelopt][onnx] - INFO - Model is cloned to /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
+2026-12-17 04:13:15,282 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-17 04:13:15,284 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-17 04:13:15,294 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-17 04:13:15,298 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-17 04:13:15,299 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: max
+2026-12-17 04:13:15,304 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-17 04:13:15,316 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
+2026-12-17 04:13:15,316 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:15,316 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:15,317 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -446,11 +180,11 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:44:03,000 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:44:03,000 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:44:03,035 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:44:03,035 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:44:03,069 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:13:15,317 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:15,317 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:13:15,317 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:15,317 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:15,318 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -458,66 +192,332 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:44:03,104 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:44:03,139 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-2026-12-10 07:44:03,173 - [modelopt][onnx] - INFO - Quantizable op types: ['Gemm', 'Conv', 'MaxPool']
-2026-12-10 07:44:03,208 - [modelopt][onnx] - INFO - Finding nodes to quantize
-2026-12-10 07:44:03,208 - [modelopt][onnx] - INFO - Building non-residual Add input map
-2026-12-10 07:44:03,243 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
-2026-12-10 07:44:03,243 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
-2026-12-10 07:44:03,277 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
-2026-12-10 07:44:03,277 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Classifying partition nodes
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Found 3 quantizable partition nodes and 0 quantizable KGEN heads
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 5
-2026-12-10 07:44:03,312 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
-2026-12-10 07:44:03,313 - [modelopt][onnx] - INFO - Starting static quantization
-[1;31m2026-12-10 07:44:03.413277477 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+2026-12-17 04:13:15,318 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:15,318 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+[1;31m2026-12-17 04:13:15.319088350 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
 [m
-[1;31m2026-12-10 07:44:03.414916461 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[1;31m2026-12-17 04:13:15.326802680 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
 [m
-[0;93m2026-12-10 07:44:03.447985669 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+[0;93m2026-12-17 04:13:15.326827909 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+2026-12-17 04:13:15,333 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-17 04:13:15,333 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-17 04:13:15,333 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-17 04:13:15,334 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:15,334 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:15,335 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:15,335 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:15,335 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:13:15,335 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:15,335 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:15,335 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:15,336 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:15,336 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+2026-12-17 04:13:15,336 - [modelopt][onnx] - INFO - Quantizable op types: ['MaxPool', 'Conv', 'Gemm']
+2026-12-17 04:13:15,336 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-17 04:13:15,336 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-17 04:13:15,337 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-17 04:13:15,337 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-17 04:13:15,337 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-17 04:13:15,337 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-17 04:13:15,337 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-17 04:13:15,338 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-17 04:13:15,338 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-17 04:13:15,338 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-17 04:13:15,339 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
+2026-12-17 04:13:15,339 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
+2026-12-17 04:13:15,339 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
+2026-12-17 04:13:15,339 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 4
+2026-12-17 04:13:15,339 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-17 04:13:15,341 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-17 04:13:15.413563553 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-17 04:13:15.420157841 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-17 04:13:15.420177726 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
 *************** EP Error ***************
 EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
  when using [('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'}), 'TensorrtExecutionProvider']
 Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
 ****************************************
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  8.26it/s] 17%|█▋        | 2/12 [00:00<00:01,  8.38it/s] 25%|██▌       | 3/12 [00:00<00:01,  8.53it/s] 33%|███▎      | 4/12 [00:00<00:00,  8.63it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.01it/s] 50%|█████     | 6/12 [00:00<00:00,  9.24it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.42it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.06it/s] 83%|████████▎ | 10/12 [00:01<00:00, 10.53it/s]100%|██████████| 12/12 [00:01<00:00, 11.81it/s]100%|██████████| 12/12 [00:01<00:00,  9.55it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  8.36it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.06it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.29it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.19it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.27it/s] 50%|█████     | 6/12 [00:00<00:00,  9.45it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.60it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.22it/s] 83%|████████▎ | 10/12 [00:01<00:00, 11.24it/s]100%|██████████| 12/12 [00:01<00:00, 12.34it/s]100%|██████████| 12/12 [00:01<00:00,  9.94it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.55it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.59it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.66it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.43it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.31it/s] 50%|█████     | 6/12 [00:00<00:00,  9.12it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.32it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.05it/s] 83%|████████▎ | 10/12 [00:01<00:00, 11.06it/s]100%|██████████| 12/12 [00:01<00:00, 12.31it/s]100%|██████████| 12/12 [00:01<00:00,  9.96it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.74it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.77it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.76it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.52it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.66it/s] 50%|█████     | 6/12 [00:00<00:00,  9.70it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.76it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.36it/s] 83%|████████▎ | 10/12 [00:00<00:00, 11.31it/s]100%|██████████| 12/12 [00:01<00:00, 12.36it/s]100%|██████████| 12/12 [00:01<00:00, 10.16it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.76it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.12it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.18it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.32it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.46it/s] 50%|█████     | 6/12 [00:00<00:00,  9.51it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.49it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.10it/s] 83%|████████▎ | 10/12 [00:00<00:00, 11.09it/s]100%|██████████| 12/12 [00:01<00:00, 12.29it/s]100%|██████████| 12/12 [00:01<00:00,  9.96it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  8.84it/s] 17%|█▋        | 2/12 [00:00<00:01,  8.50it/s] 25%|██▌       | 3/12 [00:00<00:01,  8.91it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.19it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.16it/s] 50%|█████     | 6/12 [00:00<00:00,  9.38it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.47it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.05it/s] 83%|████████▎ | 10/12 [00:01<00:00, 10.88it/s]100%|██████████| 12/12 [00:01<00:00, 11.81it/s]100%|██████████| 12/12 [00:01<00:00,  9.69it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.64it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.76it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.79it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.77it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.23it/s] 50%|█████     | 6/12 [00:00<00:00,  9.11it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.21it/s] 67%|██████▋   | 8/12 [00:00<00:00,  8.94it/s] 83%|████████▎ | 10/12 [00:01<00:00, 10.94it/s]100%|██████████| 12/12 [00:01<00:00, 12.12it/s]100%|██████████| 12/12 [00:01<00:00,  9.92it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.83it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.85it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.71it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.70it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.72it/s] 50%|█████     | 6/12 [00:00<00:00,  9.34it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.44it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.12it/s] 83%|████████▎ | 10/12 [00:00<00:00, 11.11it/s]100%|██████████| 12/12 [00:01<00:00, 12.34it/s]100%|██████████| 12/12 [00:01<00:00, 10.09it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.78it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.79it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.79it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.73it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.77it/s] 50%|█████     | 6/12 [00:00<00:00,  9.78it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.55it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.19it/s] 83%|████████▎ | 10/12 [00:00<00:00, 10.97it/s]100%|██████████| 12/12 [00:01<00:00, 11.24it/s]100%|██████████| 12/12 [00:01<00:00,  9.80it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.74it/s] 17%|█▋        | 2/12 [00:00<00:01,  8.62it/s] 25%|██▌       | 3/12 [00:00<00:01,  8.99it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.25it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.43it/s] 50%|█████     | 6/12 [00:00<00:00,  9.54it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.64it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.25it/s] 83%|████████▎ | 10/12 [00:00<00:00, 11.24it/s]100%|██████████| 12/12 [00:01<00:00, 12.40it/s]100%|██████████| 12/12 [00:01<00:00,  9.99it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.83it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.86it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.85it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.83it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.71it/s] 50%|█████     | 6/12 [00:00<00:00,  9.63it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.64it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.24it/s] 83%|████████▎ | 10/12 [00:00<00:00, 11.06it/s]100%|██████████| 12/12 [00:01<00:00, 11.96it/s]100%|██████████| 12/12 [00:01<00:00, 10.02it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  8.24it/s] 17%|█▋        | 2/12 [00:00<00:01,  8.17it/s] 25%|██▌       | 3/12 [00:00<00:01,  8.26it/s] 33%|███▎      | 4/12 [00:00<00:00,  8.75it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.05it/s] 50%|█████     | 6/12 [00:00<00:00,  9.18it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.35it/s] 67%|██████▋   | 8/12 [00:00<00:00,  8.94it/s] 83%|████████▎ | 10/12 [00:01<00:00, 10.93it/s]100%|██████████| 12/12 [00:01<00:00, 12.17it/s]100%|██████████| 12/12 [00:01<00:00,  9.63it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.55it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.65it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.74it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.78it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.39it/s] 50%|█████     | 6/12 [00:00<00:00,  9.37it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.50it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.06it/s] 83%|████████▎ | 10/12 [00:00<00:00, 10.99it/s]100%|██████████| 12/12 [00:01<00:00, 12.27it/s]100%|██████████| 12/12 [00:01<00:00, 10.01it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.57it/s] 17%|█▋        | 2/12 [00:00<00:01,  8.99it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.27it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.41it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.50it/s] 50%|█████     | 6/12 [00:00<00:00,  9.48it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.59it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.15it/s] 83%|████████▎ | 10/12 [00:00<00:00, 11.13it/s]100%|██████████| 12/12 [00:01<00:00, 12.33it/s]100%|██████████| 12/12 [00:01<00:00, 10.00it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  8.53it/s] 17%|█▋        | 2/12 [00:00<00:01,  8.56it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.05it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.32it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.46it/s] 50%|█████     | 6/12 [00:00<00:00,  9.58it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.55it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.12it/s] 83%|████████▎ | 10/12 [00:01<00:00, 11.12it/s]100%|██████████| 12/12 [00:01<00:00, 12.27it/s]100%|██████████| 12/12 [00:01<00:00,  9.91it/s]
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.74it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.82it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.78it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.70it/s] 50%|█████     | 6/12 [00:00<00:00,  9.75it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.76it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.28it/s] 83%|████████▎ | 10/12 [00:00<00:00, 10.96it/s]100%|██████████| 12/12 [00:01<00:00, 11.87it/s]100%|██████████| 12/12 [00:01<00:00,  9.99it/s]
+2026-12-17 04:13:15,473 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-17 04:13:15,515 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-17 04:13:15,518 - [modelopt][onnx] - INFO - Quantization completed successfully in 0.21872639656066895 seconds
+2026-12-17 04:13:15,519 - [modelopt][onnx] - INFO - Total number of nodes: 24
+2026-12-17 04:13:15,519 - [modelopt][onnx] - INFO - Total number of quantized nodes: 4
+2026-12-17 04:13:15,550 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-int8-max.onnx
+2026-12-17 04:13:15,550 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-17 04:13:15,553 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-17 04:13:15,669 - [modelopt][onnx] - INFO - Quantization process completed
+    max               0.7                    5.44%                     5.68%
+============================== End   [case_calibration_method]
+============================== Start [case_per_node_calibration,(),{}]
+2026-12-17 04:13:15,701 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:15,701 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-17 04:13:15,701 - [modelopt][onnx] - INFO - Preprocessing the model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:15,872 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
+[12/17/2026-04:13:15] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+2026-12-17 04:13:15,879 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
+2026-12-17 04:13:15,919 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-17 04:13:15,986 - [modelopt][onnx] - INFO - Model is cloned to /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
+2026-12-17 04:13:15,987 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-17 04:13:15,990 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-17 04:13:16,000 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-17 04:13:16,005 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-17 04:13:16,005 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-17 04:13:16,010 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-17 04:13:16,022 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
+2026-12-17 04:13:16,022 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:16,022 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:16,023 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:16,023 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:16,023 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:13:16,023 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:16,023 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:16,024 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:16,024 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:16,024 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+[1;31m2026-12-17 04:13:16.025004587 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-17 04:13:16.032477068 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-17 04:13:16.032496987 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+2026-12-17 04:13:16,038 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-17 04:13:16,038 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-17 04:13:16,039 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-17 04:13:16,039 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:16,039 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:16,040 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:16,040 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:16,040 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:13:16,040 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:16,041 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:16,042 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:16,042 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:16,042 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+2026-12-17 04:13:16,042 - [modelopt][onnx] - INFO - Quantizable op types: ['MaxPool', 'Conv', 'Gemm']
+2026-12-17 04:13:16,043 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-17 04:13:16,043 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-17 04:13:16,043 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-17 04:13:16,043 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-17 04:13:16,043 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-17 04:13:16,043 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-17 04:13:16,043 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-17 04:13:16,044 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-17 04:13:16,044 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-17 04:13:16,044 - [modelopt][onnx] - INFO - Found 2 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-17 04:13:16,045 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
+2026-12-17 04:13:16,045 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
+2026-12-17 04:13:16,045 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
+2026-12-17 04:13:16,045 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 4
+2026-12-17 04:13:16,045 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-17 04:13:16,047 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-17 04:13:16.120662714 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-17 04:13:16.125626533 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-17 04:13:16.125647066 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using [('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'}), 'TensorrtExecutionProvider']
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 5869.68it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7285.39it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7871.35it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7679.87it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7687.91it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7584.64it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7796.10it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7432.94it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7594.45it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7584.64it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7748.78it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7247.62it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7781.64it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7750.83it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7466.97it/s]
+Collecting tensor data and making histogram ...
+  0%|          | 0/7 [00:00<?, ?it/s]100%|██████████| 7/7 [00:00<00:00, 7563.14it/s]
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 7
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+2026-12-17 04:13:16,240 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-17 04:13:16,287 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-17 04:13:16,290 - [modelopt][onnx] - INFO - Quantization completed successfully in 0.2845194339752197 seconds
+2026-12-17 04:13:16,291 - [modelopt][onnx] - INFO - Total number of nodes: 24
+2026-12-17 04:13:16,291 - [modelopt][onnx] - INFO - Total number of quantized nodes: 4
+2026-12-17 04:13:16,325 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-int8-per_node_False.onnx
+2026-12-17 04:13:16,325 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-17 04:13:16,329 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-17 04:13:16,443 - [modelopt][onnx] - INFO - Quantization process completed
+    calibrate_per_node=False :    0.7 s, max abs diff 1.623e-02 (21.89%)
+2026-12-17 04:13:16,457 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:16,457 - [modelopt][onnx] - INFO - Quantization mode: int8
+2026-12-17 04:13:16,457 - [modelopt][onnx] - INFO - Preprocessing the model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:13:16,632 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
+[12/17/2026-04:13:16] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+2026-12-17 04:13:16,639 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
+2026-12-17 04:13:16,681 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-17 04:13:16,745 - [modelopt][onnx] - INFO - Model is cloned to /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-trained_opset19.onnx with opset_version 19
+2026-12-17 04:13:16,746 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-17 04:13:16,748 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-17 04:13:16,758 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int8 quantization
+2026-12-17 04:13:16,762 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-17 04:13:16,772 - [modelopt][onnx] - INFO - Starting INT8 quantization with method: entropy
+2026-12-17 04:13:16,784 - [modelopt][onnx] - INFO - Detecting GEMV patterns for TRT optimization
+2026-12-17 04:13:16,815 - [modelopt][onnx] - INFO - Scanning for unsupported Conv nodes for quantization
+2026-12-17 04:13:16,815 - [modelopt][onnx] - INFO - Found 0 unsupported Conv nodes for quantization
+2026-12-17 04:13:16,815 - [modelopt][onnx] - INFO - Configuring ORT for ModelOpt ONNX quantization
+2026-12-17 04:13:16,815 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:16,815 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:16,816 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:16,817 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:16,817 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:13:16,817 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:13:16,817 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:13:16,817 - [modelopt][onnx] - WARNING - preload_dlls() output:
+Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
+Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
+Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
+
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Quantizable op types: ['MaxPool', 'Conv', 'Gemm']
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Finding nodes to quantize
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Building non-residual Add input map
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Searching for patterns like MHA, LayerNorm, etc
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Found 0 layer norm partitions
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Found 0 MHA (QK_AV) Patterns
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Found 1 non-quantizable partitions
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Building KGEN/CASK targeted partitions
+2026-12-17 04:13:16,818 - [modelopt][onnx] - INFO - Classifying partition nodes
+2026-12-17 04:13:16,819 - [modelopt][onnx] - INFO - Found 0 Conv->LayerNorm patterns to quantize
+2026-12-17 04:13:16,819 - [modelopt][onnx] - INFO - Found 3 quantizable partition nodes and 0 quantizable KGEN heads
+2026-12-17 04:13:16,819 - [modelopt][onnx] - INFO - Finding quantizable nodes. Initial nodes to quantize: 4
+2026-12-17 04:13:16,819 - [modelopt][onnx] - INFO - Found 2 pooling/window ops
+2026-12-17 04:13:16,819 - [modelopt][onnx] - INFO - Total number of quantizable nodes: 6
+2026-12-17 04:13:16,819 - [modelopt][onnx] - INFO - Final number of nodes to quantize: 5
+2026-12-17 04:13:16,820 - [modelopt][onnx] - INFO - Finding concat eliminated tensors
+2026-12-17 04:13:16,822 - [modelopt][onnx] - INFO - Starting static quantization
+[1;31m2026-12-17 04:13:16.933279543 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+[m
+[1;31m2026-12-17 04:13:16.939511137 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[m
+[0;93m2026-12-17 04:13:16.939541112 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+*************** EP Error ***************
+EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
+ when using [('CPUExecutionProvider', {'arena_extend_strategy': 'kSameAsRequested'}), ('CUDAExecutionProvider', {'device_id': 0, 'arena_extend_strategy': 'kSameAsRequested'}), 'TensorrtExecutionProvider']
+Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
+****************************************
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.18it/s] 17%|█▋        | 2/12 [00:00<00:03,  2.97it/s] 25%|██▌       | 3/12 [00:01<00:03,  2.83it/s] 33%|███▎      | 4/12 [00:01<00:02,  2.91it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.01it/s] 50%|█████     | 6/12 [00:02<00:02,  2.94it/s] 58%|█████▊    | 7/12 [00:02<00:01,  2.98it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.09it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.55it/s] 83%|████████▎ | 10/12 [00:03<00:00,  3.97it/s] 92%|█████████▏| 11/12 [00:03<00:00,  4.30it/s]100%|██████████| 12/12 [00:03<00:00,  4.62it/s]100%|██████████| 12/12 [00:03<00:00,  3.31it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  2.75it/s] 17%|█▋        | 2/12 [00:00<00:03,  2.94it/s] 25%|██▌       | 3/12 [00:01<00:03,  2.91it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.04it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.21it/s] 50%|█████     | 6/12 [00:01<00:01,  3.32it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.21it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.21it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.67it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.04it/s] 92%|█████████▏| 11/12 [00:03<00:00,  4.34it/s]100%|██████████| 12/12 [00:03<00:00,  4.59it/s]100%|██████████| 12/12 [00:03<00:00,  3.43it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.54it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.56it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.57it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.53it/s] 42%|████▏     | 5/12 [00:01<00:01,  3.55it/s] 50%|█████     | 6/12 [00:01<00:01,  3.56it/s] 58%|█████▊    | 7/12 [00:01<00:01,  3.55it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.50it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.92it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.00it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.12it/s]100%|██████████| 12/12 [00:03<00:00,  4.24it/s]100%|██████████| 12/12 [00:03<00:00,  3.59it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:02,  3.68it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.71it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.65it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.63it/s] 42%|████▏     | 5/12 [00:01<00:01,  3.63it/s] 50%|█████     | 6/12 [00:01<00:01,  3.55it/s] 58%|█████▊    | 7/12 [00:01<00:01,  3.51it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.44it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.89it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.25it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.54it/s]100%|██████████| 12/12 [00:02<00:00,  4.79it/s]100%|██████████| 12/12 [00:03<00:00,  3.77it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.67it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.61it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.53it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.45it/s] 42%|████▏     | 5/12 [00:01<00:02,  2.98it/s] 50%|█████     | 6/12 [00:01<00:02,  2.99it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.09it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.02it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.46it/s] 83%|████████▎ | 10/12 [00:02<00:00,  3.67it/s] 92%|█████████▏| 11/12 [00:03<00:00,  3.86it/s]100%|██████████| 12/12 [00:03<00:00,  4.01it/s]100%|██████████| 12/12 [00:03<00:00,  3.29it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.21it/s] 17%|█▋        | 2/12 [00:00<00:03,  3.11it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.00it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.15it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.35it/s] 50%|█████     | 6/12 [00:01<00:01,  3.45it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.51it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.47it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.91it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.25it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.49it/s]100%|██████████| 12/12 [00:03<00:00,  4.74it/s]100%|██████████| 12/12 [00:03<00:00,  3.62it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.43it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.50it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.58it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.57it/s] 42%|████▏     | 5/12 [00:01<00:01,  3.56it/s] 50%|█████     | 6/12 [00:01<00:01,  3.53it/s] 58%|█████▊    | 7/12 [00:01<00:01,  3.53it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.48it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.85it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.19it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.48it/s]100%|██████████| 12/12 [00:03<00:00,  4.70it/s]100%|██████████| 12/12 [00:03<00:00,  3.72it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.61it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.56it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.50it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.45it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.21it/s] 50%|█████     | 6/12 [00:01<00:01,  3.19it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.08it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.05it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.51it/s] 83%|████████▎ | 10/12 [00:02<00:00,  3.96it/s] 92%|█████████▏| 11/12 [00:03<00:00,  4.36it/s]100%|██████████| 12/12 [00:03<00:00,  4.69it/s]100%|██████████| 12/12 [00:03<00:00,  3.52it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.56it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.58it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.58it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.25it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.21it/s] 50%|█████     | 6/12 [00:01<00:01,  3.25it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.29it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.25it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.69it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.09it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.34it/s]100%|██████████| 12/12 [00:03<00:00,  4.63it/s]100%|██████████| 12/12 [00:03<00:00,  3.51it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:04,  2.70it/s] 17%|█▋        | 2/12 [00:00<00:03,  2.94it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.15it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.06it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.05it/s] 50%|█████     | 6/12 [00:01<00:01,  3.13it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.20it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.11it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.53it/s] 83%|████████▎ | 10/12 [00:02<00:00,  3.90it/s] 92%|█████████▏| 11/12 [00:03<00:00,  4.24it/s]100%|██████████| 12/12 [00:03<00:00,  4.48it/s]100%|██████████| 12/12 [00:03<00:00,  3.36it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:02,  3.79it/s] 17%|█▋        | 2/12 [00:00<00:03,  3.19it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.23it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.37it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.46it/s] 50%|█████     | 6/12 [00:01<00:01,  3.50it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.51it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.46it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.75it/s] 83%|████████▎ | 10/12 [00:02<00:00,  3.84it/s] 92%|█████████▏| 11/12 [00:03<00:00,  3.91it/s]100%|██████████| 12/12 [00:03<00:00,  3.96it/s]100%|██████████| 12/12 [00:03<00:00,  3.41it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.66it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.64it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.63it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.65it/s] 42%|████▏     | 5/12 [00:01<00:01,  3.62it/s] 50%|█████     | 6/12 [00:01<00:01,  3.59it/s] 58%|█████▊    | 7/12 [00:01<00:01,  3.58it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.45it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.84it/s] 83%|████████▎ | 10/12 [00:02<00:00,  3.98it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.00it/s]100%|██████████| 12/12 [00:03<00:00,  4.02it/s]100%|██████████| 12/12 [00:03<00:00,  3.51it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.60it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.60it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.62it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.58it/s] 42%|████▏     | 5/12 [00:01<00:01,  3.63it/s] 50%|█████     | 6/12 [00:01<00:01,  3.61it/s] 58%|█████▊    | 7/12 [00:01<00:01,  3.62it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.46it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.84it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.27it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.60it/s]100%|██████████| 12/12 [00:02<00:00,  4.88it/s]100%|██████████| 12/12 [00:03<00:00,  3.79it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.62it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.62it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.46it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.47it/s] 42%|████▏     | 5/12 [00:01<00:01,  3.51it/s] 50%|█████     | 6/12 [00:01<00:01,  3.53it/s] 58%|█████▊    | 7/12 [00:01<00:01,  3.52it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.45it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.70it/s] 83%|████████▎ | 10/12 [00:02<00:00,  3.81it/s] 92%|█████████▏| 11/12 [00:03<00:00,  3.88it/s]100%|██████████| 12/12 [00:03<00:00,  3.93it/s]100%|██████████| 12/12 [00:03<00:00,  3.43it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:03,  3.58it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.53it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.31it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.42it/s] 42%|████▏     | 5/12 [00:01<00:01,  3.53it/s] 50%|█████     | 6/12 [00:01<00:01,  3.58it/s] 58%|█████▊    | 7/12 [00:01<00:01,  3.64it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.54it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.83it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.16it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.47it/s]100%|██████████| 12/12 [00:03<00:00,  4.73it/s]100%|██████████| 12/12 [00:03<00:00,  3.73it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:02,  3.76it/s] 17%|█▋        | 2/12 [00:00<00:02,  3.69it/s] 25%|██▌       | 3/12 [00:00<00:02,  3.32it/s] 33%|███▎      | 4/12 [00:01<00:02,  3.29it/s] 42%|████▏     | 5/12 [00:01<00:02,  3.38it/s] 50%|█████     | 6/12 [00:01<00:01,  3.12it/s] 58%|█████▊    | 7/12 [00:02<00:01,  3.16it/s] 67%|██████▋   | 8/12 [00:02<00:01,  3.23it/s] 75%|███████▌  | 9/12 [00:02<00:00,  3.69it/s] 83%|████████▎ | 10/12 [00:02<00:00,  4.09it/s] 92%|█████████▏| 11/12 [00:02<00:00,  4.39it/s]100%|██████████| 12/12 [00:03<00:00,  4.46it/s]100%|██████████| 12/12 [00:03<00:00,  3.46it/s]
 Finding optimal threshold for each tensor using 'entropy' algorithm ...
 Number of tensors : 9
 Number of histogram bins : 128 (The number may increase depends on the data it collects)
 Number of quantized bins : 128
-2026-12-10 07:44:23,634 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
-2026-12-10 07:44:23,638 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
-2026-12-10 07:44:23,671 - [modelopt][onnx] - INFO - Quantization completed successfully in 20.834619998931885 seconds
-2026-12-10 07:44:23,704 - [modelopt][onnx] - INFO - Total number of nodes: 28
-2026-12-10 07:44:23,738 - [modelopt][onnx] - INFO - Total number of quantized nodes: 5
-2026-12-10 07:44:23,992 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-int8-per_node_True.onnx
-2026-12-10 07:44:23,992 - [modelopt][onnx] - INFO - Cleaning up intermediate files
-2026-12-10 07:44:24,132 - [modelopt][onnx] - INFO - Validating quantized model
-2026-12-10 07:44:24,278 - [modelopt][onnx] - INFO - Quantization process completed
-    calibrate_per_node=True  :   24.6 s, max abs diff 1.618e-02 (21.82%)
-    bit-identical: False   accuracy drift: 0.07%   time ratio: 3.8x
+2026-12-17 04:14:13,244 - [modelopt][onnx] - INFO - Starting post-processing of quantized model
+2026-12-17 04:14:13,290 - [modelopt][onnx] - INFO - Deleting QDQ nodes from marked inputs to make certain operations fusible
+2026-12-17 04:14:13,293 - [modelopt][onnx] - INFO - Quantization completed successfully in 56.52182102203369 seconds
+2026-12-17 04:14:13,294 - [modelopt][onnx] - INFO - Total number of nodes: 28
+2026-12-17 04:14:13,295 - [modelopt][onnx] - INFO - Total number of quantized nodes: 5
+2026-12-17 04:14:13,333 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-int8-per_node_True.onnx
+2026-12-17 04:14:13,333 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-17 04:14:13,337 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-17 04:14:13,458 - [modelopt][onnx] - INFO - Quantization process completed
+    calibrate_per_node=True  :   57.0 s, max abs diff 1.618e-02 (21.82%)
+    bit-identical: False   accuracy drift: 0.07%   time ratio: 76.8x
     Per-node calibration is a way to fit a large model into memory, not a way to
     quantize it better -- and it is NOT free: the walk costs a large constant factor.
     The small residual drift is expected: collecting per node changes the order in
@@ -525,28 +525,28 @@ Number of quantized bins : 128
     Treat 'unchanged' as 'within a bin', not as 'bitwise equal'.
 ============================== End   [case_per_node_calibration]
 ============================== Start [case_int4_weight_only,(),{}]
-2026-12-10 07:44:24,321 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:44:24,321 - [modelopt][onnx] - INFO - Quantization mode: int4
-2026-12-10 07:44:24,321 - [modelopt][onnx] - INFO - Preprocessing the model /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
-2026-12-10 07:44:26,570 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
-[12/10/2026-07:44:26] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
-2026-12-10 07:44:26,607 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
-2026-12-10 07:44:26,872 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
-2026-12-10 07:44:27,100 - [modelopt][onnx] - INFO - Model is cloned to /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-trained_opset21.onnx with opset_version 21
-2026-12-10 07:44:27,100 - [modelopt][onnx] - INFO - Duplicating shared constants
-2026-12-10 07:44:27,137 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
-2026-12-10 07:44:27,277 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int4 quantization
-2026-12-10 07:44:27,314 - [modelopt][onnx] - INFO - No MHA partitions found in the model
-2026-12-10 07:44:27,314 - [modelopt][onnx] - INFO - Starting INT4 quantization with method: awq_clip
-2026-12-10 07:44:27,348 - [modelopt][onnx] - INFO - Using default block size: 128
-2026-12-10 07:44:27,383 - [modelopt][onnx] - INFO - Loading ONNX model from path: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-trained_opset21.onnx
-2026-12-10 07:44:27,455 - [modelopt][onnx] - INFO - Quantizing model using AWQ clip algorithm
-2026-12-10 07:44:27,455 - [modelopt][onnx] - INFO - Augmenting took 0.00043487548828125 seconds
-2026-12-10 07:44:27,500 - [modelopt][onnx] - INFO - Saving the model took 0.010167598724365234 seconds
-2026-12-10 07:44:27,525 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
-2026-12-10 07:44:27,525 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:44:27,560 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:44:27,594 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:14:13,475 - [modelopt][onnx] - INFO - Starting quantization process for model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:14:13,476 - [modelopt][onnx] - INFO - Quantization mode: int4
+2026-12-17 04:14:13,477 - [modelopt][onnx] - INFO - Preprocessing the model /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+2026-12-17 04:14:13,681 - [modelopt][onnx] - INFO - Model has dynamic inputs: ['x']
+[12/17/2026-04:14:13] [TRT] [W] ModelImporter.cpp:1047: Make sure output z has Int64 binding.
+2026-12-17 04:14:13,688 - [modelopt][onnx] - INFO - Found 0 custom layers and 29 tensors
+2026-12-17 04:14:13,738 - [modelopt][onnx] - INFO - No custom ops found. If that's not correct, please make sure that the 'tensorrt' python package is correctly installed and that the paths to 'libcudnn*.so' and TensorRT 'lib/' are in 'LD_LIBRARY_PATH'. If the custom op is not directly available as a plugin in TensorRT, please also make sure that the path to the compiled '.so' TensorRT plugin is also being given via the  '--trt_plugins' flag (requires TRT 10+).
+2026-12-17 04:14:13,794 - [modelopt][onnx] - INFO - Model is cloned to /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-trained_opset21.onnx with opset_version 21
+2026-12-17 04:14:13,795 - [modelopt][onnx] - INFO - Duplicating shared constants
+2026-12-17 04:14:13,797 - [modelopt][onnx] - INFO - Setting up CalibrationDataProvider for calibration
+2026-12-17 04:14:13,807 - [modelopt][onnx] - INFO - Analyzing MHA nodes for int4 quantization
+2026-12-17 04:14:13,812 - [modelopt][onnx] - INFO - No MHA partitions found in the model
+2026-12-17 04:14:13,812 - [modelopt][onnx] - INFO - Starting INT4 quantization with method: awq_clip
+2026-12-17 04:14:13,813 - [modelopt][onnx] - INFO - Using default block size: 128
+2026-12-17 04:14:13,813 - [modelopt][onnx] - INFO - Loading ONNX model from path: /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-trained_opset21.onnx
+2026-12-17 04:14:13,818 - [modelopt][onnx] - INFO - Quantizing model using AWQ clip algorithm
+2026-12-17 04:14:13,818 - [modelopt][onnx] - INFO - Augmenting took 0.0005218982696533203 seconds
+2026-12-17 04:14:13,855 - [modelopt][onnx] - INFO - Saving the model took 0.036190032958984375 seconds
+2026-12-17 04:14:13,855 - [modelopt][onnx] - INFO - Creating ORT InferenceSession
+2026-12-17 04:14:13,855 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:14:13,856 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:14:13,857 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -554,11 +554,11 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:44:27,629 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:44:27,663 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
-2026-12-10 07:44:27,698 - [modelopt][onnx] - INFO - Checking for cuDNN library
-2026-12-10 07:44:27,698 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
-2026-12-10 07:44:27,733 - [modelopt][onnx] - WARNING - preload_dlls() output:
+2026-12-17 04:14:13,857 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:14:13,857 - [modelopt][onnx] - INFO - Successfully imported the `tensorrt` python package with version 11.3.0.99
+2026-12-17 04:14:13,858 - [modelopt][onnx] - INFO - Checking for cuDNN library
+2026-12-17 04:14:13,858 - [modelopt][onnx] - WARNING - cuDNN not found in LD_LIBRARY_PATH. Attempting onnxruntime.preload_dlls() to load from site-packages...
+2026-12-17 04:14:13,859 - [modelopt][onnx] - WARNING - preload_dlls() output:
 Failed to load libcublasLt.so.12: libcublasLt.so.12: cannot open shared object file: No such file or directory
 Failed to load libcublas.so.12: libcublas.so.12: cannot open shared object file: No such file or directory
 Failed to load libnvrtc.so.12: libnvrtc.so.12: cannot open shared object file: No such file or directory
@@ -566,50 +566,50 @@ Failed to load libcufft.so.11: libcufft.so.11: cannot open shared object file: N
 Failed to load libcudart.so.12: libcudart.so.12: cannot open shared object file: No such file or directory
 Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA and CuDNN.
 
-2026-12-10 07:44:27,767 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
-2026-12-10 07:44:27,767 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
-[1;31m2026-12-10 07:44:27.802382779 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
+2026-12-17 04:14:13,859 - [modelopt][onnx] - INFO - onnxruntime.preload_dlls() succeeded — CUDA/cuDNN DLLs loaded from site-packages. Verify version compatibility at https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements.
+2026-12-17 04:14:13,859 - [modelopt][onnx] - INFO - Successfully enabled 3 EPs for ORT: ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
+[1;31m2026-12-17 04:14:13.860111820 [E:onnxruntime:Default, provider_bridge_ort.cc:2331 TryGetProviderInfo_TensorRT] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_tensorrt.so with error: libcublas.so.12: cannot open shared object file: No such file or directory
 [m
-[1;31m2026-12-10 07:44:27.839004263 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
+[1;31m2026-12-17 04:14:13.911294042 [E:onnxruntime:Default, provider_bridge_ort.cc:2359 TryGetProviderInfo_CUDA] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:1952 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /home/wili/.local/lib/python3.12/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.12: cannot open shared object file: No such file or directory
 [m
-[0;93m2026-12-10 07:44:27.871473937 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
+[0;93m2026-12-17 04:14:13.911319452 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:992 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.[m
 *************** EP Error ***************
 EP Error /onnxruntime_src/onnxruntime/python/onnxruntime_pybind_state.cc:539 void onnxruntime::python::RegisterTensorRTPluginsAsCustomOps(PySessionOptions&, const onnxruntime::ProviderOptions&) Please install TensorRT libraries as mentioned in the GPU requirements page, make sure they're in the PATH or LD_LIBRARY_PATH, and that your GPU is supported.
  when using ['CPUExecutionProvider', ('CUDAExecutionProvider', {'device_id': 0}), 'TensorrtExecutionProvider']
 Falling back to ['CUDAExecutionProvider', 'CPUExecutionProvider'] and retrying.
 ****************************************
-Running clip search...:   0%|          | 0/2 [00:00<?, ?it/s]Running clip search...:  50%|█████     | 1/2 [00:02<00:02,  2.05s/it]Running clip search...: 100%|██████████| 2/2 [00:02<00:00,  1.03s/it]
-2026-12-10 07:44:30,022 - [modelopt][onnx] - INFO - Clip search for all weights took 2.1472339630126953 seconds
-Quantizing the weights...:   0%|          | 0/2 [00:00<?, ?it/s]Quantizing the weights...:  50%|█████     | 1/2 [00:00<00:00,  9.44it/s]Quantizing the weights...: 100%|██████████| 2/2 [00:00<00:00, 18.81it/s]
-2026-12-10 07:44:30,232 - [modelopt][onnx] - INFO - Quantizing actual weights took 0.1749417781829834 seconds
-2026-12-10 07:44:30,268 - [modelopt][onnx] - INFO - Inserting DQ nodes took 0.0002758502960205078 seconds
-2026-12-10 07:44:30,302 - [modelopt][onnx] - INFO - Exporting the quantized graph
-2026-12-10 07:44:30,303 - [modelopt][onnx] - INFO - Loading extension modelopt_round_and_pack_ext...
-2026-12-10 07:44:30,597 - [modelopt][onnx] - WARNING - [Errno 13] Permission denied: '/usr/local/lib/python3.12/dist-packages/modelopt/onnx/quantization/src/modelopt_round_and_pack_ext.cpython-312-x86_64-linux-gnu.so.lock'
-Unable to load `modelopt_round_and_pack_ext', falling back to python based optimized version.
-2026-12-10 07:44:30,983 - [modelopt][onnx] - INFO - Exporting took 0.6817042827606201 seconds
-2026-12-10 07:44:30,984 - [modelopt][onnx] - INFO - INT4 Quantization completed in 3.64 seconds
-2026-12-10 07:44:31,018 - [modelopt][onnx] - INFO - Removing 0 redundant Cast nodes
-2026-12-10 07:44:31,053 - [modelopt][onnx] - INFO - Total number of nodes: 14
-2026-12-10 07:44:31,087 - [modelopt][onnx] - INFO - Total number of quantized nodes: 2
-2026-12-10 07:44:31,199 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/04-Feature/OnnxPTQMethod/model-int4.onnx
-2026-12-10 07:44:31,199 - [modelopt][onnx] - INFO - Cleaning up intermediate files
-2026-12-10 07:44:31,269 - [modelopt][onnx] - INFO - Validating quantized model
-2026-12-10 07:44:31,350 - [modelopt][onnx] - INFO - Quantization process completed
-[12/10/2026-07:44:31] [TRT] [E] ModelImporter.cpp:139: While parsing node number 1 [DequantizeLinear -> "gemm1.weight_DequantizeLinear_Output"]:
-[12/10/2026-07:44:31] [TRT] [E] ModelImporter.cpp:141: --- Begin node ---
+Running clip search...:   0%|          | 0/2 [00:00<?, ?it/s]Running clip search...:  50%|█████     | 1/2 [00:02<00:02,  2.45s/it]Running clip search...: 100%|██████████| 2/2 [00:02<00:00,  1.23s/it]
+2026-12-17 04:14:16,385 - [modelopt][onnx] - INFO - Clip search for all weights took 2.467271089553833 seconds
+Quantizing the weights...:   0%|          | 0/2 [00:00<?, ?it/s]Quantizing the weights...:  50%|█████     | 1/2 [00:00<00:00,  5.90it/s]Quantizing the weights...: 100%|██████████| 2/2 [00:00<00:00, 11.76it/s]
+2026-12-17 04:14:16,561 - [modelopt][onnx] - INFO - Quantizing actual weights took 0.17374110221862793 seconds
+2026-12-17 04:14:16,564 - [modelopt][onnx] - INFO - Inserting DQ nodes took 0.0003571510314941406 seconds
+2026-12-17 04:14:16,564 - [modelopt][onnx] - INFO - Exporting the quantized graph
+2026-12-17 04:14:16,566 - [modelopt][onnx] - INFO - Loading extension modelopt_round_and_pack_ext...
+2026-12-17 04:14:16,698 - [modelopt][onnx] - WARNING - [Errno 13] Permission denied: '/usr/local/lib/python3.12/dist-packages/modelopt/onnx/quantization/src/modelopt_round_and_pack_ext.cpython-312-x86_64-linux-gnu.so.lock'
+Unable to load `modelopt_round_and_pack_ext', falling back to python based optimized version. 
+2026-12-17 04:14:17,117 - [modelopt][onnx] - INFO - Exporting took 0.5527644157409668 seconds
+2026-12-17 04:14:17,119 - [modelopt][onnx] - INFO - INT4 Quantization completed in 3.31 seconds
+2026-12-17 04:14:17,120 - [modelopt][onnx] - INFO - Removing 0 redundant Cast nodes
+2026-12-17 04:14:17,122 - [modelopt][onnx] - INFO - Total number of nodes: 14
+2026-12-17 04:14:17,123 - [modelopt][onnx] - INFO - Total number of quantized nodes: 2
+2026-12-17 04:14:17,149 - [modelopt][onnx] - INFO - Quantized onnx model is saved as /work/trt-samples-for-hackathon-cn-wili/cookbook/03-Feature/OnnxPTQMethod/model-int4.onnx
+2026-12-17 04:14:17,149 - [modelopt][onnx] - INFO - Cleaning up intermediate files
+2026-12-17 04:14:17,154 - [modelopt][onnx] - INFO - Validating quantized model
+2026-12-17 04:14:17,207 - [modelopt][onnx] - INFO - Quantization process completed
+[12/17/2026-04:14:17] [TRT] [E] ModelImporter.cpp:139: While parsing node number 1 [DequantizeLinear -> "gemm1.weight_DequantizeLinear_Output"]:
+[12/17/2026-04:14:17] [TRT] [E] ModelImporter.cpp:141: --- Begin node ---
 Node name: gemm1.weight_DequantizeLinear
-[12/10/2026-07:44:31] [TRT] [E] ModelImporter.cpp:142: --- End node ---
-[12/10/2026-07:44:31] [TRT] [E] ModelImporter.cpp:150: ERROR: onnxOpImporters.cpp:2003 In function QuantDequantLinearHelper:
+[12/17/2026-04:14:17] [TRT] [E] ModelImporter.cpp:142: --- End node ---
+[12/17/2026-04:14:17] [TRT] [E] ModelImporter.cpp:150: ERROR: onnxOpImporters.cpp:2003 In function QuantDequantLinearHelper:
 [6] Assertion failed: inputSize % scaleSize == 0: Inferred block size is not an integer. Input volume = 3211264, scale volume = 25600.
-    int4 / awq_clip: quantized in 7.0 s, nodes {'ArgMax': 1, 'Conv': 2, 'DequantizeLinear': 2, 'Gemm': 2, 'MaxPool': 2, 'Relu': 3, 'Reshape': 1, 'Softmax': 1}
+    int4 / awq_clip: quantized in 3.7 s, nodes {'ArgMax': 1, 'Conv': 2, 'DequantizeLinear': 2, 'Gemm': 2, 'MaxPool': 2, 'Relu': 3, 'Reshape': 1, 'Softmax': 1}
     TensorRT: built = False, Q/DQ layers = 0  In node 1 with name: gemm1.weight_DequantizeLinear and opera
 ============================== End   [case_int4_weight_only]
 ============================== Start [case_engines,(),{}]
     model                       TRT build     Q/DQ layers  note
     --------------------------------------------------------------------
-    int8/entropy                True                   12
-    int8/max                    True                   12
+    int8/entropy                True                   12  
+    int8/max                    True                   12  
 ============================== End   [case_engines]
 ============================== Start [case_summary,(),{}]
 

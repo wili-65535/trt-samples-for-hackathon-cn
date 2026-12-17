@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Regression tests for the outliner.
 
 Every model comes from `../00-ModelZoo/model_zoo.py`, which also holds the

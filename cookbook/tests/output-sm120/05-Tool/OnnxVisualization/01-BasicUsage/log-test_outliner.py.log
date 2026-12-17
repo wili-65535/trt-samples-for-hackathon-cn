@@ -16,7 +16,7 @@
     [PASS] serial_plus_parallel: onnx.checker  pass
     [PASS] serial_plus_parallel: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] serial_plus_parallel: one function per pattern  2 functions for 2 patterns
-    [PASS] serial_plus_parallel: every call resolves to a function  {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] serial_plus_parallel: every call resolves to a function  {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
 --- one pattern per tower, no interleaved false pattern
 === two_tower
     24 nodes -> mine 24 -> main graph 8 + 2 function, coverage 100.0%
@@ -24,7 +24,7 @@
     [PASS] two_tower: onnx.checker  pass
     [PASS] two_tower: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] two_tower: one function per pattern  2 functions for 2 patterns
-    [PASS] two_tower: every call resolves to a function  {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] two_tower: every call resolves to a function  {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
 --- the whole 5-node block including its internal fork
 === internal_branch
     20 nodes -> mine 20 -> main graph 4 + 1 function, coverage 100.0%
@@ -96,7 +96,7 @@
     [PASS] transpose_perm: onnx.checker  pass
     [PASS] transpose_perm: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] transpose_perm: one function per pattern  2 functions for 2 patterns
-    [PASS] transpose_perm: every call resolves to a function  {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] transpose_perm: every call resolves to a function  {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
 --- same as `transpose_perm`, but a wrong merge is not even runnable
 === concat_axis
     12 nodes -> mine 12 -> main graph 4 + 2 function, coverage 100.0%
@@ -104,7 +104,7 @@
     [PASS] concat_axis: onnx.checker  pass
     [PASS] concat_axis: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] concat_axis: one function per pattern  2 functions for 2 patterns
-    [PASS] concat_axis: every call resolves to a function  {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] concat_axis: every call resolves to a function  {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
 --- one pattern of four: the target shape is an input, passed per call site
 === reshape_shape_input
     16 nodes -> mine 16 -> main graph 4 + 1 function, coverage 100.0%
@@ -144,7 +144,7 @@
     [PASS] if_with_repeats: onnx.checker  pass
     [PASS] if_with_repeats: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] if_with_repeats: one function per pattern  2 functions for 2 patterns
-    [PASS] if_with_repeats: every call resolves to a function  set() vs {('cookbook.outlined', 'Sub0Block0'), ('cookbook.outlined', 'Sub1Block0')}
+    [PASS] if_with_repeats: every call resolves to a function  set() vs {('cookbook.outlined', 'Sub1Block0'), ('cookbook.outlined', 'Sub0Block0')}
 --- `method='serial'` alone reports (4, 2), lockstep growth recovers the 5th node
 === planted_block
     11 nodes -> mine 11 -> main graph 3 + 1 function, coverage 90.9%
@@ -242,7 +242,7 @@
     [PASS] nested_level2: onnx.checker  pass
     [PASS] nested_level2: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] nested_level2: one function per pattern  2 functions for 2 patterns
-    [PASS] nested_level2: every call resolves to a function  {('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] nested_level2: every call resolves to a function  {('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
 === nested_level5
     20 nodes -> mine 20 -> main graph 2 + 2 function, coverage 100.0%
     [PASS] nested_level5: patterns  expected [(3, 6), (4, 2)], got [(3, 6), (4, 2)]
@@ -250,7 +250,7 @@
     [PASS] nested_level5: onnx.checker  pass
     [PASS] nested_level5: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] nested_level5: one function per pattern  2 functions for 2 patterns
-    [PASS] nested_level5: every call resolves to a function  {('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] nested_level5: every call resolves to a function  {('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
 === transformer_level3
     522 nodes -> mine 234 -> main graph 6 + 1 function, coverage 100.0%
     [PASS] transformer_level3: patterns  expected [(39, 6)], got [(39, 6)]
@@ -323,10 +323,10 @@
     [PASS] subgraph_if: onnx.checker  pass
     [PASS] subgraph_if: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] subgraph_if: one function per pattern  2 functions for 2 patterns
-    [PASS] subgraph_if: every call resolves to a function  set() vs {('cookbook.outlined', 'Sub0Block0'), ('cookbook.outlined', 'Sub1Block0')}
+    [PASS] subgraph_if: every call resolves to a function  set() vs {('cookbook.outlined', 'Sub1Block0'), ('cookbook.outlined', 'Sub0Block0')}
     [PASS] subgraph_if: main graph untouched  1 nodes
     [PASS] subgraph_if: sub-graph was seen  {'n_subgraph': 2, 'n_node': 26, 'mined': True}
-    [PASS] subgraph_if: body calls the function  8 call nodes: {('cookbook.outlined', 'Sub0Block0'), ('cookbook.outlined', 'Sub1Block0')}
+    [PASS] subgraph_if: body calls the function  8 call nodes: {('cookbook.outlined', 'Sub1Block0'), ('cookbook.outlined', 'Sub0Block0')}
 === subgraph_off
     1 nodes -> mine 1 -> main graph 1 + 0 function, coverage 0.0%
     [PASS] subgraph_off: patterns  expected [], got []
@@ -350,7 +350,7 @@
     [PASS] transpose_perm_L1: onnx.checker  pass
     [PASS] transpose_perm_L1: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] transpose_perm_L1: one function per pattern  2 functions for 2 patterns
-    [PASS] transpose_perm_L1: every call resolves to a function  {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] transpose_perm_L1: every call resolves to a function  {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
     [PASS] transpose_perm_L0: attributes ignored, so the blocks wrongly merge  [(3, 4)]
     [PASS] transpose_perm_L0: onnx.checker still passes  pass
     [PASS] transpose_perm_L0: TensorRT still parses  {'status': 'pass', 'n_layer': 12}
@@ -361,7 +361,7 @@
     [PASS] concat_axis_L1: onnx.checker  pass
     [PASS] concat_axis_L1: onnxruntime bit-exact  {'status': 'pass', 'max_abs_diff': 0.0, 'max_rel_diff': 0.0, 'bit_exact': True}
     [PASS] concat_axis_L1: one function per pattern  2 functions for 2 patterns
-    [PASS] concat_axis_L1: every call resolves to a function  {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')} vs {('cookbook.outlined', 'Block1'), ('cookbook.outlined', 'Block0')}
+    [PASS] concat_axis_L1: every call resolves to a function  {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')} vs {('cookbook.outlined', 'Block0'), ('cookbook.outlined', 'Block1')}
     [PASS] concat_axis_L0: attributes ignored, so the blocks wrongly merge  [(3, 4)]
     [PASS] concat_axis_L0: onnx.checker still passes  pass
     [PASS] concat_axis_L0: TensorRT still parses  {'status': 'pass', 'n_layer': 12}

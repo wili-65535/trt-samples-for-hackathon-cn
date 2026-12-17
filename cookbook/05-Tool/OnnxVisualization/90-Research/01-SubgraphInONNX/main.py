@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Can TensorRT recognize / build / run an ONNX file which contains sub-modules?
 
 ONNX has two ways to express "a sub-module" instead of a flat node list:

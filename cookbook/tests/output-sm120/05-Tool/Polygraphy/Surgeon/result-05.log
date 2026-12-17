@@ -2,22 +2,22 @@
   min1_vabs = min(vals_abs)
 /usr/local/lib/python3.12/dist-packages/polygraphy/tools/sparse.py:334: RuntimeWarning: overflow encountered in cast
   min1_idx = vals_abs.index(min1_vabs)
-[I] RUNNING | Command: /usr/local/bin/polygraphy surgeon weight-strip /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx -o model-trained-WS.onnx
-[I] Loading model: /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
+[I] RUNNING | Command: /usr/local/bin/polygraphy surgeon weight-strip /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx -o model-trained-WS.onnx
+[I] Loading model: /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
 [I] Original Model:
     Name: main_graph | ONNX Opset: 18
-
+    
     ---- 1 Graph Input(s) ----
     {x [dtype=float32, shape=('nBS', 1, 28, 28)]}
-
+    
     ---- 2 Graph Output(s) ----
     {y [dtype=float32, shape=('nBS', 10)],
      z [dtype=int64, shape=('nBS',)]}
-
+    
     ---- 9 Initializer(s) ----
-
+    
     ---- 12 Node(s) ----
-
+    
 [I] Beginning weight stripping...
 [W] The model is expected to be constant folded to successfully capture all weights eligible for stripping
 [I] Querying Sparse Initializers in the model
@@ -27,7 +27,7 @@
 [W] Found non-sparse tensor: conv2.weight
 [W] Found non-sparse tensor: gemm1.weight
 [W] Found non-sparse tensor: gemm2.weight
-[I] Finished checking 3 tensors.
+[I] Finished checking 3 tensors. 
 [''][I] Start a subgraph matching...
 [''][I] 	Checking node: node_conv2d against pattern node: conv_w.
 [''][I] 	Single node is matched: Conv, node_conv2d
@@ -3108,18 +3108,18 @@
 [I] Saving ONNX model to: model-trained-WS.onnx
 [I] New Model:
     Name: main_graph | ONNX Opset: 18
-
+    
     ---- 1 Graph Input(s) ----
     {x [dtype=float32, shape=('nBS', 1, 28, 28)]}
-
+    
     ---- 2 Graph Output(s) ----
     {y [dtype=float32, shape=('nBS', 10)],
      z [dtype=int64, shape=('nBS',)]}
-
+    
     ---- 9 Initializer(s) ----
-
+    
     ---- 12 Node(s) ----
-
-[I] PASSED | Runtime: 0.575s | Command: /usr/local/bin/polygraphy surgeon weight-strip /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx -o model-trained-WS.onnx
--rw-r--r-- 1 wili dip 13110352 Dec 10 07:44 /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/00-Data/model/model-trained.onnx
--rw-r--r-- 1 wili dip    11944 Dec 10  2026 model-trained-WS.onnx
+    
+[I] PASSED | Runtime: 0.219s | Command: /usr/local/bin/polygraphy surgeon weight-strip /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx -o model-trained-WS.onnx
+-rw-r--r-- 1 wili dip 13110352 Dec 17 04:14 /work/trt-samples-for-hackathon-cn-wili/cookbook/00-Data/model/model-trained.onnx
+-rw-r--r-- 1 wili dip    11944 Dec 17 04:53 model-trained-WS.onnx

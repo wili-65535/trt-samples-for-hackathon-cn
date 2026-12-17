@@ -1,0 +1,146 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+
+Batch 1, two BF16 MnistGatedGemm towers
+Export full: 1207.605 ms
+Compile and package full: 24459.545 ms
+Export left: 387.001 ms
+Compile and package left: 5887.558 ms
+Export right: 381.078 ms
+Compile and package right: 5626.212 ms
+Export explicit-streams: 562.584 ms
+Compile and package explicit-streams: 7268.772 ms
+Load full: 103.878 ms
+Load explicit-streams: 109.327 ms
+Load left: 90.922 ms
+Load right: 80.512 ms
+Load left: 82.682 ms
+Load right: 88.803 ms
+Load full: 99.576 ms
+Load left: 80.524 ms
+Load right: 80.982 ms
+Load left: 83.625 ms
+Load right: 83.823 ms
+Capture AOTI CUDA Graphs: 564.981 ms
+Eager serial first call: 1.368 ms
+Eager serial: both inputs verified, max absolute error=0
+Eager two streams first call: 1.912 ms
+Eager two streams: both inputs verified, max absolute error=0
+Compile serial first call: 2697.869 ms
+Compile serial: both inputs verified, max absolute error=0.0002196
+Compile explicit streams first call: 2675.087 ms
+Compile explicit streams: both inputs verified, max absolute error=0.0002597
+AOTI full serial first call: 51.947 ms
+AOTI full serial: both inputs verified, max absolute error=0.0002196
+AOTI full explicit streams first call: 49.578 ms
+AOTI full explicit streams: both inputs verified, max absolute error=0.0002597
+AOTI split serial first call: 66.204 ms
+AOTI split serial: both inputs verified, max absolute error=0.0002196
+AOTI split two streams first call: 60.427 ms
+AOTI split two streams: both inputs verified, max absolute error=0.0002196
+AOTI full replay first call: 0.224 ms
+AOTI full replay: both inputs verified, max absolute error=0.0002196
+AOTI split serial replay first call: 0.184 ms
+AOTI split serial replay: both inputs verified, max absolute error=0.0002196
+AOTI split two streams replay first call: 0.141 ms
+AOTI split two streams replay: both inputs verified, max absolute error=0.0002196
+Eager serial: p50=1.273 ms, p95=1.503 ms, vs AOTI full serial=0.226x
+Eager two streams: p50=1.250 ms, p95=1.473 ms, vs AOTI full serial=0.230x
+Compile serial: p50=0.556 ms, p95=0.661 ms, vs AOTI full serial=0.516x
+Compile explicit streams: p50=0.642 ms, p95=0.975 ms, vs AOTI full serial=0.447x
+AOTI full serial: p50=0.287 ms, p95=0.338 ms, vs AOTI full serial=1.000x
+AOTI full explicit streams: p50=0.280 ms, p95=0.341 ms, vs AOTI full serial=1.025x
+AOTI split serial: p50=0.283 ms, p95=0.338 ms, vs AOTI full serial=1.016x
+AOTI split two streams: p50=0.353 ms, p95=0.413 ms, vs AOTI full serial=0.812x
+AOTI full replay: p50=0.156 ms, p95=0.162 ms, vs AOTI full serial=1.845x
+AOTI split serial replay: p50=0.135 ms, p95=0.137 ms, vs AOTI full serial=2.126x
+AOTI split two streams replay: p50=0.098 ms, p95=0.102 ms, vs AOTI full serial=2.927x
+USDT:2026-12-17 05:27:42 661318:661318 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:27:42 661318:661318 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Stream trace saved to /work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/MultiStream/output/batch-1/streams.json
+
+Batch 16, two BF16 MnistGatedGemm towers
+Export full: 566.711 ms
+Compile and package full: 8093.838 ms
+Export left: 358.254 ms
+Compile and package left: 6241.990 ms
+Export right: 367.103 ms
+Compile and package right: 5392.911 ms
+Export explicit-streams: 624.168 ms
+Compile and package explicit-streams: 8904.864 ms
+Load full: 184.897 ms
+Load explicit-streams: 134.631 ms
+Load left: 140.943 ms
+Load right: 159.873 ms
+Load left: 127.537 ms
+Load right: 137.898 ms
+Load full: 148.517 ms
+Load left: 160.042 ms
+Load right: 190.290 ms
+Load left: 198.089 ms
+Load right: 173.514 ms
+Capture AOTI CUDA Graphs: 1106.294 ms
+[W1217 05:28:15.464891047 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_CUFXPS: Device or resource busy
+[W1217 05:28:15.514147836 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_gKbdSR: Device or resource busy
+[W1217 05:28:15.572791325 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_JwbocW: Device or resource busy
+[W1217 05:28:15.618674870 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_hN1dLX: Device or resource busy
+[W1217 05:28:15.661500559 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_q8YEPy: Device or resource busy
+[W1217 05:28:15.699832102 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_WvHEE2: Device or resource busy
+[W1217 05:28:15.732220227 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_jZkX8O: Device or resource busy
+[W1217 05:28:15.764167497 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_uuTKt6: Device or resource busy
+[W1217 05:28:15.795857662 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_adICjJ: Device or resource busy
+[W1217 05:28:15.836931886 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_yQkPjW: Device or resource busy
+[W1217 05:28:15.867642692 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_onoqBJ: Device or resource busy
+Eager serial first call: 1.770 ms
+Eager serial: both inputs verified, max absolute error=0
+Eager two streams first call: 2.441 ms
+Eager two streams: both inputs verified, max absolute error=0
+Compile serial first call: 3020.646 ms
+Compile serial: both inputs verified, max absolute error=0.0003311
+Compile explicit streams first call: 3357.508 ms
+Compile explicit streams: both inputs verified, max absolute error=0.0003107
+AOTI full serial first call: 20.641 ms
+AOTI full serial: both inputs verified, max absolute error=0.0003311
+AOTI full explicit streams first call: 20.859 ms
+AOTI full explicit streams: both inputs verified, max absolute error=0.0003107
+AOTI split serial first call: 30.879 ms
+AOTI split serial: both inputs verified, max absolute error=0.0003311
+AOTI split two streams first call: 32.386 ms
+AOTI split two streams: both inputs verified, max absolute error=0.0003311
+AOTI full replay first call: 0.348 ms
+AOTI full replay: both inputs verified, max absolute error=0.0003311
+AOTI split serial replay first call: 0.311 ms
+AOTI split serial replay: both inputs verified, max absolute error=0.0003311
+AOTI split two streams replay first call: 0.251 ms
+AOTI split two streams replay: both inputs verified, max absolute error=0.0003311
+Eager serial: p50=1.761 ms, p95=1.886 ms, vs AOTI full serial=0.214x
+Eager two streams: p50=1.739 ms, p95=1.853 ms, vs AOTI full serial=0.217x
+Compile serial: p50=0.628 ms, p95=0.680 ms, vs AOTI full serial=0.600x
+Compile explicit streams: p50=0.719 ms, p95=0.982 ms, vs AOTI full serial=0.525x
+AOTI full serial: p50=0.377 ms, p95=0.405 ms, vs AOTI full serial=1.000x
+AOTI full explicit streams: p50=0.378 ms, p95=0.401 ms, vs AOTI full serial=0.996x
+AOTI split serial: p50=0.372 ms, p95=0.394 ms, vs AOTI full serial=1.014x
+AOTI split two streams: p50=0.450 ms, p95=0.468 ms, vs AOTI full serial=0.838x
+AOTI full replay: p50=0.279 ms, p95=0.289 ms, vs AOTI full serial=1.350x
+AOTI split serial replay: p50=0.259 ms, p95=0.267 ms, vs AOTI full serial=1.453x
+AOTI split two streams replay: p50=0.217 ms, p95=0.220 ms, vs AOTI full serial=1.738x
+USDT:2026-12-17 05:28:22 661318:661318 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 05:28:22 661318:661318 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Stream trace saved to /work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/MultiStream/output/batch-16/streams.json
+AOTI runner pool: each caller submits a complete two-tower request
+num_runners=1: 2 caller streams, 8 requests verified
+[W1217 05:28:23.278940316 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_8d6tAQ: Device or resource busy
+num_runners=2: 2 caller streams, 8 requests verified
+use_stream_affinity=True: SKIP (unavailable in this PyTorch build)
+[W1217 05:28:23.336320514 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_zT4XRE: Device or resource busy
+[W1217 05:28:23.359502617 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_Px29Te: Device or resource busy
+[W1217 05:28:23.381441620 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_CkuFxt: Device or resource busy
+[W1217 05:28:23.402449623 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_qh9221: Device or resource busy
+[W1217 05:28:23.438927356 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_nIitX8: Device or resource busy
+[W1217 05:28:23.470749991 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_q4BV9E: Device or resource busy
+[W1217 05:28:23.488037241 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_6fGgbc: Device or resource busy
+[W1217 05:28:23.513467767 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_GdAKBt: Device or resource busy
+[W1217 05:28:23.533692202 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_RWmagl: Device or resource busy
+[W1217 05:28:23.551392321 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_Dg4LAm: Device or resource busy
+[W1217 05:28:23.570875977 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_11xs56: Device or resource busy
+[W1217 05:28:23.590115277 model_package_loader.cpp:958] Failed to remove temporary directory /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-537e6x0b/aotinductor_lww4aE: Device or resource busy
+Finish

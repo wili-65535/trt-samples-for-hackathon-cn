@@ -1,0 +1,11 @@
+PyTorch 2.14.0a0+b2c75dd062.nv26.09, CUDA 13.4, NVIDIA RTX PRO 5000 Blackwell (SM120)
+Traceback (most recent call last):
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/MultiStream/main.py", line 267, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/MultiStream/main.py", line 242, in main
+    explicit = ExplicitStreams(model.left, model.right).eval()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: TwoTowers.__init__() takes 1 positional argument but 3 were given

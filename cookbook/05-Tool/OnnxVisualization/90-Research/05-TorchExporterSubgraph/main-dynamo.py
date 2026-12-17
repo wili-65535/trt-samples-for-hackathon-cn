@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """The **new** ONNX exporter (`torch.onnx.export(..., dynamo=True)`, the default since PyTorch 2.9).
 
 New == `torch.export.ExportedProgram` + onnxscript. It does **not** support

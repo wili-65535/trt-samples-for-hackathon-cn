@@ -305,11 +305,86 @@ def case_pad(enable_multi_tactic: bool = False):
     ref = np.pad(data["inputT0"], [[0, 0], [0, 0], [pads[0], pads[1]], [pads[2], pads[3]]], "wrap")
     print(f"res={np.allclose(tw.buffer['outputT0'][0], ref, atol=1e-2)}")
 
+
+@case_mark
+def case_shape_from_inputs():
+    @trtp.register("sample::broadcast_from_shape")
+    def describe(a: trtp.TensorDesc, b: trtp.TensorDesc) -> trtp.TensorDesc:
+        return trtp.from_shape_expr((a.shape_expr[0], a.shape_expr[1], b.shape_expr[0]), dtype=a.dtype)
+
+    @trtp.impl("sample::broadcast_from_shape")
+    def execute(a, b, outputs, stream):
+        with torch.cuda.stream(torch.cuda.ExternalStream(stream)):
+            x, y = (torch.as_tensor(tensor, device="cuda") for tensor in (a, b))
+            torch.add(x.unsqueeze(-1), y, out=torch.as_tensor(outputs[0], device="cuda"))
+
+    tw = TRTWrapperV1()
+    a = tw.network.add_input("a", trt.float32, (-1, 3))
+    b = tw.network.add_input("b", trt.float32, (-1,))
+    tw.profile.set_shape("a", (1, 3), (2, 3), (4, 3))
+    tw.profile.set_shape("b", (1,), (4,), (7,))
+    output = tw.network.add_plugin(trtp.op.sample.broadcast_from_shape(a, b)).get_output(0)
+    output.name = "broadcast"
+    assert tw.build([output])
+    for rows, width in ((2, 4), (4, 2)):
+        data = {"a": np.arange(rows * 3, dtype=np.float32).reshape(rows, 3),
+                "b": np.arange(width, dtype=np.float32)}
+        tw.setup(data, b_print_io=False)
+        tw.infer(b_print_io=False)
+        actual = tw.buffer["broadcast"][0]
+        np.testing.assert_array_equal(actual, data["a"][..., None] + data["b"])
+        print(f"Shape expressions produced {actual.shape}")
+
+
+@case_mark
+def case_push_left():
+    @trtp.register("sample::push_left")
+    def describe(x: trtp.TensorDesc) -> Tuple[trtp.TensorDesc, trtp.TensorDesc]:
+        width = x.shape_expr[1]
+        size = trtp.size_tensor(width // 2, width)
+        return trtp.from_shape_expr((x.shape_expr[0], size.expr()), dtype=x.dtype), size
+
+    @trtp.impl("sample::push_left")
+    def execute(x, outputs, stream):
+        with torch.cuda.stream(torch.cuda.ExternalStream(stream)):
+            data = torch.as_tensor(x, device="cuda")
+            keep = data.abs() > 1e-5
+            width = int(keep.sum(dim=1).max())
+            torch.as_tensor(outputs[1], device="cuda").fill_(width)
+            if width:
+                # The plugin descriptor still has a wildcard stride until size is known.
+                output = torch.zeros((data.shape[0], width), dtype=data.dtype, device=data.device)
+                rows, columns = keep.nonzero(as_tuple=True)
+                destination = keep.cumsum(dim=1)[rows, columns] - 1
+                output[rows, destination] = data[rows, columns]
+                status, = cudart.cudaMemcpyAsync(outputs[0].data_ptr, output.data_ptr(), output.nbytes,
+                                                  cudart.cudaMemcpyKind.cudaMemcpyDeviceToDevice, stream)
+                if status != cudart.cudaError_t.cudaSuccess:
+                    raise RuntimeError(f"PushLeft output copy failed: {status}")
+
+    tw = TRTWrapperDDS()
+    x = tw.network.add_input("x", trt.float32, (2, 4))
+    output = tw.network.add_plugin(trtp.op.sample.push_left(x)).get_output(0)
+    output.name = "compacted"
+    assert tw.build([output])
+    for data, expected in (
+        ([[0, 2, 0, 3], [4, 0, 0, 0]], np.array([[2, 3], [4, 0]], dtype=np.float32)),
+        ([[0, 0, 0, 0], [0, 0, 0, 0]], np.empty((2, 0), dtype=np.float32)),
+    ):
+        tw.setup({"x": np.array(data, dtype=np.float32)}, b_print_io=False)
+        tw.infer(b_print_io=False)
+        actual = tw.buffer["compacted"][0]
+        np.testing.assert_array_equal(actual, expected)
+        print(f"PushLeft inferred runtime output shape {actual.shape}")
+
+
 if __name__ == "__main__":
     case_add()
     case_inplace_add()
     case_pad(False)
     case_pad(True)
     case_non_zero()
+    case_shape_from_inputs()
+    case_push_left()
 
     print("Finish")

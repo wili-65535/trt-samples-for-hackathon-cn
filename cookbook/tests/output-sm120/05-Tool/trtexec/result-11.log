@@ -1,66 +1,66 @@
 [TensorRT-Cookbook] Version: 2.0.0
 ============================== Start [case_profile,('./model-trained-exportProfile.json', 10),{}]
-Iteration count = 33152, layer count = 12
+Iteration count = 32911, layer count = 12
 Top 10 layers by total time:
                       name |  timeMs |  averageMs | medianMs | percentage
 -------------------------------------------------------------------------
-      node_conv2d_1_myl0_4 | 592.914 |  0.0178847 | 0.017888 |     24.481
-        node_linear_myl0_7 | 531.386 |  0.0160288 | 0.016032 |    21.9405
-        node_conv2d_myl0_1 | 291.761 |  0.0088007 |   0.0088 |    12.0466
-    node_linear_1_2_myl0_8 | 259.983 | 0.00784217 |  0.00784 |    10.7345
-     __myl_DivTopk_myl0_10 | 124.139 | 0.00374453 | 0.003744 |     5.1256
-__myl_MaxrSubExpSum_myl0_9 | 123.112 | 0.00371356 | 0.003712 |    5.08319
-  node_max_pool2d_1_myl0_6 | 110.295 | 0.00332695 | 0.003328 |    4.55401
-         __myl_Move_myl0_3 | 108.243 | 0.00326505 | 0.003264 |    4.46927
-    node_max_pool2d_myl0_2 |  101.87 | 0.00307281 | 0.003072 |    4.20612
-         __myl_Tran_myl0_5 | 83.7984 |  0.0025277 | 0.002528 |    3.45997
-        total (all layers) | 2421.94 |  0.0730556 | 0.073056 |        100
+      node_conv2d_1_myl0_4 | 641.407 |  0.0194891 | 0.019488 |    23.0942
+        node_linear_myl0_7 | 582.513 |  0.0176997 | 0.017696 |    20.9737
+        node_conv2d_myl0_1 | 420.176 |   0.012767 | 0.012768 |    15.1286
+    node_linear_1_2_myl0_8 |  282.24 | 0.00857587 | 0.008576 |    10.1622
+         __myl_Move_myl0_3 | 167.429 | 0.00508732 | 0.005088 |    6.02836
+    node_max_pool2d_myl0_2 |  134.83 | 0.00409679 | 0.004096 |     4.8546
+     __myl_DivTopk_myl0_10 | 122.225 |  0.0037138 | 0.003712 |    4.40077
+__myl_MaxrSubExpSum_myl0_9 | 122.224 | 0.00371377 | 0.003712 |    4.40073
+  node_max_pool2d_1_myl0_6 | 105.292 |  0.0031993 |   0.0032 |     3.7911
+         __myl_Tran_myl0_5 | 97.9289 | 0.00297557 | 0.002976 |    3.52598
+        total (all layers) | 2777.35 |  0.0843898 | 0.084384 |        100
 ============================== End   [case_profile]
 ============================== Start [case_profile_compare,('./model-trained-exportProfile.json', './model-trained-reference-exportProfile.json', 5.0),{}]
 Layers differing by >= 5.0% in averageMs (reference = model-trained-reference-exportProfile.json):
                           name | refAverageMs |  averageMs | % difference
 -------------------------------------------------------------------------
-             __mye362_0_myl0_0 |            - | 0.00115204 |          new
-            node_conv2d_myl0_1 |            - |  0.0088007 |          new
-        node_max_pool2d_myl0_2 |            - | 0.00307281 |          new
-             __myl_Move_myl0_3 |            - | 0.00326505 |          new
-          node_conv2d_1_myl0_4 |            - |  0.0178847 |          new
-             __myl_Tran_myl0_5 |            - |  0.0025277 |          new
-      node_max_pool2d_1_myl0_6 |            - | 0.00332695 |          new
-            node_linear_myl0_7 |            - |  0.0160288 |          new
-        node_linear_1_2_myl0_8 |            - | 0.00784217 |          new
-    __myl_MaxrSubExpSum_myl0_9 |            - | 0.00371356 |          new
-         __myl_DivTopk_myl0_10 |            - | 0.00374453 |          new
-    __myl_CastReshCast_myl0_11 |            - | 0.00169657 |          new
-               __mye744_myl0_0 |  0.000960215 |          - |         gone
-         __myl_MoveConc_myl0_1 |   0.00726354 |          - |         gone
-            node_conv2d_myl0_2 |   0.00534207 |          - |         gone
-             __myl_Tran_myl0_3 |   0.00307297 |          - |         gone
-        node_max_pool2d_myl0_4 |   0.00332695 |          - |         gone
-             __myl_Move_myl0_5 |    0.0033269 |          - |         gone
-          node_conv2d_1_myl0_6 |    0.0118409 |          - |         gone
-             __myl_Tran_myl0_7 |   0.00307298 |          - |         gone
-      node_max_pool2d_1_myl0_8 |   0.00332688 |          - |         gone
-            node_linear_myl0_9 |   0.00720149 |          - |         gone
-          __myl_MulSum_myl0_10 |   0.00374389 |          - |         gone
-__myl_AddMaxrSubExpSum_myl0_11 |   0.00374388 |          - |         gone
-         __myl_DivMaxr_myl0_12 |   0.00371302 |          - |         gone
-    __myl_CastReshCast_myl0_13 |   0.00169661 |          - |         gone
-              __mye746_myl0_14 |  0.000384209 |          - |         gone
+             __mye362_0_myl0_0 |            - | 0.00140785 |          new
+            node_conv2d_myl0_1 |            - |   0.012767 |          new
+        node_max_pool2d_myl0_2 |            - | 0.00409679 |          new
+             __myl_Move_myl0_3 |            - | 0.00508732 |          new
+          node_conv2d_1_myl0_4 |            - |  0.0194891 |          new
+             __myl_Tran_myl0_5 |            - | 0.00297557 |          new
+      node_max_pool2d_1_myl0_6 |            - |  0.0031993 |          new
+            node_linear_myl0_7 |            - |  0.0176997 |          new
+        node_linear_1_2_myl0_8 |            - | 0.00857587 |          new
+    __myl_MaxrSubExpSum_myl0_9 |            - | 0.00371377 |          new
+         __myl_DivTopk_myl0_10 |            - |  0.0037138 |          new
+    __myl_CastReshCast_myl0_11 |            - | 0.00166375 |          new
+               __mye744_myl0_0 |   0.00134452 |          - |         gone
+         __myl_MoveConc_myl0_1 |   0.00832197 |          - |         gone
+            node_conv2d_myl0_2 |   0.00720238 |          - |         gone
+             __myl_Tran_myl0_3 |   0.00342538 |          - |         gone
+        node_max_pool2d_myl0_4 |   0.00287906 |          - |         gone
+             __myl_Move_myl0_5 |   0.00291285 |          - |         gone
+          node_conv2d_1_myl0_6 |     0.011076 |          - |         gone
+             __myl_Tran_myl0_7 |   0.00303873 |          - |         gone
+      node_max_pool2d_1_myl0_8 |   0.00310544 |          - |         gone
+            node_linear_myl0_9 |   0.00710762 |          - |         gone
+          __myl_MulSum_myl0_10 |    0.0034563 |          - |         gone
+__myl_AddMaxrSubExpSum_myl0_11 |   0.00297578 |          - |         gone
+         __myl_DivMaxr_myl0_12 |   0.00272147 |          - |         gone
+    __myl_CastReshCast_myl0_13 |   0.00166367 |          - |         gone
+              __mye746_myl0_14 |  0.000352282 |          - |         gone
 ============================== End   [case_profile_compare]
 ============================== Start [case_trace,('./model-trained-exportTimes.json', 5),{}]
-Iteration count = 61611
+Iteration count = 63568
 First 5 iterations (ms):
 h2dMs | computeMs | d2hMs | latencyMs
 -------------------------------------
-    0 | 0.0478973 |     0 | 0.0478973
-    0 | 0.0483704 |     0 | 0.0483704
-    0 | 0.0482941 |     0 | 0.0482941
-    0 | 0.0483856 |     0 | 0.0483856
-    0 | 0.0483856 |     0 | 0.0483856
+    0 | 0.0461884 |     0 | 0.0461884
+    0 | 0.0460815 |     0 | 0.0460815
+    0 | 0.0480652 |     0 | 0.0480652
+    0 | 0.0480347 |     0 | 0.0480347
+    0 | 0.0461426 |     0 | 0.0461426
 Latency percentiles (ms):
-      min |      mean |       P50 |       P90 |       P95 |      P99 |      max
--------------------------------------------------------------------------------
-0.0461426 | 0.0478549 | 0.0483398 | 0.0484619 | 0.0484619 | 0.048584 | 0.205078
+      min |      mean |       P50 |       P90 |       P95 |       P99 |      max
+--------------------------------------------------------------------------------
+0.0456543 | 0.0461745 | 0.0461426 | 0.0461731 | 0.0463867 | 0.0480957 | 0.208984
 ============================== End   [case_trace]
 Finish

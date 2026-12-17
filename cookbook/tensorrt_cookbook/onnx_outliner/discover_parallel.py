@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """P2 path B -- graph-space search, for blocks the 1-D path cannot see whole.
 
 `stress_test.py` in `07-ParallelRepeat` measures what path A actually misses on

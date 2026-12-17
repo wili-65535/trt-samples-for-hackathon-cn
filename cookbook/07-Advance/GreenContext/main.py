@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Give a TensorRT engine a fixed slice of the GPU's SMs, from inside the process.
 
 A green context (CUDA 12.4+) partitions the SMs of one GPU and hands out a stream bound to the

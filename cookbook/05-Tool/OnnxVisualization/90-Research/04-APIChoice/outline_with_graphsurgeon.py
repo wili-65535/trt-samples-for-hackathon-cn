@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Outline 4 repeated blocks into ONE shared `FunctionProto` -- `onnx_graphsurgeon` API.
 
 Same job as `outline_with_onnx_api.py`, written twice on purpose so the two APIs can be

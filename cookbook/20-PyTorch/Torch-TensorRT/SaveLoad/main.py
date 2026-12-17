@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Persisting a compiled module, and keeping its dynamic shapes alive across the trip.
 
 `torch_tensorrt.save` / `torch_tensorrt.load` write the built engine into an
@@ -32,6 +33,8 @@ import sys
 import time
 from pathlib import Path
 
+import psutil
+import tensorrt as trt
 import torch
 import torch.nn as nn
 import torch_tensorrt
@@ -178,10 +181,123 @@ def case_multiple_dynamic_dimension() -> None:
         print(f"      {str(shape):<22}: output {tuple(after.shape)}, max |before - after| = {(before - after).abs().max().item():.1e}")
     return
 
+
+@torch.inference_mode()
+def case_shared_dynamic_dimension():
+    """Share one dynamic batch symbol across both input specs."""
+    class Mask(torch.nn.Module):
+        def forward(self, x, mask):
+            return (x * mask[:, :, None]).relu()
+
+    mask_model = Mask().cuda().eval()
+    specs = [torch_tensorrt.Input(min_shape=(2, *tail), opt_shape=(3, *tail), max_shape=(6, *tail),
+                                  dtype=torch.float32, shared_dims={0: "batch"}) for tail in ((8, 16), (8,))]
+    compiled = torch_tensorrt.compile(mask_model, ir="dynamo", inputs=specs, min_block_size=1)
+    for batch in (2, 6):
+        x = torch.randn(batch, 8, 16, device="cuda")
+        mask = torch.randn(batch, 8, device="cuda")
+        torch.testing.assert_close(compiled(x, mask), mask_model(x, mask))
+    print("Input.shared_dims: token and mask share batch, verified at 2 and 6")
+
+
+@torch.inference_mode()
+def case_multiple_profiles():
+    """Select two batch profiles in one engine."""
+    torch.set_float32_matmul_precision("highest")
+    profiles = [dict(min_shape=(2, N_FEATURE_IN), opt_shape=(optimal, N_FEATURE_IN),
+                     max_shape=(maximum, N_FEATURE_IN)) for optimal, maximum in ((3, 4), (6, 8))]
+    spec = [torch_tensorrt.Input(dtype=torch.float32, profiles=profiles)]
+    x = torch.randn(3, N_FEATURE_IN, device="cuda")
+    dims = {"x": {0: torch.export.Dim("batch", min=2, max=8)}}
+    exported = torch.export.export(model, (x,), dynamic_shapes=dims)
+    compiled = torch_tensorrt.dynamo.compile(exported, arg_inputs=spec, min_block_size=1, disable_tf32=True)
+    runtime, = (layer for layer in compiled.modules()
+                if isinstance(layer, torch_tensorrt.dynamo.runtime.TorchTensorRTModule))
+    assert runtime.engine.num_optimization_profiles == 2
+    for index, batch in enumerate((3, 6)):
+        data = torch.randn(batch, N_FEATURE_IN, device="cuda")
+        with torch_tensorrt.runtime.optimization_profile(compiled, index):
+            torch.testing.assert_close(compiled(data), model(data), atol=1e-5, rtol=1e-4)
+        print(f"Input.profiles: selected profile {index}, batch={batch}")
+
+
+@torch.inference_mode()
+def case_build_memory_budget():
+    """Apply a CPU memory budget while partitioning a weight-heavy graph."""
+    layers = [layer for _ in range(12) for layer in (nn.Linear(1024, 1024), nn.ReLU())]
+    large = nn.Sequential(*layers).cuda().eval()
+    data = torch.randn(8, 1024, device="cuda")
+    exported = torch.export.export(large, (data,))
+    weights = sum(p.numel() * p.element_size() for p in large.parameters())
+    initial_rss = psutil.Process().memory_info().rss
+    compiled = torch_tensorrt.dynamo.compile(
+        exported, arg_inputs=[data], min_block_size=1, disable_tf32=True,
+        enable_resource_partitioning=True, cpu_memory_budget=initial_rss + 2 * weights,
+        timing_cache_path=str(work_path / "budget.cache"),
+    )
+    torch.testing.assert_close(compiled(data), large(data), atol=1e-5, rtol=1e-4)
+    engines = sum(isinstance(layer, torch_tensorrt.dynamo.runtime.TorchTensorRTModule) for layer in compiled.modules())
+    assert engines > 1
+    print(f"Resource partitioning under a CPU memory budget generated {engines} engines")
+
+
+class Gate(torch.nn.Module):
+    def forward(self, pair, *, offset):
+        left, right = pair
+        return {"scores": (left + offset).relu(), "gate": (left * right).sigmoid()}
+
+
+@torch.inference_mode()
+def case_multiple_inputs_outputs():
+    plan = work_path / "named.plan"
+    left, right, offset = (torch.randn(2, 8, device="cuda") for _ in range(3))
+    model = Gate().eval()
+    args, kwargs = ((left, right),), {"offset": offset}
+    exported = torch.export.export(model, args, kwargs)
+    plan.write_bytes(torch_tensorrt.dynamo.convert_exported_program_to_serialized_trt_engine(
+        exported, arg_inputs=args, kwarg_inputs=kwargs,
+        arg_input_binding_names=(("left_features", "right_features"),),
+        kwarg_input_binding_names={"offset": "score_bias"},
+        output_binding_names={"scores": "scores_out", "gate": "gate_out"},
+    ))
+
+    logger = trt.Logger(trt.Logger.WARNING)
+    runtime = trt.Runtime(logger)
+    engine = runtime.deserialize_cuda_engine(plan.read_bytes())
+    assert engine is not None
+    context = engine.create_execution_context()
+    feed = {"score_bias": offset, "right_features": right, "left_features": left}
+    output_names = {"scores_out", "gate_out"}
+    bindings = {engine.get_tensor_name(i) for i in range(engine.num_io_tensors)}
+    assert bindings == set(feed) | output_names
+    stream = torch.cuda.Stream()
+    stream.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(stream):
+        for name, tensor in feed.items():
+            assert engine.get_tensor_mode(name) == trt.TensorIOMode.INPUT
+            assert engine.get_tensor_dtype(name) == trt.float32 and tuple(engine.get_tensor_shape(name)) == tensor.shape
+            assert context.set_tensor_address(name, tensor.data_ptr())
+        outputs = {}
+        for name in sorted(output_names):
+            assert engine.get_tensor_mode(name) == trt.TensorIOMode.OUTPUT
+            assert engine.get_tensor_dtype(name) == trt.float32 and tuple(context.get_tensor_shape(name)) == (2, 8)
+            outputs[name] = torch.empty((2, 8), dtype=torch.float32, device="cuda")
+            assert context.set_tensor_address(name, outputs[name].data_ptr())
+        assert context.execute_async_v3(stream.cuda_stream)
+    stream.synchronize()
+    for name, expected in model(*args, **kwargs).items():
+        torch.testing.assert_close(outputs[f"{name}_out"], expected)
+    print(f"Native plan I/O: inputs={list(feed)}, outputs={list(outputs)}; names, dtype, shape and values verified")
+
+
 if __name__ == "__main__":
     reset_output_directory(work_path)
     case_roundtrip()
     case_what_preserves_dynamism()
     case_multiple_dynamic_dimension()
+    case_shared_dynamic_dimension()
+    case_multiple_profiles()
+    case_build_memory_budget()
+    case_multiple_inputs_outputs()
 
     print("\nFinish")

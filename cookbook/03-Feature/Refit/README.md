@@ -78,3 +78,14 @@ stripped engine loads, runs, and reports `PASSED` while producing all zeros") an
 [`../WeightStripping/`](../WeightStripping/README.md), reached from a third direction.
 
 Measured on TensorRT 11.3.0.99, B200, 2026-10-12.
+
++ [异步 GPU 权重 refit](#异步设备权重)
++ [独立权重文件](#独立权重文件)
+
+## 异步设备权重
+
+`python3 main.py` 中的 `case_async_device_refit` 用 `set_named_weights(..., TensorLocation.DEVICE)` 和 `refit_cuda_engine_async` 验证同流 FIFO 顺序，以及生产、refit、推理三条流之间的事件依赖。两路各检查初始输出和两轮 refit，并复用 GPU 权重暂存区。
+
+## 独立权重文件
+
+同一入口中的 `case_detached_weights` 生成一份 stripped plan，从两个新进程加载不同的命名 `.npz` 权重文件并 refit。先检查键、形状和数据类型，再逐值比对结果。错名的权重文件在 refit 前被拒绝。

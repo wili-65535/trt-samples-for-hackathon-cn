@@ -26,8 +26,8 @@
     default build_route = ''
     after assignment     = '-conv_use_long_w=off'
 
-    baseline plan size, 5 identical builds: [34900, 34900, 34052, 34900, 34492]
-    -> 3 distinct value(s), spread 848 B on a 34,052 B plan
+    baseline plan size, 5 identical builds: [34900, 34900, 34052, 34900, 34900]
+    -> 2 distinct value(s), spread 848 B on a 34,052 B plan
        The builder times tactics; a tie broken differently changes the plan. So a single
        build is not a baseline, and `size != baseline` is not evidence of anything.
        Band used below, with a 1,024 B margin: (33028, 35924)
@@ -37,7 +37,7 @@
 
     route                                plan size   verdict
     -conv_use_long_w=off                    34,900   inside the baseline band - no evidence of any effect
-    -conv_lowering=off                      34,052   inside the baseline band - no evidence of any effect
+    -conv_lowering=off                      34,900   inside the baseline band - no evidence of any effect
     -reshape_ppg=off                        34,900   inside the baseline band - no evidence of any effect
     -transpose_ppg=off                      34,900   inside the baseline band - no evidence of any effect
 
@@ -53,7 +53,7 @@
     -no_such_knob=on              False   -                       Build route knob '-no_such_knob' is not a valid knob. Use IB
     garbage                       False   -                       Build route token 'garbage' must match format -name=value (w
     -conv_use_long_w              False   -                       Build route token '-conv_use_long_w' must match format -name
-    -conv_use_long_w=maybe        True    -conv_use_long_w=maybe
+    -conv_use_long_w=maybe        True    -conv_use_long_w=maybe  
 
     -> the name is validated, the value is not, and the one case that silently does
        nothing is also the one the tuner claims to be using. Check a route against

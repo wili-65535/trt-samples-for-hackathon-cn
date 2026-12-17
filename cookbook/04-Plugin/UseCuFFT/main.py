@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Call cuFFT from a TensorRT plugin, and give the ONNX `DFT` operator somewhere to go.
 
 TensorRT has no FFT layer, and its ONNX parser rejects the `DFT` operator outright:

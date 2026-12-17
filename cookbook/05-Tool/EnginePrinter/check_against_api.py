@@ -15,33 +15,34 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import tensorrt as trt
 
-from tensorrt_cookbook import TRTWrapperV1, build_mnist_network_trt
+from tensorrt_cookbook import TRTWrapperV1, build_mnist_network_trt, print_engine_io_information
 
-output_path = Path(__file__).parent
-trt_file = output_path / "model-trained.trt"
+def check_engine_loading():
+    with TemporaryDirectory() as directory:
+        tw = TRTWrapperV1()
+        assert tw.build(build_mnist_network_trt(tw))
+        trt_file = Path(directory) / "model-trained.trt"
+        assert tw.serialize_engine(trt_file)
+        truncated_plan = Path(directory) / "truncated.plan"
+        truncated_plan.write_bytes(trt_file.read_bytes()[:32])
+        assert not print_engine_io_information(trt_file=truncated_plan), "Truncated plan was accepted"
+        print("Truncated plan rejected without an exception")
+
+        try:
+            from tensorrt_cookbook import parse_engine_information
+        except ImportError:
+            print("The optional internal engine parser is unavailable.")
+            return
+        info = parse_engine_information(trt_file)
+        assert info["plan"]["trtVersion"] == trt.__version__
+        print(f"Plan header and TensorRT API agree on version {trt.__version__}")
+
 
 if __name__ == "__main__":
-    """
-    Build an engine, then assert the parser agrees with the API about it.
-    This script is for catching the change of the TRT engine header, not for a user's example.
-    """
-    try:
-        from tensorrt_cookbook import parse_engine_information
-    except ImportError:
-        print("Use `TRT_COOKBOOK_ENGINE_INTERNAL=1` to enable the feature")
-        sys.exit(0)
-
-    tw = TRTWrapperV1()
-    tw.build(build_mnist_network_trt(tw))
-    tw.serialize_engine(trt_file)
-    info = parse_engine_information(trt_file)
-
-    assert info["plan"]["trtVersion"] == trt.__version__, \
-        f"TensorRT version of engine is {info['plan']['trtVersion']}, but current environment is {trt.__version__}"
-
+    check_engine_loading()
     print("Finish")

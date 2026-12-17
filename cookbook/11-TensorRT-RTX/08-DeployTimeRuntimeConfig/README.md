@@ -7,10 +7,9 @@
 > and coexists with `tensorrt` — they are separate Python modules and neither shadows the other).
 > Without it every case here prints `[SKIP] tensorrt_rtx is not installed` and exits 0.
 
-+ `01`–`07` each poke one RTX-only API. This example is about the deploy side as a workflow: the
-  plan is a fixed artefact and `IRuntimeConfig` is most of what is left. Four knobs are measured
-  here, and the RTX features that this machine cannot run are measured too, so the boundary is on
-  the page instead of in someone's head.
++ `01`–`07` each exercise one RTX-only API. This example builds one plan per invocation, then
+  uses that plan across processes to measure the effects of `IRuntimeConfig`. It also probes
+  compute-capability targeting, the refit build flags, and the engine-validity check.
 
 ## Running
 
@@ -98,7 +97,7 @@ builder_config.num_compute_capabilities = 2                            # allocat
 builder_config.set_compute_capability(trt.ComputeCapability.SM89, 0)   # -> True
 ```
 
-Done properly, the target really is baked in — five distinct plans for the same network:
+The B200 reference run produced five distinct plans for the same network:
 
 | Target | `set_compute_capability` | plan `sha256[:16]` |
 | ------ | ------------------------ | ------------------ |
@@ -113,24 +112,22 @@ rather than raising, and the build then silently produces a plan for the *curren
 the one you asked for. Check the return value — a cross-compiled plan that quietly targets the build
 machine is indistinguishable from a correct one until it reaches the deploy machine.
 
-In the RTX PRO 5000 run with TensorRT-RTX 1.7.1.116, the default and `CURRENT` (SM120) builds
-succeeded. The `SM75` cross-target rejected the FP32 matrix multiply, and the example failed when
-it tried to hash the missing plan. See the [B200 reference log](../../tests/output-sm100/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/log-main.py.log)
-and the [SM120 run log](../../tests/output-sm120/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/log-main.py.log).
+On RTX PRO 5000 with TensorRT-RTX 1.7.1.116, the `SM75` target accepts the compute capability but
+the builder rejects this FP32 matrix multiply. The example reports the rejected build and proceeds
+to the other targets. `CURRENT` and the explicit `SM120` target produced identical plans because both
+select the build GPU's compute capability. [B200 reference log](../../tests/output-sm100/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/log-main.py.log)
 
-## What does not work on this machine
+## Refit plan builds and engine validity
 
-Measured by `case_unavailable_here`, not assumed:
+The `case_refit_and_engine_validity` probe builds tiny matrix-multiply plans with and without
+refit flags, then compares `get_engine_validity()` with deserialization for ordinary plans with
+different targets. On RTX PRO 5000 with TensorRT-RTX 1.7.1.116, the `REFIT` and
+`STRIP_PLAN` + `REFIT` builds succeeded. The default and `CURRENT` plans reported `VALID` and
+deserialized. A plan built specifically for `SM89` reported `INVALID` and was rejected by the
+SM120 runtime.
 
-| Feature | Result |
-| ------- | ------ |
-| `STRIP_PLAN` + `REFIT` weightless engine | **cannot build.** `REFIT` alone fails too, on a bare 4x4 MatMul, with `Myelin ... CUDA error 222 loading a module`. Fails for every target compute capability, including `SM89` and `SM120` |
-| `get_engine_validity()` preflight | answers `INVALID` (reason code 2) for **every** plan, including ones it then deserializes and runs. A false negative, so it cannot be used as a preflight |
-
-`trt.ComputeCapability` enumerates SM75, SM80, SM86, SM89, SM120, SM121. This is a **B200, compute
-capability 10.0** — SM100 is not in that set, and TensorRT-RTX is off-label on a datacenter part. The
-weightless build-here / refit-and-run-there flow needs an actual RTX GPU. Re-run this example there
-before believing anything in this section is permanent.
+In the B200 reference run with TensorRT-RTX 1.6.1.120, refit plan builds reported a CUDA module
+loading error. The validity check reported `INVALID` even for plans that deserialized on B200.
 
 ## Gotcha
 

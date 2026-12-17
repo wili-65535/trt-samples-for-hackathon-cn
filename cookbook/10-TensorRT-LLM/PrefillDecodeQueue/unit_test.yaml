@@ -1,0 +1,8 @@
+version: 1
+name: 10-TensorRT-LLM/PrefillDecodeQueue
+enabled: true
+tags:
+  - multigpu
+timeout: 180
+run:
+  - python3 main.py > "${TRT_COOKBOOK_TEST_LOG_DIR:-.}/log-main.py.log" 2>&1

@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Context parallelism: split one attention model across GPUs along the sequence axis.
 
 `02-API/Layer/DistCollective` shows the collective operations one at a time on a
@@ -183,11 +184,12 @@ def build_attention_onnx() -> None:
 TEMPERATURE_LIMIT = 70  # Celsius, start measuring only below this
 COOLDOWN_TIMEOUT = 300  # Seconds
 
-def query_gpu(device: int) -> tuple:
+def query_gpu(device: int) -> tuple[int, int, float]:
     """Return `(sm_clock_MHz, max_sm_clock_MHz, temperature_C)` of one device."""
     command = ["nvidia-smi", "-i", str(device), "--query-gpu=clocks.sm,clocks.max.sm,temperature.gpu", "--format=csv,noheader,nounits"]
     process = subprocess.run(command, capture_output=True, text=True)
-    return tuple(int(value) for value in process.stdout.strip().split(","))
+    sm_clock, max_sm_clock, temperature = process.stdout.strip().split(",")
+    return int(sm_clock), int(max_sm_clock), float(temperature)
 
 def pick_device_list(n_device: int) -> list:
     """The `n_device` coolest GPUs, so a previous run's heat does not distort this one."""

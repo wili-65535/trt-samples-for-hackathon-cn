@@ -5,7 +5,7 @@
     layer types    : {'correlation': 2, 'custom_layer': 2, 'gemm': 1, 'kgen': 6, 'maxpool': 2}
     edge precisions: {'FP32': 10, 'INT32': 1}
     layers with a measured latency: 13
-    Highlighting the slowest layer: node_conv2d_1_myl0_4 (0.0115 ms)
+    Highlighting the slowest layer: __myl_MoveConc_myl0_1 (0.0231 ms)
     result-engine.gv                     12177 B   view with: dot or any Graphviz viewer
     result-engine.svg                    26212 B   view with: any image viewer or browser
     result-engine.html                   15754 B   view with: any browser
@@ -23,7 +23,7 @@
       profile 1:  12 layers
     the 2 copies are the same topology with the same shapes: every dynamic
     dimension reads -1 in all of them, and the profile's min/opt/max is not in this file.
-    what differs is the tactic: 7 of the 12 paired layers picked a different kernel,
+    what differs is the tactic: 9 of the 12 paired layers picked a different kernel,
       __myl_CastReshCast     …tReshCast_0x7e556c1fcf49 | …tReshCast_0x9895b24d9b7c
       __myl_DivTopk          …l_DivTopk_0xd338bd079653 | …l_DivTopk_0x56c8f105f2ea
       __myl_MaxrSubExpSum    …SubExpSum_0x9b491439b1ec | …SubExpSum_0x6d8faa0db2cd
@@ -31,6 +31,8 @@
       __myl_Resh             …_myl_Resh_0x183470726890 | …_myl_Resh_0xedb030253748
       node_conv2d            …tilesize128x16x64_stage1 | …tilesize128x32x64_stage1
       node_linear            …sm80_xmma_gemm_ | …sm86_xmma_gemm_
+      node_max_pool2d        …OPAGATE_NAN_3D | …OPAGATE_NAN_2D
+      node_max_pool2d_1      …OPAGATE_NAN_3D | …OPAGATE_NAN_2D
     and a tactic reaches the drawing through the node tooltip alone, so a second
     picture would be the first one with different hover text.
     12 nodes, 12 edges (0 back-edge), 3 bindings
@@ -66,7 +68,7 @@ Succeed saving result-engine.onnx:    13 Nodes,    17 tensors
     opset imports: [('<default>', 11), ('trt.engine', 1)]
     `onnx.checker` passes, so tooling other than Netron will also read this file.
     Latency attribute, for example on __mye714_myl0_0:
-        {'name': '__mye714_myl0_0', 'timeMs': 48.0415, 'averageMs': 0.0011523, 'medianMs': 0.001152, 'percentage': 2.19143}
+        {'name': '__mye714_myl0_0', 'timeMs': 68.9221, 'averageMs': 0.00172854, 'medianMs': 0.001728, 'percentage': 2.17642}
 Removed 16 dangling input tensors (read but never written, and not graph inputs):
     l2_cache_management_device_0_myl0
     l2_cache_management_host_0_myl0
@@ -121,15 +123,15 @@ Succeed saving result-engine-model-redundant.onnx:     1 Nodes,     3 tensors
 ============================== End   [case_export_onnx_corpus]
 ============================== Start [case_export_onnx_control_flow,(),{}]
     reference-cyclic-no-subgraph.onnx: onnx.load works, onnx.checker rejects it as expected
-        Nodes in a graph must be topologically sorted, however input 'loop_back' of node:
+        Nodes in a graph must be topologically sorted, however input 'loop_back' of node: 
     model-loop (a Loop and nothing else)
 Removed 3 dangling input tensors (read but never written, and not graph inputs):
     l2_cache_management_device_0_myl0
     l2_cache_management_host_0_myl0
     l2_cache_policy_inputs_0_myl0
 [W] Found distinct tensors that share the same name:
-[id: 136198588819136] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588814384] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109947824] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109951184] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [mov__mye64_myl0_4 (memset)
 	Inputs: [
@@ -151,8 +153,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '', 'StreamId': '0', 'Metadata': '', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0': '(Linear) Row major linear format Int32->Unknown', '__d^M1i32_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588820960] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
-[id: 136198588816832] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
+[id: 136742109940240] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
+[id: 136742135330144] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_5 (kgen)
 	Inputs: [
@@ -174,8 +176,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0x928c7dd2c2cebb44760c202be1a2dc82', 'StreamId': '0', 'Metadata': '', 'Latency': '', 'TensorInfo': "{'y': '(Linear) Row major linear format Float->Unknown', '$$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0': '(Linear) Row major linear format Float->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588819136] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588814384] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109947824] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109951184] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [mov__mye64_myl0_4 (memset)
 	Inputs: [
@@ -197,8 +199,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '', 'StreamId': '0', 'Metadata': '', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0': '(Linear) Row major linear format Int32->Unknown', '__d^M1i32_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588820960] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
-[id: 136198588816832] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
+[id: 136742109940240] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
+[id: 136742135330144] Variable ($$myelin$$(Unnamed Loop* 0)^body_value_in.2_myl0): (shape=[4], dtype=<class 'numpy.float32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_5 (kgen)
 	Inputs: [
@@ -247,8 +249,8 @@ Removed 14 dangling input tensors (read but never written, and not graph inputs)
     l2_cache_policy_inputs_8_myl0
     l2_cache_policy_inputs_9_myl0
 [W] Found distinct tensors that share the same name:
-[id: 136198588819280] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588822496] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109952768] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109941920] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_15 (kgen)
 	Inputs: [
@@ -274,8 +276,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_GathAddReshScat_0xa42abf7d3a44ad2265b68622997ac33d', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]\x1f[ONNX Layer: Gather_27 | sub_graph1 (then_branch) | If_26 (If)]\x1f[ONNX Layer: Add_28 | sub_graph1 (then_branch) | If_26 (If)]\x1f[ONNX Layer: ScatterND_50 | sub_graph1 (then_branch) | If_26 (If)]', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^27.4_myl0': '(Linear) Row major linear format Int32->Unknown', '__myln_k_arg__bb181_2_myl0@2': '(Linear) Row major linear format Int64->Unknown', '$$myelin$$(Unnamed Loop* 0)^c.3_myl0': '(Linear) Row major linear format Int32->Unknown', 'y': '(Linear) Row major linear format Int32->Unknown', '$$myelin$$(Unnamed Loop* 0)^ONNXTRT_castHelper_4_output.3_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588822496] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588820288] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109941920] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109947920] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_GathAddReshScat_myl0_17 (kgen)
 	Inputs: [
@@ -301,8 +303,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0xe93dd59ca2413f8d3ef18b533c4bbe35', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]', 'Latency': '', 'TensorInfo': "{'y': '(Linear) Row major linear format Int32->Unknown', '$$myelin$$(Unnamed Loop* 0)^27.4_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588817696] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
-[id: 136198588814720] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
+[id: 136742109945040] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
+[id: 136742109947968] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_8 (kgen)
 	Inputs: [
@@ -323,8 +325,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0xeed08b8c7b9aa42768de51557f8d9ebf', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 20) [ElementWise]_output.3_myl0': '(Linear) Row major linear format Int64->Unknown', '$$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0': '(Linear) Row major linear format Int64->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588819856] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588817744] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109944128] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109945424] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [mov__mye118_myl0_7 (memset)
 	Inputs: [
@@ -345,8 +347,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '', 'StreamId': '0', 'Metadata': '', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^ElementWise 2 Output .3_myl0': '(Linear) Row major linear format Int32->Unknown', '$$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588815584] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588815392] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109946144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109952144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_5 (kgen)
 	Inputs: [
@@ -367,8 +369,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0x2cf09ded5a71659fa62382173f4ade22', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^27.4_myl0': '(Linear) Row major linear format Int32->Unknown', 'y': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588815392] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588815584] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109952144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109946144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_23 (kgen)
 	Inputs: [
@@ -389,8 +391,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0x9794a96d0a6dcce528f1ca21717eaebb', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]', 'Latency': '', 'TensorInfo': "{'y': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588819280] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588822496] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109952768] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109941920] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_15 (kgen)
 	Inputs: [
@@ -416,8 +418,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_GathAddReshScat_0xa42abf7d3a44ad2265b68622997ac33d', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]\x1f[ONNX Layer: Gather_27 | sub_graph1 (then_branch) | If_26 (If)]\x1f[ONNX Layer: Add_28 | sub_graph1 (then_branch) | If_26 (If)]\x1f[ONNX Layer: ScatterND_50 | sub_graph1 (then_branch) | If_26 (If)]', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^27.4_myl0': '(Linear) Row major linear format Int32->Unknown', '__myln_k_arg__bb181_2_myl0@2': '(Linear) Row major linear format Int64->Unknown', '$$myelin$$(Unnamed Loop* 0)^c.3_myl0': '(Linear) Row major linear format Int32->Unknown', 'y': '(Linear) Row major linear format Int32->Unknown', '$$myelin$$(Unnamed Loop* 0)^ONNXTRT_castHelper_4_output.3_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588822496] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588820288] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109941920] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109947920] Variable ($$myelin$$(Unnamed Loop* 0)^27.4_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_GathAddReshScat_myl0_17 (kgen)
 	Inputs: [
@@ -443,8 +445,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0xe93dd59ca2413f8d3ef18b533c4bbe35', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]', 'Latency': '', 'TensorInfo': "{'y': '(Linear) Row major linear format Int32->Unknown', '$$myelin$$(Unnamed Loop* 0)^27.4_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588817696] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
-[id: 136198588814720] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
+[id: 136742109945040] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
+[id: 136742109947968] Variable ($$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0): (shape=[1], dtype=<class 'numpy.int64'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_8 (kgen)
 	Inputs: [
@@ -465,8 +467,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0xeed08b8c7b9aa42768de51557f8d9ebf', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 20) [ElementWise]_output.3_myl0': '(Linear) Row major linear format Int64->Unknown', '$$myelin$$(Unnamed Loop* 0)^(Unnamed Layer* 19) [Recurrence]_output.2_myl0': '(Linear) Row major linear format Int64->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588819856] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588817744] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109944128] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109945424] Variable ($$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [mov__mye118_myl0_7 (memset)
 	Inputs: [
@@ -487,8 +489,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '', 'StreamId': '0', 'Metadata': '', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^ElementWise 2 Output .3_myl0': '(Linear) Row major linear format Int32->Unknown', '$$myelin$$(Unnamed Loop* 0)^Recurrence 0 Output .2_myl0': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588815584] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588815392] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109946144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109952144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_5 (kgen)
 	Inputs: [
@@ -509,8 +511,8 @@ Producer node(s) of second tensor:
 Attributes: OrderedDict({'Constants': '[]', 'TacticName': '__myl_Move_0x2cf09ded5a71659fa62382173f4ade22', 'StreamId': '0', 'Metadata': '[ONNX Layer: If_26]', 'Latency': '', 'TensorInfo': "{'$$myelin$$(Unnamed Loop* 0)^27.4_myl0': '(Linear) Row major linear format Int32->Unknown', 'y': '(Linear) Row major linear format Int32->Unknown'}"})
 Domain: trt.engine]
 [W] Found distinct tensors that share the same name:
-[id: 136198588815392] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
-[id: 136198588815584] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109952144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
+[id: 136742109946144] Variable (y): (shape=[1], dtype=<class 'numpy.int32'>)
 Note: Producer node(s) of first tensor:
 [__myl_Move_myl0_23 (kgen)
 	Inputs: [

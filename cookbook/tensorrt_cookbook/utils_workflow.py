@@ -22,7 +22,6 @@ from pathlib import Path
 import onnx
 import onnxruntime
 import torch
-from polygraphy.backend.onnx.loader import fold_constants
 
 from .utils_network import parse_onnx
 
@@ -184,6 +183,8 @@ def check_torch_operator(
         onnx_file_po = onnx_file
         if b_polygraphy:
             try:
+                from polygraphy.backend.onnx.loader import fold_constants
+
                 onnx_file_po = Path(str(onnx_file)[:-5] + "-po.onnx")
                 onnx_model = onnx.load(onnx_file)
                 onnx_model = fold_constants(onnx_model, allow_onnxruntime_shape_inference=True)

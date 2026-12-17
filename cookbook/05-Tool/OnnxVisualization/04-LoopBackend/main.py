@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """What the `Loop` back end actually costs and buys, on a real model.
 
 `01-SubgraphInONNX/02-scaling.py` measured this on hand-built models. Here the

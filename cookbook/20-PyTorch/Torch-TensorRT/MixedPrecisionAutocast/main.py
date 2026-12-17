@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Getting FP16 / BF16 out of a strongly typed TensorRT 11 network.
 
 TensorRT 11 networks are **strongly typed**: the network says what precision each

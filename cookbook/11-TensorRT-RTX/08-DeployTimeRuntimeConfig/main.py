@@ -49,9 +49,7 @@ STRATEGY = {
 }
 
 def build_plan() -> int:
-    """Build the deploy artefact once. Nothing here is RTX-specific; the RTX part is the deploy side."""
-    if PLAN_FILE.exists():
-        return PLAN_FILE.stat().st_size
+    """Build one plan for the installed TensorRT-RTX version and current GPU."""
     logger = trt.Logger(trt.Logger.ERROR)
     builder = trt.Builder(logger)
     builder_config = builder.create_builder_config()
@@ -78,6 +76,12 @@ def build_plan() -> int:
         raise RuntimeError("Fail building engine bytes")
     PLAN_FILE.write_bytes(bytes(engine_bytes))
     return PLAN_FILE.stat().st_size
+
+def load_plan(runtime):
+    engine = runtime.deserialize_cuda_engine(PLAN_FILE.read_bytes())
+    if engine is None:
+        raise RuntimeError(f"Failed to deserialize the TensorRT-RTX plan {PLAN_FILE}")
+    return engine
 
 def infer(engine, runtime_config, shape):
     """One inference from a cold execution context. Returns (wall seconds, output checksum)."""
@@ -136,7 +140,7 @@ def sm_clock() -> str:
 def child(mode: str, argument: str) -> None:
     """A fresh process. JIT state does not survive it, which is the entire point of the measurement."""
     runtime = trt.Runtime(trt.Logger(trt.Logger.ERROR))
-    engine = runtime.deserialize_cuda_engine(PLAN_FILE.read_bytes())
+    engine = load_plan(runtime)
     runtime_config = engine.create_runtime_config()
     # The runtime cache must stay referenced from Python: dropping it after set_runtime_cache
     # segfaults the process, the config does not keep it alive.
@@ -162,7 +166,7 @@ def spawn(mode: str, argument: str, env: dict = None) -> dict:
     environment = dict(os.environ, **(env or {}))
     process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "child", mode, argument], capture_output=True, text=True, env=environment)
     if process.returncode != 0 or not process.stdout.strip():
-        raise RuntimeError(f"child({mode},{argument}) failed rc={process.returncode}: {process.stderr[-400:]}")
+        raise RuntimeError(f"child({mode},{argument}) failed rc={process.returncode}\n{process.stdout}{process.stderr}")
     return json.loads(process.stdout.strip().splitlines()[-1])
 
 @case_mark
@@ -231,7 +235,7 @@ def case_dynamic_shape_specialization():
 def case_cuda_graph_strategy():
     """WHOLE_GRAPH_CAPTURE removes launch overhead. That only helps if launch overhead is the cost."""
     runtime = trt.Runtime(trt.Logger(trt.Logger.ERROR))
-    engine = runtime.deserialize_cuda_engine(PLAN_FILE.read_bytes())
+    engine = load_plan(runtime)
     print(f"    clock now: {sm_clock()}")
     print("    strategy               steady state   checksum")
     print("    " + "-" * 50)
@@ -288,17 +292,25 @@ def case_compute_capability_targeting():
     for name in [None, "CURRENT", "SM75", "SM89", "SM120"]:
         capability = None if name is None else getattr(trt.ComputeCapability, name)
         ok, plan = tiny_plan(logger, compute_capability=capability)
+        if capability is not None and not ok:
+            raise RuntimeError(f"Failed to set compute capability {name}")
+        if plan is None:
+            if name in (None, "CURRENT"):
+                raise RuntimeError(f"Failed to build the required plan for target {name}")
+            print(f"    {name:<13} {str(ok):<24} build rejected")
+            continue
         digest[str(name)] = hashlib.sha256(bytes(plan)).hexdigest()[:16]
         print(f"    {str(name):<13} {str(ok):<24} {digest[str(name)]}")
-    assert len(set(digest.values())) == len(digest), "each target must produce a distinct plan"
-    print(f"\n    All {len(digest)} plans differ, so the target really is baked in. Note the failure mode:")
+    print(f"\n    {len(digest)} successful builds produced {len(set(digest.values()))} distinct plans.")
+    print("    CURRENT and an explicit target for the build GPU can produce the same plan.")
+    print("    Check the return value when setting a target:")
     print("    at the default 0 slots set_compute_capability returns False, and the build then")
     print("    silently produces a plan for the current device instead of the one you asked for.")
     return
 
 @case_mark
-def case_unavailable_here():
-    """What the RTX deploy story promises that this machine still cannot run."""
+def case_refit_and_engine_validity():
+    """Probe support for refit plans and compare validity with deserialization."""
     logger = trt.Logger(trt.Logger.ERROR)
     device = subprocess.run(["nvidia-smi", "--query-gpu=name,compute_cap", "--format=csv,noheader", "-i", "0"], capture_output=True, text=True).stdout.strip()
     print(f"    device      : {device}")
@@ -308,24 +320,20 @@ def case_unavailable_here():
     for label, flags, capability in [("no flags", (), None), ("REFIT", (trt.BuilderFlag.REFIT, ), None), ("STRIP_PLAN + REFIT", (trt.BuilderFlag.STRIP_PLAN, trt.BuilderFlag.REFIT), None), ("REFIT, target SM89", (trt.BuilderFlag.REFIT, ), trt.ComputeCapability.SM89), ("REFIT, target SM120", (trt.BuilderFlag.REFIT, ), trt.ComputeCapability.SM120)]:
         _, plan = tiny_plan(logger, *flags, compute_capability=capability)
         print(f"      {label:<22} -> {'None' if plan is None else f'{plan.nbytes:,} bytes'}")
-    print("    (each failure logs 'Myelin ... CUDA error 222 loading a module' on stderr)")
 
     runtime = trt.Runtime(logger)
-    print("\n    get_engine_validity, on plans that all deserialize and run:")
+    print("\n    get_engine_validity and deserialization on the current GPU:")
     for name in [None, "CURRENT", "SM89"]:
         capability = None if name is None else getattr(trt.ComputeCapability, name)
         _, plan = tiny_plan(logger, compute_capability=capability)
+        if plan is None:
+            print(f"      {str(name):<10} build rejected")
+            continue
         validity = runtime.get_engine_validity(bytes(plan))
         engine = runtime.deserialize_cuda_engine(bytes(plan))
         print(f"      {str(name):<10} validity={str(validity):<40} deserialize={'ok' if engine else 'FAIL'}")
     print(f"    runtime.engine_header_size = {runtime.engine_header_size}")
 
-    print("\n    So two things remain unavailable here. REFIT never builds, for any target, which")
-    print("    takes the whole weightless-engine story (STRIP_PLAN + REFIT, ship, refit at deploy)")
-    print("    with it. And get_engine_validity answers INVALID for every plan, including ones it")
-    print("    then deserializes and runs -- a false negative, so it cannot be used as a preflight.")
-    print("    TensorRT-RTX enumerates SM75/80/86/89/120/121 and this is an SM100 datacenter part,")
-    print("    outside the set it targets. Re-run on an actual RTX GPU before trusting this list.")
     return
 
 def main() -> None:
@@ -334,7 +342,7 @@ def main() -> None:
     case_dynamic_shape_specialization()
     case_cuda_graph_strategy()
     case_compute_capability_targeting()
-    case_unavailable_here()
+    case_refit_and_engine_validity()
     return
 
 if __name__ == "__main__":

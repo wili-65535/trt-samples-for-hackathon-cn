@@ -38,7 +38,7 @@ Batch 16 另外验证两个宿主线程分别从自己的 CUDA stream 提交完�
 
 ## SM120 实测
 
-RTX PRO 5000（SM120），PyTorch `2.14.0a0+b2c75dd062.nv26.09`，CUDA 13.4。表中为 p50，单位 ms。完整日志同时记录了 p95 和数值误差。 [测试日志](../../tests/output-sm120/20-PyTorch/MultiStream/log-main.py.two-towers-fixed.log)
+RTX PRO 5000（SM120），PyTorch `2.14.0a0+b2c75dd062.nv26.09`，CUDA 13.4。表中为 p50，单位 ms。
 
 | 路线                     |      Batch 1 |     Batch 16 |
 | ------------------------ | -----------: | -----------: |
@@ -54,4 +54,6 @@ RTX PRO 5000（SM120），PyTorch `2.14.0a0+b2c75dd062.nv26.09`，CUDA 13.4。�
 | 拆包 AOTI 单流 replay    |        0.130 |        0.242 |
 | 拆包 AOTI 双流 replay    |    **0.093** |    **0.196** |
 
-整图 AOTI 显式双流通过两档数值校验，最大绝对概率误差分别为 0.0002597 和 0.0003107。Profiler 确认两档均在两条 CUDA stream 上提交 kernel。它的 p50 略高于整图单流。使用相同的两个 AOTI 子包时，双流 replay 相较单流 replay 将 batch 1 和 16 的 p50 分别降低约 28% 和 19%。Runner pool 的 1 和 2 runner 均验证通过。 [GPU trace 摘要](../../tests/output-sm120/20-PyTorch/MultiStream/log-stream-profile.two-towers-fixed.log)
+整图 AOTI 显式双流通过两档数值校验，最大绝对概率误差分别为 0.0002597 和 0.0003107。Profiler 确认两档均在两条 CUDA stream 上提交 kernel。它的 p50 略高于整图单流。使用相同的两个 AOTI 子包时，双流 replay 相较单流 replay 将 batch 1 和 16 的 p50 分别降低约 28% 和 19%。Runner pool 的 1 和 2 runner 均验证通过。
+
+[本轮 SM120 测试日志](../../tests/output-sm120/retry-pytorch-multistream-probabilities/20-PyTorch/MultiStream/log-main.py.log)

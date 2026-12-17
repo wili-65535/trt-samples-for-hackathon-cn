@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Swap new weights into a compiled module without recompiling: `refit_module_weights`.
 
 Compilation is the expensive step. When only the *weights* change -- a new checkpoint, a

@@ -1,0 +1,85 @@
+[TensorRT-Cookbook] Version: 2.0.0
+[12/17/2026-05:41:55] [TRT] [E] IBuilderConfig::setComputeCapability: Error Code 3: API Usage Error (Parameter check failed, condition: index >= 0 && index < std::ssize(mConfig.computeCapabilities). Index of compute capability is not in a valid range. In setComputeCapability at /_src/optimizer/api/builderConfig.cpp:796)
+[12/17/2026-05:41:55] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 1: Myelin ([pass.cpp:337: check_turing_op_compatibility] Cannot compile operation '(Unnamed Layer* 1) [Matrix Multiply]' for Turing (SM75): FP32 GEMM is not supported. In compileGraph at /_src/optimizer/myelin/codeGenerator.cpp:2012)
+plan: 1,062,548 bytes
+============================== Start [case_runtime_cache_across_processes,(),{}]
+    clock now: 180 MHz / 38.83 C
+    driver cache   run                    loaded   first inference   cache blob
+    ----------------------------------------------------------------------------
+    enabled        cold, no cache file   False         791.8 ms      470,482
+    enabled        warm, cache file      True           25.9 ms      470,482
+    DISABLED       cold, no cache file   False         803.7 ms      470,482
+    DISABLED       warm, cache file      True           45.4 ms      470,482
+
+    driver cache enabled   -> runtime cache is worth  30.6x
+    driver cache DISABLED  -> runtime cache is worth  17.7x
+
+    With the driver cache disabled the numbers are reproducible: a 470,482 byte
+    runtime-cache file turns a 804 ms first inference into 45 ms.
+    With it enabled the cold number is whatever the shared on-disk cache happens to hold
+    (155 to 654 ms across repeated runs here), so the ratio moves between ~7x and ~28x
+    without anything about TensorRT changing. The warm number is stable either way --
+    that is the one to quote. A server that restarts without shipping this file pays the
+    compile again, and cannot rely on the driver cache to hide it.
+============================== End   [case_runtime_cache_across_processes]
+============================== Start [case_dynamic_shape_specialization,(),{}]
+    Each row is its own process, with an empty runtime cache.
+    n=8 is the profile's opt shape, n=13 has never been seen.
+
+    strategy   rep     n=8 first     n=13 first     n=13 again
+    ------------------------------------------------------------------
+    NONE       0          204.7 ms       18.7 ms       15.3 ms
+    NONE       1          213.0 ms       14.8 ms       14.4 ms
+    NONE       2          192.1 ms       13.4 ms       12.8 ms
+
+    LAZY       0          163.2 ms       16.5 ms       19.0 ms
+    LAZY       1          200.2 ms       16.9 ms       17.4 ms
+    LAZY       2          173.9 ms       19.0 ms       19.0 ms
+
+    EAGER      0          250.6 ms       73.1 ms       22.1 ms
+    EAGER      1          236.2 ms       71.4 ms       22.3 ms
+    EAGER      2          241.2 ms       73.5 ms       22.4 ms
+
+    median first inference at the unseen shape: NONE 14.8 ms, LAZY 16.9 ms, EAGER 73.1 ms
+    EAGER is 4.9x *slower* than NONE at a shape the engine has
+    not seen, which is the opposite of what the name suggests. Eager specialization
+    compiles a shape-specialized kernel up front; on this engine that costs more than
+    the generic kernel it replaces saves. All three agree numerically.
+============================== End   [case_dynamic_shape_specialization]
+============================== Start [case_cuda_graph_strategy,(),{}]
+    clock now: 2370 MHz / 39.88 C
+    strategy               steady state   checksum
+    --------------------------------------------------
+    DISABLED                  0.3334 ms   139181.6875
+    WHOLE_GRAPH_CAPTURE       0.3445 ms   139181.6875
+
+    ratio 0.97x, clock now 2385 MHz / 39.88 C
+    6 convolutions at 8x64x64x64 are compute bound, so there is no launch
+    overhead left for graph capture to remove. Reach for it when the engine is many
+    small kernels, not when it is a few large ones.
+============================== End   [case_cuda_graph_strategy]
+============================== Start [case_compute_capability_targeting,(),{}]
+    ComputeCapability enumerators: ['SM120', 'SM121', 'SM75', 'SM80', 'SM86', 'SM89']
+    a fresh builder_config has num_compute_capabilities = 0
+    set_compute_capability(SM89, 0) with 0 slots -> False   <- a False return, not an exception
+    after num_compute_capabilities = 2           -> True
+
+    target        set_compute_capability   plan sha256[:16]
+    ------------------------------------------------------------
+    None          None                     37d3aa2e134614bb
+    CURRENT       True                     e2623dcde3ebb236
+    SM75          True                     build rejected
+    SM89          True                     696d8abdfa1de040
+    SM120         True                     e2623dcde3ebb236
+Traceback (most recent call last):
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 349, in <module>
+    main()
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 341, in main
+    case_compute_capability_targeting()
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/tensorrt_cookbook/utils_cookbook.py", line 590, in f_with_mark
+    result = f(*args, **kargs)
+             ^^^^^^^^^^^^^^^^^
+  File "/work/trt-samples-for-hackathon-cn-wili/cookbook/11-TensorRT-RTX/08-DeployTimeRuntimeConfig/main.py", line 302, in case_compute_capability_targeting
+    assert len(set(digest.values())) == len(digest), "each target must produce a distinct plan"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: each target must produce a distinct plan

@@ -55,8 +55,7 @@ python3 main.py
 - **AOTI** 用 `freezing + max_autotune` 把 batch 1–16 的动态模型编译一次。Python 和 C++ 进程
   各自以单线程模式加载同一个包，切换 batch 时由已编译的包处理。日志单独报告导出、打包和加载耗时。
 - **首调用与稳态** 本次 JIT `max-autotune` 的逐形状首调用约为 18.34–19.36 秒。
-  AOTI 编译打包复用了本轮验证的缓存，耗时约 7.48 秒。逐形状首调用、图数、JIT kernel 数和峰值
-  分配量见 [SM120 实测日志](../../tests/output-sm120/20-PyTorch/TorchCompile/log-main.py.merged-workflows.log)。
+  AOTI 编译打包复用了本轮验证的缓存，耗时约 7.48 秒。
 
 ## 动态形状与重编译
 
@@ -111,3 +110,5 @@ PyTorch 已弃用 TorchScript。这段保留 CPU 上带 `if x.sum() > 0` 的小�
 
 Trace 的检查只覆盖提供的输入。Script 需要访问源码，并受 TorchScript 支持的 Python 子集和算子限制。
 [TorchScript 文档](https://docs.pytorch.org/docs/2.15/jit.html) · [trace 文档](https://docs.pytorch.org/docs/2.15/generated/torch.jit.trace.html) · [script 文档](https://docs.pytorch.org/docs/2.15/generated/torch.jit.script.html)
+
+[本轮 SM120 测试日志](../../tests/output-sm120/20-PyTorch/TorchCompile/log-main.py.log)

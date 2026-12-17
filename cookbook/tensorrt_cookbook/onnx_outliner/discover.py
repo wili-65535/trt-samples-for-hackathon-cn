@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """P2 path A -- serially repeated blocks as repeated substrings.
 
 Once the DAG is flattened with the canonical order from ordering.py, a stack of

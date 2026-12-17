@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Splice a second ONNX file onto the first, then move post-processing into the graph.
 
 Exporters often hand you a model in pieces -- a body and a head, a backbone and a detector -- and

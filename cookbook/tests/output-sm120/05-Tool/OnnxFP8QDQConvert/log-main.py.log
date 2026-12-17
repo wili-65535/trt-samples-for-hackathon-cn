@@ -9,7 +9,7 @@
         -> the custom operators became real QUANTIZE / DEQUANTIZE layers, no conversion needed
     onnx.checker accepts it            : True (a custom domain is legal ONNX)
     onnxruntime loads it               : False
-        [ONNXRuntimeError] : 1 : FAIL : Load model from /work/cookbook-sm120-sweep.0YXbyh5j/cookbook/07-Tool/OnnxFP8QDQConvert/model-te_custom_op.onnx failed:Fatal error: trt:TRT_FP8QuantizeLinear(-1) is not a registered function/op
+        [ONNXRuntimeError] : 1 : FAIL : Load model from /work/trt-samples-for-hackathon-cn-wili/cookbook/05-Tool/OnnxFP8QDQConvert/model-te_custom_op.onnx failed:Fatal error: trt:TRT_FP8QuantizeLinear(-1) is not a registered function/op
 ============================== End   [case_who_can_read_the_custom_op]
 ============================== Start [case_convert,(),{}]
     rewritten: {'quantize': 2, 'dequantize': 2, 'cast_removed': 3, 'scale_recast': 3}

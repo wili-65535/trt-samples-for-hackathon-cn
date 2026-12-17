@@ -2,6 +2,8 @@
 
 + Examples of using TensorRT plugins.
 
+[Resource-2](Resource-2/README.md) verifies shared GPU weights and the last-reference release across engines.
+
 ## APIs
 
 + Example of showing all APIs of plugin.

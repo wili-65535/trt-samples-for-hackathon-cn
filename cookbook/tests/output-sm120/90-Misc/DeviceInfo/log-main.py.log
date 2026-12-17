@@ -1,96 +1,91 @@
-CUDA device count: 1
-================================================================ Device 0
-ECCEnabled                               = 1
-accessPolicyMaxWindowSize                = 134217728
-asyncEngineCount                         = 2
-canMapHostMemory                         = 1
-canUseHostPointerForRegisteredMem        = 1
-clusterLaunch                            = 1
-computePreemptionSupported               = 1
-concurrentKernels                        = 1
-concurrentManagedAccess                  = 1
-cooperativeLaunch                        = 1
-deferredMappingCudaArraySupported        = 1
-deviceNumaConfig                         = 0
-deviceNumaId                             = -1
-directManagedMemAccessFromHost           = 0
-getPtr()                                 = 273553072
-globalL1CacheSupported                   = 1
-gpuDirectRDMAFlushWritesOptions          = 1
-gpuDirectRDMASupported                   = 1
-gpuDirectRDMAWritesOrdering              = 100
-gpuPciDeviceID                           = 733155550
-gpuPciSubsystemID                        = 541921502
-hostNativeAtomicSupported                = 0
-hostNumaId                               = 0
-hostNumaMultinodeIpcSupported            = 0
-hostRegisterReadOnlySupported            = 0
-hostRegisterSupported                    = 1
-integrated                               = 0
-ipcEventSupported                        = 1
-isMultiGpuBoard                          = 0
-l2CacheSize                              = 100663296
-localL1CacheSupported                    = 1
-luid                                     = b'\x00\x00\x00\x00\x00\x00\x00\x00'
-luidDeviceNodeMask                       = 0
-major                                    = 12
-managedMemory                            = 1
-maxBlocksPerMultiProcessor               = 24
-maxGridSize                              = [2147483647, 65535, 65535]
-maxSurface1D                             = 32768
-maxSurface1DLayered                      = [32768, 2048]
-maxSurface2D                             = [131072, 65536]
-maxSurface2DLayered                      = [32768, 32768, 2048]
-maxSurface3D                             = [16384, 16384, 16384]
-maxSurfaceCubemap                        = 32768
-maxSurfaceCubemapLayered                 = [32768, 2046]
-maxTexture1D                             = 131072
-maxTexture1DLayered                      = [32768, 2048]
-maxTexture1DMipmap                       = 32768
-maxTexture2D                             = [131072, 65536]
-maxTexture2DGather                       = [32768, 32768]
-maxTexture2DLayered                      = [32768, 32768, 2048]
-maxTexture2DLinear                       = [131072, 65000, 2097120]
-maxTexture2DMipmap                       = [32768, 32768]
-maxTexture3D                             = [16384, 16384, 16384]
-maxTexture3DAlt                          = [8192, 8192, 32768]
-maxTextureCubemap                        = 32768
-maxTextureCubemapLayered                 = [32768, 2046]
-maxThreadsDim                            = [1024, 1024, 64]
-maxThreadsPerBlock                       = 1024
-maxThreadsPerMultiProcessor              = 1536
-memPitch                                 = 2147483647
-memoryBusWidth                           = 384
-memoryPoolSupportedHandleTypes           = 1
-memoryPoolsSupported                     = 1
-minor                                    = 0
-mpsEnabled                               = 0
-multiGpuBoardGroupID                     = 0
-multiProcessorCount                      = 110
-name                                     = b'NVIDIA RTX PRO 5000 Blackwell'
-pageableMemoryAccess                     = 1
-pageableMemoryAccessUsesHostPageTables   = 0
-pciBusID                                 = 1
-pciDeviceID                              = 0
-pciDomainID                              = 0
-persistingL2CacheMaxSize                 = 62914560
-regsPerBlock                             = 65536
-regsPerMultiprocessor                    = 65536
-reservedSharedMemPerBlock                = 1024
-sharedMemPerBlock                        = 49152
-sharedMemPerBlockOptin                   = 101376
-sharedMemPerMultiprocessor               = 102400
-sparseCudaArraySupported                 = 1
-streamPrioritiesSupported                = 1
-surfaceAlignment                         = 512
-tccDriver                                = 0
-textureAlignment                         = 512
-texturePitchAlignment                    = 32
-timelineSemaphoreInteropSupported        = 1
-totalConstMem                            = 65536
-totalGlobalMem                           = 50817335296
-unifiedAddressing                        = 1
-unifiedFunctionPointers                  = 1
-uuid                                     = bytes : afce5bf6f63ef2d3d80206f73a12f153
-warpSize                                 = 32
+CUDA Runtime 13.4, device count: 2
+
+CUDA device 0
+  name: NVIDIA RTX PRO 5000 Blackwell
+  uuid: db8baf6a-5570-fda4-7bd9-af7ee3caf573
+  compute_capability_major: 12
+  compute_capability_minor: 0
+  total_memory_bytes: 50819694592
+  multiprocessor_count: 110
+  l2_cache_bytes: 100663296
+  memory_bus_width_bits: 384
+  warp_size: 32
+  max_threads_per_block: 1024
+  max_threads_per_multiprocessor: 1536
+  shared_memory_per_block_bytes: 49152
+  shared_memory_per_block_optin_bytes: 101376
+  shared_memory_per_multiprocessor_bytes: 102400
+  registers_per_multiprocessor: 65536
+  pci_domain_id: 0
+  pci_bus_id: 82
+  pci_device_id: 0
+  integrated: 0
+  multi_gpu_board: 0
+  ecc_enabled: 1
+  async_engine_count: 2
+  managed_memory: 1
+  concurrent_managed_access: 1
+  memory_pools_supported: 1
+  gpu_direct_rdma_supported: 1
+  cooperative_launch: 1
+  cluster_launch: 1
+  max_grid_size: [2147483647, 65535, 65535]
+  max_threads_dim: [1024, 1024, 64]
+  registers_per_block: 65536
+  sm_clock_rate_khz: 2377000
+  memory_clock_rate_khz: 14001000
+  nvidia-smi telemetry
+    driver_version: 620.75
+    temperature_c: 41.75
+    power_w: 63.00
+    gpu_utilization_percent: 0
+    current_sm_clock_mhz: 2370
+    current_memory_clock_mhz: 13365
+
+CUDA device 1
+  name: NVIDIA RTX PRO 5000 Blackwell
+  uuid: 1767d1de-edc9-9cef-e470-13f1e645c393
+  compute_capability_major: 12
+  compute_capability_minor: 0
+  total_memory_bytes: 50819694592
+  multiprocessor_count: 110
+  l2_cache_bytes: 100663296
+  memory_bus_width_bits: 384
+  warp_size: 32
+  max_threads_per_block: 1024
+  max_threads_per_multiprocessor: 1536
+  shared_memory_per_block_bytes: 49152
+  shared_memory_per_block_optin_bytes: 101376
+  shared_memory_per_multiprocessor_bytes: 102400
+  registers_per_multiprocessor: 65536
+  pci_domain_id: 0
+  pci_bus_id: 112
+  pci_device_id: 0
+  integrated: 0
+  multi_gpu_board: 0
+  ecc_enabled: 1
+  async_engine_count: 2
+  managed_memory: 1
+  concurrent_managed_access: 1
+  memory_pools_supported: 1
+  gpu_direct_rdma_supported: 1
+  cooperative_launch: 1
+  cluster_launch: 1
+  max_grid_size: [2147483647, 65535, 65535]
+  max_threads_dim: [1024, 1024, 64]
+  registers_per_block: 65536
+  sm_clock_rate_khz: 2377000
+  memory_clock_rate_khz: 14001000
+  nvidia-smi telemetry
+    driver_version: 620.75
+    temperature_c: 29.91
+    power_w: 23.93
+    gpu_utilization_percent: 0
+    current_sm_clock_mhz: 180
+    current_memory_clock_mhz: 405
+
+PyTorch 2.14.0a0+b2c75dd062.nv26.09 (CUDA 13.4), device count: 2
+  Device 0 (db8baf6a-5570-fda4-7bd9-af7ee3caf573): 22 fields match CUDA Runtime
+  Device 1 (1767d1de-edc9-9cef-e470-13f1e645c393): 22 fields match CUDA Runtime
+
 Finish

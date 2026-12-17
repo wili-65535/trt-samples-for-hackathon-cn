@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """AOT (`ir="dynamo"`) against JIT (`torch.compile`), and when to pick which.
 
 Both front ends end in the same TensorRT builder, so a model that works in both

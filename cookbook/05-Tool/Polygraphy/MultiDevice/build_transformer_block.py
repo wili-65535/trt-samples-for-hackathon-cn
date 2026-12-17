@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Build the toy transformer block that `main.sh` shards.
 
 `polygraphy multi-device` does not shard "a model", it shards **the two patterns it recognises**,

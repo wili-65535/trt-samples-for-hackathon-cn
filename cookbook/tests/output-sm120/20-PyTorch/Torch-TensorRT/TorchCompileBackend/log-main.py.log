@@ -1,0 +1,455 @@
+CUDA 13 is not currently supported for TRT-LLM plugins. Please install pytorch with CUDA 12.x support
+[12/17/2026-05:31:29] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+/opt/pytorch/ao/torchao/quantization/quant_api.py:1542: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+W1217 05:31:31.778000 674833 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:31:31.837000 674833 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1217 05:31:32.946000 674833 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:31:32.947000 674833 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:31:32.947000 674833 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:31:32.947000 674833 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:31:32.948000 674833 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:31:32.948000 674833 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:31:32.949000 674833 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:31:32.949000 674833 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:31:32.949000 674833 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 05:31:32.951000 674833 torch/_library/opaque_object.py:381] is_opaque_value_type is deprecated, use is_opaque_constant_type instead
+W1217 05:31:32.951000 674833 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:31:32.951000 674833 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/modelopt/torch/__init__.py:55: UserWarning: transformers 5.27.1 is not tested with current version of modelopt and may cause issues. Please install recommended version with `pip install -U nvidia-modelopt[hf]` if working with HF models.
+  _warnings.warn(
+W1217 05:31:35.140000 674833 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 05:31:35.141000 674833 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 05:31:35.142000 674833 torch/_library/opaque_object.py:207] typ='reference' is deprecated, use typ='symbolic' instead
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+W1217 05:31:51.084000 674833 torch/fx/experimental/symbolic_shapes.py:9273] Unable to find user code corresponding to {u0}
+
+
+
+def forward(self, arg0_1: "f32[64, 64]", arg1_1: "f32[64]", arg2_1: "f32[8, 64]"):
+    # File: /usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py:134 in forward, code: return F.linear(input, self.weight, self.bias)
+    linear: "f32[8, 64]" = torch.ops.aten.linear.default(arg2_1, arg0_1, arg1_1);  arg2_1 = arg0_1 = arg1_1 = None
+    
+    # File: /work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/Torch-TensorRT/TorchCompileBackend/main.py:79 in forward, code: if y.sum() > 0:
+    sum_1: "f32[]" = torch.ops.aten.sum.default(linear);  linear = None
+    gt: "b8[]" = torch.ops.aten.gt.Scalar(sum_1, 0);  sum_1 = None
+    ne: "b8[]" = torch.ops.aten.ne.Scalar(gt, 0);  gt = None
+    item: "Sym(Eq(u0, 1))" = torch.ops.aten.item.default(ne);  ne = item = None
+    
+
+
+
+def forward(self, arg0_1: "f32[64, 64]", arg1_1: "f32[64]", arg2_1: "f32[8, 64]"):
+    # File: /usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py:134 in forward, code: return F.linear(input, self.weight, self.bias)
+    linear: "f32[8, 64]" = torch.ops.aten.linear.default(arg2_1, arg0_1, arg1_1);  arg2_1 = arg0_1 = arg1_1 = None
+    
+    # File: /work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/Torch-TensorRT/TorchCompileBackend/main.py:79 in forward, code: if y.sum() > 0:
+    sum_1: "f32[]" = torch.ops.aten.sum.default(linear);  linear = None
+    gt: "b8[]" = torch.ops.aten.gt.Scalar(sum_1, 0);  sum_1 = None
+    ne: "b8[]" = torch.ops.aten.ne.Scalar(gt, 0);  gt = None
+    item: "Sym(Eq(u0, 1))" = torch.ops.aten.item.default(ne);  ne = item = None
+    
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.103000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method set_profile_format.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method set_output_tensors_as_unowned.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method are_output_tensors_unowned.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method num_execution_contexts_created.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method set_active_profile.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method num_optimization_profiles_getter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method _active_profile_index_getter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method _auto_select_profiles_getter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method _auto_select_profiles_setter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method use_dynamically_allocated_resources.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method update_runtime_settings.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method use_pre_allocated_outputs_getter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method use_pre_allocated_outputs_setter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method pre_allocated_outputs_getter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method pre_allocated_outputs_setter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method use_output_allocator_outputs_getter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method use_output_allocator_outputs_setter.
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.104000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method requires_native_multidevice_getter.
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method rank_getter.
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method world_size_getter.
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method set_group_name.
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.106000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method bind_nccl_comm.
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method release_nccl_comm.
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345] fake object of Torch-TensorRT TensorRT Engine:
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Name: _run_on_acc_0_engine
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Inputs: <execution context not yet materialized>
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Outputs: <execution context not yet materialized>
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Device: Device(ID: 0, Name: NVIDIA RTX PRO 5000 Blackwell, SM Capability: 12.0, Type: GPU)
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Hardware Compatibility: Disabled
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Target Platform: linux_x86_64
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Resource Allocation Strategy: Static
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Multi-Device Engine: 0
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345] RuntimeSettings{
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Dynamic Shapes Kernel Strategy: lazy
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   CUDA Graph Strategy: disabled
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345]   Runtime Cache: /work/trt-samples-for-hackathon-cn-wili/cookbook/tests/.tmp-jym8d8c3/torch_tensorrt_wili/runtime_cache.bin
+W1217 05:32:01.107000 674833 torch/_library/fake_class_registry.py:345] } doesn't implement method nccl_initialized_getter.
+W1217 05:32:01.146000 674833 torch/export/pt2_archive/_package.py:703] Expect archive file to be a file ending in .pt2, or is a buffer. Instead got {/work/trt-samples-for-hackathon-cn-wili/cookbook/20-PyTorch/Torch-TensorRT/TorchCompileBackend/output/AOT.ep}
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING:py.warnings:<string>:6: UserWarning: RuntimeSettings is only honored on TRT-RTX builds; constructing it on regular TensorRT has no effect.
+
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+WARNING:torch_tensorrt [TensorRT Conversion Context]:WARNING The logger passed into createInferBuilder differs from one already registered for an existing builder, runtime, or refitter. So the current new logger is ignored, and TensorRT will use the existing one which is returned by nvinfer1::getLogger() instead.
+WARNING: [Torch-TensorRT] - Detected this engine is being instantitated in a multi-GPU system with multi-device safe mode disabled. For more on the implications of this as well as workarounds, see the linked documentation (https://pytorch.org/TensorRT/user_guide/runtime.html#multi-device-safe-mode)
+    torch.compile(backend='tensorrt')      : max |eager - TensorRT| = 4.8e-07
+    torch.compile(backend='torch_tensorrt'): max |eager - TensorRT| = 4.8e-07
+    torch_tensorrt.compile(ir='torch_compile'): max |eager - TensorRT| = 4.8e-07
+    AOT: compile call  3.19 s, first inference 0.003 s
+    JIT: compile call  0.00 s, first inference 2.928 s
+    `torch.compile` returns immediately -- it has not looked at the model yet
+    AOT torch.export: GuardOnDataDependentSymNode -- cannot export, so `ir='dynamo'` is unavailable
+        Could not guard on data-dependent expression Eq(u0, 1) (unhinted: Eq(u0, 1)).  (Size-like symbol
+    JIT torch.compile: ok, 2 frames compiled, max |eager - TensorRT| = 2.4e-07
+    the branch stays in Python; each side is its own graph
+    AOT: saved 92 KB
+    JIT: cannot save -- ValueError: Input model is of type nn.Module. Saving nn.Module directly is not supported. Su
+    to ship a JIT-compiled model, recompile AOT or use engine caching (see ../EngineCaching/)
+    torch_executed_ops={}                                  : 1 TensorRT engine(s), segments ['_run_on_acc_0']
+    torch_executed_ops={'torch.ops.aten.relu.default'}     : 2 TensorRT engine(s), segments ['_run_on_acc_0', '_run_on_gpu_1', '_run_on_acc_2']
+    `_run_on_gpu_*` is the piece left to PyTorch, sitting between two engines
+
+Finish
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.
+WARNING: [Torch-TensorRT] - RuntimeCacheHandle::serialize() invoked on a non-RTX build; returning empty bytes.

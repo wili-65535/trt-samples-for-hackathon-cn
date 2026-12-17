@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Validating a model against a labelled dataset, and why `Comparator` is the wrong tool.
 
 The Polygraphy docs say `Comparator` "is not well suited for validating a single

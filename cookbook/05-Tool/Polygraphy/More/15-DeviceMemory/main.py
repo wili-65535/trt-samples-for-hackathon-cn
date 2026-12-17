@@ -14,6 +14,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 """Keeping tensors on the GPU across a `TrtRunner` call.
 
 `polygraphy.cuda` is three small classes: `DeviceArray` owns a device

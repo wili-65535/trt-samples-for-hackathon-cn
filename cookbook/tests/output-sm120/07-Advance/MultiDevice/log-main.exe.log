@@ -1,0 +1,17 @@
+Devices: 2, plan size: 18 MiB
+
+=== Deserializing the same plan onto 2 GPUs (best of 3)
+------------------------------------------------------------------------------
+sequential : wall      2.7 ms   per-device 1.4 ms avg
+parallel   : wall      2.6 ms   per-device 2.1 ms avg, slowest 2.7 ms
+------------------------------------------------------------------------------
+speed-up   : 1.03x  (perfect scaling would be 2x)
+efficiency : 52% of linear
+
+Per-device time, parallel run: [0]=1.5ms [1]=2.7ms
+Per-device time, sequential run: [0]=1.3ms [1]=1.4ms
+
+If the parallel per-device times are much larger than the sequential ones, the
+deserializations are contending for a shared resource rather than running freely.
+
+Finish
